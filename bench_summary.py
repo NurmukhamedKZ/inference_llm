@@ -37,6 +37,7 @@ def main(d):
     warnings = []
     if "AC Power" not in meta:
         warnings.append("not on AC power")
+    warnings += [f"dirty run, {l[7:]}" for l in re.findall(r"^dirty: .*$", meta, re.M)]  # bench_bg.sh
     print("\n| config | test | median t/s | runs | disk MB/s (median busy) | swap MB start→max | swapouts MB | exit |")
     print("|---|---|---|---|---|---|---|---|")
     for jl in sorted(glob.glob(os.path.join(d, "*.jsonl"))):

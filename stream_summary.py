@@ -27,7 +27,10 @@ def col_max(rows, k, fmt=".1f"):
 
 d = sys.argv[1]
 print(f"# {os.path.basename(d)}\n")
-print(open(os.path.join(d, "meta.txt")).read().split("top CPU")[0].strip() + "\n")
+meta = open(os.path.join(d, "meta.txt")).read()
+print(re.split(r"^(?:top CPU|background )", meta, maxsplit=1, flags=re.M)[0].strip() + "\n")
+for line in re.findall(r"^dirty: .*$", meta, re.M):  # bench_bg.sh: foreign CPU load above the threshold
+    print(f"**Warning, dirty run** — {line[7:]}\n")
 print("| # | mode | gen tok/s | prefill tok/s | gen tokens | hard faults/token | read GB | wait s | disk MB/s (median busy) | swap MB max | swapouts | decompr. M | wired GB max | RSS GB max | moe-cache hit % | exit |")
 print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 for js in sorted(glob.glob(os.path.join(d, "*.json")), key=lambda p: int(os.path.basename(p).split("-")[0])):

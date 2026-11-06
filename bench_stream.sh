@@ -4,7 +4,7 @@
 #   e.g. ./bench_stream.sh models/.../-00001-of-00004.gguf 48 1-3 -- "none" "pread --pin"
 # Each mode is its own process: one warmup prompt (not measured, from the end of the prompt file)
 # puts the page cache in a comparable state, then the measured prompts.
-# Saves in results/stream-<date>/: meta.txt, per mode <i>-<name>.{cmd,json,tsv,stderr,exit,monitor.tsv,vm_before,vm_after},
+# Saves in results/stream-<date>/: meta.txt (with background load before/after, bench_bg.sh), per mode <i>-<name>.{cmd,json,tsv,stderr,exit,monitor.tsv,vm_before,vm_after},
 # summary.md (python3 stream_summary.py <dir>).
 set -u
 [[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
@@ -13,6 +13,7 @@ PROMPTS=${PROMPTS:-data/trace_prompts.txt}
 DIR=results/stream-$(date +%Y%m%d-%H%M%S)
 mkdir -p $DIR
 caffeinate -i -w $$ &
+source ${0:A:h}/bench_bg.sh
 
 {
   echo "date: $(date '+%F %T %z')"
@@ -24,8 +25,7 @@ caffeinate -i -w $$ &
   echo "swap: $(sysctl -n vm.swapusage)"
   echo "memory: $(memory_pressure | tail -1)"
   echo "prompts: $PROMPTS $RANGE, $NGEN generated tokens each, 1 warmup prompt per mode"
-  echo "top CPU processes:"
-  ps -Ao pid,%cpu,rss,comm -r | head -8
+  background before
 } > $DIR/meta.txt
 
 monitor() {
@@ -57,4 +57,5 @@ for args in "$@"; do
   kill $mon 2>/dev/null
   echo "$name: exit $(cat $DIR/$name.exit) $(cat $DIR/$name.json)"
 done
+background after >> $DIR/meta.txt
 python3 stream_summary.py $DIR | tee $DIR/summary.md

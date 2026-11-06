@@ -4,7 +4,8 @@
 #
 # Everything lands in results/llama-<date>/ so any run can be audited later:
 #   meta.txt                 date, command, hardware, macOS, llama.cpp build, model files,
-#                            power, swap and memory at start, top CPU processes
+#                            power, swap and memory, background load before and after
+#                            (bench_bg.sh: top CPU, GPU; `dirty:` lines)
 #   <cfg>.cmd                exact llama-bench command
 #   <cfg>.jsonl              llama-bench raw results, every repetition (samples_ts)
 #   <cfg>.stderr             llama-bench full log (errors are here, never filtered)
@@ -23,6 +24,7 @@ MODEL=$1; REPS=${2:-3}; PP=${3:-128}; TG=${4:-32}
 DIR=results/llama-$(date +%Y%m%d-%H%M%S)
 mkdir -p $DIR
 caffeinate -i -w $$ &  # the Mac must not sleep mid-measurement
+source ${0:A:h}/bench_bg.sh
 
 {
   echo "date: $(date '+%F %T %z')"
@@ -38,8 +40,7 @@ caffeinate -i -w $$ &  # the Mac must not sleep mid-measurement
   echo "memory: $(memory_pressure | tail -1)"
   echo "model files:"
   ls -l $(dirname $MODEL)/*.gguf
-  echo "top CPU processes:"
-  ps -Ao pid,%cpu,rss,comm -r | head -11
+  background before
 } > $DIR/meta.txt
 
 monitor() {  # one line per second until killed
@@ -72,5 +73,6 @@ run() {  # $1 = config name, rest = extra llama-bench flags
 run cpu-moe -ngl 99 --n-cpu-moe 99  # experts on the CPU (page faults work there), the rest on Metal
 run cpu -ngl 0                       # everything on the CPU
 
+background after >> $DIR/meta.txt
 python3 -I bench_summary.py $DIR | tee $DIR/summary.md
 echo "saved to $DIR"
