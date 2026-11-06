@@ -1,0 +1,18 @@
+date: 2026-11-06 21:27:17 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --resident-first hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --resident-first
+lock: waited 17 s, held by: pid 24106, since 2026-11-06 21:26:16, zsh -c GGML_SCHED_DEBUG=2 build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/prefill_prompts.txt --mode hybrid --pin -n 1 --prompts 1-1 > /private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm--claude-worktrees-task-A6-A5-long-prefill/1a22e7f9-e325-4dfc-b783-73fe0782bde8/scratchpad/dbg.json 2> /private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm--claude-worktrees-task-A6-A5-long-prefill/1a22e7f9-e325-4dfc-b783-73fe0782bde8/scratchpad/dbg.err
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 1b948a456 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2321.94M  free = 750.06M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+99691  35.0 117488 /Applications/cmux.app/Contents/MacOS/cmux
+  418  15.8  34880 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  578   9.0  17328 /usr/sbin/coreaudiod
+36273   7.3  29152 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+  807   5.1  21680 /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+45244   4.8 182800 /Users/nurma/.local/bin/claude
+17118   4.6  27248 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent

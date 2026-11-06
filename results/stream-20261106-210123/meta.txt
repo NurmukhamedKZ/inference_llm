@@ -1,0 +1,18 @@
+date: 2026-11-06 21:01:23 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin hybrid --pin --hint-threads 1 hybrid --pin hybrid --pin --hint-threads 1
+lock: waited 298 s, held by: pid 77259, since 2026-11-06 20:55:38, zsh ./bench_llama.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 2 512 0
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 1b948a456 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2457.94M  free = 614.06M  (encrypted)
+memory: System-wide memory free percentage: 72%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+99691  15.5  73040 /Applications/cmux.app/Contents/MacOS/cmux
+84636   1.5   2816 zsh
+ 1473   1.5 142560 /Users/nurma/.local/bin/claude
+  553   1.2  43424 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+64217   1.0  18224 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
+  423   1.0   9504 /usr/libexec/runningboardd
+89369   0.7   1840 caffeinate

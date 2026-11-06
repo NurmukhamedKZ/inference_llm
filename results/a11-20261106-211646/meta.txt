@@ -1,0 +1,4 @@
+date: 2026-11-06 21:16:46 +0500
+lock: waited 449 s
+swap: total = 3072.00M  used = 2345.94M  free = 726.06M  (encrypted)
+binary: build/stream_bench, fork 1b948a456

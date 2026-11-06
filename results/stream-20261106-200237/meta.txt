@@ -1,0 +1,18 @@
+date: 2026-11-06 20:02:37 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin hybrid --pin --predict 10 hybrid --pin --predict 15 hybrid --pin --predict 20 hybrid --pin --predict 10 --pred-limit 15 hybrid --pin --predict 10 --pred-depth 2 hybrid --pin
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 1b948a456 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2011.31M  free = 1060.69M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418   9.1  34256 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  504   4.8  12368 /usr/libexec/syspolicyd
+  457   3.9  10368 /usr/libexec/trustd
+64217   3.5  19568 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
+  466   2.3   6080 /System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+17111   1.7   3920 ugrep
+45244   1.6 194960 /Users/nurma/.local/bin/claude

@@ -1,0 +1,18 @@
+date: 2026-11-06 20:49:30 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin hybrid --pin --hint-threads 1 hybrid --pin --hint-threads 2 hybrid --pin --hint-threads 4 hybrid --pin
+lock: waited 198 s, held by: pid 76138, since 2026-11-06 20:46:11, zsh -c build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin -n 8 --prompts 1-1 2>/dev/null | cut -c1-200; for f in '' '--layer-ahead 64' '--resident-once'; do build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf --mode hybrid --pin ${=f} --ppl data/quality.txt --chunks 1 2>/dev/null; done
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 1b948a456 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2473.94M  free = 598.06M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418  28.0  54976 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+    1  15.9   4832 /sbin/launchd
+45244  10.3 242576 /Users/nurma/.local/bin/claude
+64217   6.5  25488 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
+  662   4.4   9440 /System/Library/CoreServices/Dock.app/Contents/MacOS/Dock
+  423   3.9  10256 /usr/libexec/runningboardd
+  857   3.8  16256 /Applications/Raycast.app/Contents/MacOS/Raycast

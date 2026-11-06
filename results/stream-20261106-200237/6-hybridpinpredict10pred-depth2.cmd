@@ -1,0 +1,1 @@
+build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt -n 32 --prompts 1-2 --warmup 1 -o results/stream-20261106-200237/6-hybridpinpredict10pred-depth2.tsv --mode hybrid --pin --predict 10 --pred-depth 2

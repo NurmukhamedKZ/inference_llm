@@ -40,7 +40,7 @@ SSD, замер `bench_ssd.py` (чтение мимо кэша ОС, `F_NOCACHE`
 | эксперты | ~46 | SSD + кэш горячих в RAM |
 | ядро (attention, DeltaNet, роутеры, общий эксперт, `output`, `token_embd`) | ~4,7 | всегда в RAM |
 
-Рядом в репозитории Unsloth (не скачаны): `mtp-…-Q8_0.gguf` (4,1 ГБ), `mmproj-*.gguf` (зрение).
+MTP-голова скачана (2026-11-06): `models/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf` (2,79 ГБ; эмбеддинги и `output` берёт у основной модели; стоковый llama.cpp её не умеет — нужен PR ggml-org/llama.cpp#28243, см. D1). Не скачаны: самостоятельные `MTP/mtp-…-Q8_0.gguf` (4,1 ГБ), `mmproj-*.gguf` (зрение).
 
 Рекомендуемый сэмплинг без размышлений: `temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5`; с размышлениями: `1.0 / 0.95 / 20 / 0`.
 

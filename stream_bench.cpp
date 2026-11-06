@@ -14,9 +14,17 @@
 //   rdadvise  fcntl(F_RDADVISE) on the same ranges (async hint, A2)
 //   pread     read the chosen experts not yet resident (mincore) in --threads threads, wait for
 //             them, then let the layer run (A1)
-// --predict K (with pread / madvise / rdadvise): at layer L's router input (hc_mixed, the second
-//   record of the layer) run layer L+1's router on it and start fetching its top K experts, not
-//   waiting (P1).
+// --predict K (with pread / madvise / rdadvise), P6: at layer L's top-k, after its real reads are
+//   hinted, a worker thread runs the routers of layers L+1..L+D (--pred-depth D, default 1) on
+//   layer L's router input (hc_mixed) and hints their top K experts' ranges minus the resident
+//   ones, at most --pred-limit N per layer (default 30). Off the critical path (P1 ran it inside
+//   the callback: ~40 ms per token).
+// (P5, resident experts first in CPU mul_mat_id, was --resident-first: no gain, code kept at the
+//  fork tag exp/P5-resident-first.)
+// --no-expert-prefetch (fork, A11): no POSIX_MADV_WILLNEED on the expert tensors at model load.
+// --hint-threads N (A12): the real experts' F_RDADVISE from N threads instead of the callback.
+// --selftest: assert checks of the P6 range selection.
+// The -o .tsv has the generated token ids (column token): compare two runs for bit-exactness.
 // --by-matrix: hints in compute order - all gate ranges, then all up, then all down (N3).
 // --moe-cache MiB (with --gpu): llama.cpp's own SLRU expert cache on Metal, moe_cache_size (N1).
 //   Hit rate goes to stderr at exit (llama_moe_cache: ...), counted over warmup + measured prompts.
@@ -84,14 +92,18 @@ struct Slice { int shard = -1; size_t off = 0, bytes = 0; };  // expert e is at 
 
 static std::vector<Shard> shards;
 static std::vector<std::array<Slice, 3>> exps;   // [layer][gate, up, down]
-static std::vector<std::vector<float>> router;   // [layer][512 * 2560], row e = expert e
+static std::vector<const float *> router;        // [layer] -> 512 x 2560 f32 in the shard mapping (core, pinned by --pin)
 static std::vector<Slice> core;                  // every non-expert tensor read on each token
 static int n_layer = 0, n_expert = 512, n_embd = 2560;
 static size_t page = 16384;
 
 // ---------- counters ----------
 static std::atomic<long> c_ranges{0}, c_resident{0}, c_read_bytes{0}, c_pred_ranges{0};
-static double t_wait = 0, t_predict = 0;
+// P6: predicted ranges skipped as resident, jobs dropped (worker busy) or late (layer already
+// fetched), predicted experts hinted and those the layer's router then really chose
+static std::atomic<long> c_pred_resident{0}, c_pred_dropped{0}, c_pred_late{0}, c_pred_experts{0}, c_pred_used{0};
+static double t_wait = 0, t_fetch = 0;  // t_fetch: the callback's fetch() of the real experts (critical path)
+static double t_gemv = 0, t_pick = 0, t_hint = 0;  // predictor thread: routers, residency checks, hints
 
 // ---------- read pool ----------
 // Two queues: urgent (a layer's real experts, the layer waits for them) before background
@@ -172,9 +184,11 @@ static std::string mode = "none";
 // waiting for all of them pays off: prefill 5.4 vs 4.3 tok/s) and rdadvise for one generated
 // token (no wait, overlap inside the layer: 4.4 vs 3.2 tok/s), see IMPROVEMENTS.md A1/A2
 static std::string method = "none";
-static int predict_k = 0;
+static int predict_k = 0, pred_depth = 1, pred_limit = 30;
 static Pool * pool = nullptr;
 static std::vector<int> hc_seen;
+static std::atomic<long> tok_seq{0};    // decode calls so far: with the layer, the position in the stream
+static std::atomic<long> fetched_pos{-1};  // tok_seq * n_layer + L of the last layer whose real experts are hinted
 
 // A5: when a prompt batch chose at least this share of a layer's experts, read the layer's three
 // expert tensors whole, in chunks of layer_chunk bytes, instead of expert by expert. 0 = off.
@@ -225,6 +239,55 @@ static int layer_ahead = 0;
 // experts by ascending id, as std::set does). Default: expert by expert (e1 gate, e1 up, e1 down, e2 ...)
 static bool by_matrix = false;
 
+// A12, --hint-threads N: the real experts' F_RDADVISE (~75 us each, ~480 per token = ~36 ms on the
+// critical path, measured in P6) go from the callback to N threads; the callback only queues the
+// layer's ranges and returns, so the layer's compute starts at once. Delays from queueing to the
+// layer's first and last hint issued are summed to see whether the first pages now come later.
+struct Hinter {
+    struct R { int fd; off_t off; int len; clk::time_point t0; int edge; };  // edge: 1 first of layer, 2 last, 3 both
+    std::mutex m;
+    std::condition_variable cv;
+    std::deque<R> q;
+    bool stop = false;
+    double busy_s = 0, first_s = 0, last_s = 0;
+    long layers = 0;
+    std::vector<std::thread> ts;
+    explicit Hinter(int n) { for (int i = 0; i < n; i++) ts.emplace_back([this] { run(); }); }
+    ~Hinter() {
+        { std::lock_guard<std::mutex> l(m); stop = true; }
+        cv.notify_all();
+        for (auto & t : ts) t.join();
+    }
+    void push(std::vector<R> & rs) {
+        if (rs.empty()) return;
+        auto now = clk::now();
+        for (auto & r : rs) { r.t0 = now; r.edge = 0; }
+        rs.front().edge |= 1; rs.back().edge |= 2;
+        { std::lock_guard<std::mutex> l(m); q.insert(q.end(), rs.begin(), rs.end()); layers++; }
+        cv.notify_all();
+    }
+    void run() {
+        for (;;) {
+            R r;
+            {
+                std::unique_lock<std::mutex> l(m);
+                cv.wait(l, [this] { return stop || !q.empty(); });
+                if (q.empty()) return;  // stop and nothing left
+                r = q.front(); q.pop_front();
+            }
+            auto t1 = clk::now();
+            struct radvisory ra = {r.off, r.len};
+            fcntl(r.fd, F_RDADVISE, &ra);
+            auto t2 = clk::now();
+            std::lock_guard<std::mutex> l(m);
+            busy_s += secs(t1, t2);
+            if (r.edge & 1) first_s += secs(r.t0, t1);
+            if (r.edge & 2) last_s += secs(r.t0, t2);
+        }
+    }
+};
+static Hinter * hinter = nullptr;
+
 static void fetch(int layer, const std::set<int> & ids, bool predicted) {
     if (method == "pread" && !predicted && read_whole_layer(ids.size(), n_expert, layer_frac)) {
         read_layer(layer, true);
@@ -246,6 +309,7 @@ static void fetch(int layer, const std::set<int> & ids, bool predicted) {
             if (!(rv[p][i] & 1)) return false;
         return true;
     };
+    std::vector<Hinter::R> batch;  // A12: this layer's real rdadvise ranges for the hint threads
     auto one = [&](int e, int p) {
         const Slice & sl = exps[layer][p];
         const Shard & sh = shards[sl.shard];
@@ -255,6 +319,7 @@ static void fetch(int layer, const std::set<int> & ids, bool predicted) {
             size_t a = off / page * page;
             madvise(sh.map + a, off + len - a, MADV_WILLNEED);
         } else if (method == "rdadvise") {
+            if (hinter && !predicted) { batch.push_back({sh.fd, (off_t) off, (int) len, {}, 0}); return; }
             struct radvisory ra = {(off_t) off, (int) len};
             fcntl(sh.fd, F_RDADVISE, &ra);
         } else if (method == "pread") {
@@ -265,7 +330,113 @@ static void fetch(int layer, const std::set<int> & ids, bool predicted) {
     };
     if (by_matrix) { for (int p = 0; p < 3; p++) for (int e : ids) one(e, p); }
     else for (int e : ids) for (int p = 0; p < 3; p++) one(e, p);
+    if (hinter) hinter->push(batch);
 }
+
+// P6 selection: experts in descending logit order -> their ranges (part 0..2 = gate, up, down)
+// that are not resident, at most `limit` of them. Pure, so it is checked by --selftest.
+template <typename Resident>
+static std::vector<std::pair<int, int>> pick(const std::vector<int> & by_logit, int limit, Resident is_resident) {
+    std::vector<std::pair<int, int>> out;
+    for (int e : by_logit)
+        for (int p = 0; p < 3; p++) {
+            if ((int) out.size() >= limit) return out;
+            if (!is_resident(e, p)) out.push_back({e, p});
+        }
+    return out;
+}
+
+// P6 (P1 redone off the critical path): at layer L's ffn_moe_topk, after fetch(L) has queued the
+// real reads, the router input of layer L (hc_mixed, saved when it was computed) goes to this
+// thread and the callback returns at once. The thread runs the routers of layers L+1..L+depth on
+// it, takes the top K by logit and hints their ranges minus the resident ones, at most
+// pred_limit ranges per layer, behind the real reads in the SSD queue. One job slot: a job not
+// taken before the next one arrives is dropped; a layer whose real experts are already hinted
+// is skipped.
+struct Predictor {
+    std::mutex m;
+    std::condition_variable cv;
+    bool has = false, stop = false;
+    int layer = -1;
+    long seq = 0;
+    std::string how;
+    std::vector<float> x;
+    std::vector<std::set<int>> issued;  // [layer] experts hinted by prediction, guarded by m
+    double busy_s = 0;                  // time spent predicting (worker thread)
+    std::thread th;
+    Predictor() : issued(n_layer) { th = std::thread([this] { run(); }); }
+    ~Predictor() {
+        { std::lock_guard<std::mutex> l(m); stop = true; }
+        cv.notify_all();
+        th.join();
+    }
+    void submit(int L, long s, const std::string & h, const std::vector<float> & in) {
+        {
+            std::lock_guard<std::mutex> l(m);
+            if (has) c_pred_dropped++;
+            layer = L; seq = s; how = h; x = in; has = true;
+        }
+        cv.notify_one();
+    }
+    int used(int L, const std::set<int> & real) {  // at the real top-k of L: how many were guessed
+        std::lock_guard<std::mutex> l(m);
+        int n = 0;
+        for (int e : real) n += (int) issued[L].count(e);
+        issued[L].clear();
+        return n;
+    }
+    void run() {
+        std::vector<float> in, logit(n_expert);
+        std::vector<std::pair<float, int>> sc(n_expert);
+        for (;;) {
+            int L; long s; std::string h;
+            {
+                std::unique_lock<std::mutex> l(m);
+                cv.wait(l, [this] { return stop || has; });
+                if (stop) return;
+                L = layer; s = seq; h = how; in.swap(x); has = false;
+            }
+            auto t0 = clk::now();
+            for (int d = 1; d <= pred_depth && L + d < n_layer; d++) {
+                const int T = L + d;
+                if (s * n_layer + T <= fetched_pos.load()) { c_pred_late++; continue; }
+                auto ta = clk::now();
+                cblas_sgemv(CblasRowMajor, CblasNoTrans, n_expert, n_embd, 1.0f, router[T], n_embd, in.data(), 1, 0.0f, logit.data(), 1);
+                for (int e = 0; e < n_expert; e++) sc[e] = {logit[e], e};
+                std::partial_sort(sc.begin(), sc.begin() + predict_k, sc.end(), [](auto & a, auto & b) { return a.first > b.first; });
+                auto tb = clk::now();
+                std::vector<int> by_logit;
+                for (int k = 0; k < predict_k; k++) by_logit.push_back(sc[k].second);
+                auto off_of = [&](int e, int p) { const Slice & sl = exps[T][p]; return sl.off + (size_t) e * sl.bytes; };
+                auto todo = pick(by_logit, pred_limit, [&](int e, int p) {
+                    const Slice & sl = exps[T][p];
+                    bool r = resident(shards[sl.shard], off_of(e, p), sl.bytes) || (h == "pread" && pool->queued(sl.shard, off_of(e, p)));
+                    if (r) c_pred_resident++;
+                    return r;
+                });
+                auto tc = clk::now();
+                std::set<int> hinted;
+                for (auto [e, p] : todo) {
+                    const Slice & sl = exps[T][p];
+                    size_t off = off_of(e, p);
+                    if (h == "pread") pool->push({(size_t) sl.shard, off, sl.bytes, T}, false);
+                    else if (h == "madvise") { size_t a = off / page * page; madvise(shards[sl.shard].map + a, off + sl.bytes - a, MADV_WILLNEED); }
+                    else { struct radvisory ra = {(off_t) off, (int) sl.bytes}; fcntl(shards[sl.shard].fd, F_RDADVISE, &ra); }
+                    c_pred_ranges++;
+                    hinted.insert(e);
+                }
+                c_pred_experts += (long) hinted.size();
+                std::lock_guard<std::mutex> l(m);
+                t_gemv += secs(ta, tb); t_pick += secs(tb, tc); t_hint += secs(tc, clk::now());
+                issued[T].insert(hinted.begin(), hinted.end());
+            }
+            std::lock_guard<std::mutex> l(m);
+            busy_s += secs(t0, clk::now());
+        }
+    }
+};
+static Predictor * predictor = nullptr;
+static std::vector<std::vector<float>> hc_x;  // [layer] router input of this token, saved for the predictor
 
 static int layer_of(const char * name, std::string * kind) {
     std::string s(name);
@@ -366,28 +537,13 @@ static bool on_tensor(ggml_tensor * t, bool ask, void *) {
         return true;
     }
     if (kind == "hc_mixed") {
-        // the 1st record of a layer is the mixer's input; predict only while generating (one
-        // token): in a prompt batch the real experts are known anyway and a union of guesses
-        // over every prompt token is gigabytes of wasted reads
+        // the 1st record of a layer is the mixer's input, the 2nd the router's: save it for the
+        // predictor (P6), which gets it at this layer's top-k, after the real reads are queued;
+        // only while generating (one token): in a prompt batch a union of guesses over every
+        // token is gigabytes of wasted reads
+        hc_x[L].clear();
         if (hc_seen[L]++ % 2 == 0 || L + 1 >= n_layer || t->ne[1] != 1) return true;
-        auto t0 = clk::now();
-        std::vector<float> x;
-        rows(t, x);
-        std::set<int> ids;
-        std::vector<std::pair<float, int>> sc(n_expert);
-        const auto & W = router[L + 1];
-        std::vector<float> logit(n_expert);
-        for (int64_t r = 0; r < t->ne[1]; r++) {
-            const float * xr = x.data() + r * n_embd;
-            // router of layer L+1 on layer L's input: one 512 x 2560 matrix-vector product
-            // (Accelerate; the scalar loop it replaced cost ~65 ms per token over 47 layers)
-            cblas_sgemv(CblasRowMajor, CblasNoTrans, n_expert, n_embd, 1.0f, W.data(), n_embd, xr, 1, 0.0f, logit.data(), 1);
-            for (int e = 0; e < n_expert; e++) sc[e] = {logit[e], e};
-            std::partial_sort(sc.begin(), sc.begin() + predict_k, sc.end(), [](auto & a, auto & b) { return a.first > b.first; });
-            for (int k = 0; k < predict_k; k++) ids.insert(sc[k].second);
-        }
-        t_predict += secs(t0, clk::now());
-        fetch(L + 1, ids, true);  // no wait: it runs under this layer's experts
+        rows(t, hc_x[L]);
         return true;
     }
     if (fixed) {  // B5: every token and layer uses experts 0..k-1
@@ -401,11 +557,19 @@ static bool on_tensor(ggml_tensor * t, bool ask, void *) {
     rows(t, top);
     std::set<int> ids(top.begin(), top.end());
     if (method == "pread") pool->promote(L);
+    auto tf = clk::now();
     if (method == "pread" && layer_ahead > 0 && t->ne[1] > 1 && t->ne[1] >= layer_ahead) {
         read_layer(L, true);
         // not the last layer: a prompt batch computes it for the last token only (10 experts)
         if (L + 2 < n_layer) read_layer(L + 1, false);
     } else fetch(L, ids, false);
+    if (t->ne[1] == 1) t_fetch += secs(tf, clk::now());  // one generated token only
+    if (predictor && t->ne[1] == 1) {
+        long s = tok_seq.load();
+        fetched_pos = s * n_layer + L;
+        c_pred_used += predictor->used(L, ids);
+        if (!hc_x[L].empty()) predictor->submit(L, s, method, hc_x[L]);
+    }
     if (method == "pread") {
         auto t0 = clk::now();
         pool->wait_layer(L);  // only this layer's reads; the next layer's guesses keep going
@@ -445,9 +609,8 @@ static void load_layout(const std::string & first) {
         }
         exps.push_back(a);
         auto & r = where[key("ffn_gate_inp")];
-        std::vector<float> W(r.second.second / sizeof(float));
-        pread(shards[r.first].fd, W.data(), r.second.second, (off_t) r.second.first);
-        router.push_back(std::move(W));
+        if (r.second.second != (size_t) n_expert * n_embd * sizeof(float)) { fprintf(stderr, "router of layer %d is not f32 %d x %d\n", L, n_expert, n_embd); exit(1); }
+        router.push_back((const float *) (shards[r.first].map + r.second.first));  // no copy: 252 MB stay in the page cache
     }
     n_layer = (int) exps.size();
     hc_seen.assign(n_layer, 0);
@@ -512,9 +675,23 @@ static double perplexity(llama_context * ctx, const llama_vocab * vocab, const s
     return std::exp(nll / count);
 }
 
+static int selftest() {  // P6 pick(): every range resident, none, limit below k*3
+    std::vector<int> by = {7, 3, 5};
+    assert(pick(by, 30, [](int, int) { return true; }).empty());
+    auto all = pick(by, 30, [](int, int) { return false; });
+    assert(all.size() == 9 && all[0] == std::make_pair(7, 0) && all[2] == std::make_pair(7, 2) && all[3] == std::make_pair(3, 0));
+    auto lim = pick(by, 4, [](int, int) { return false; });
+    assert(lim.size() == 4 && lim.back() == std::make_pair(3, 0));
+    auto some = pick(by, 3, [](int e, int p) { return e == 7 || p == 1; });  // 7 resident, up resident
+    assert(some.size() == 3 && some[0] == std::make_pair(3, 0) && some[1] == std::make_pair(3, 2) && some[2] == std::make_pair(5, 0));
+    printf("selftest ok\n");
+    return 0;
+}
+
 int main(int argc, char ** argv) {
+    const auto t_start = clk::now();  // A11: load_s = start to the first prompt
     std::string model_path, prompts_path, out_path, range = "1-4", ppl_path;
-    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 512;
+    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 512, hint_threads = 0;
     bool pin = false, gpu = false, offload = true;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
@@ -525,6 +702,11 @@ int main(int argc, char ** argv) {
         else if (a == "-n") n_gen = std::stoi(next());
         else if (a == "--mode") mode = next();
         else if (a == "--predict") predict_k = std::stoi(next());
+        else if (a == "--pred-depth") pred_depth = std::stoi(next());
+        else if (a == "--pred-limit") pred_limit = std::stoi(next());
+        else if (a == "--hint-threads") hint_threads = std::stoi(next());
+        else if (a == "--selftest") return selftest();
+        else if (a == "--no-expert-prefetch") setenv("LLAMA_NO_EXPERT_PREFETCH", "1", 1);  // A11, fork: llama-model-loader.cpp
         else if (a == "--threads") n_threads_io = std::stoi(next());
         else if (a == "--prompts") range = next();
         else if (a == "--warmup") warmup = std::stoi(next());
@@ -560,6 +742,9 @@ int main(int argc, char ** argv) {
     auto tp = clk::now();
     double pinned_gb = pin ? pin_core() : 0, pin_s = secs(tp, clk::now());
     if (mode == "pread" || mode == "hybrid") pool = new Pool(n_threads_io, n_layer);
+    hc_x.assign(n_layer, {});
+    if (predict_k > 0) predictor = new Predictor();
+    if (hint_threads > 0) hinter = new Hinter(hint_threads);
 
     llama_backend_init();
     auto mp = llama_model_default_params();
@@ -600,6 +785,8 @@ int main(int argc, char ** argv) {
                c_q1_rows ? (double) c_q1_kept / c_q1_rows : 10.0);
         llama_free(ctx);  // Metal asserts at exit if its buffers are still alive
         llama_model_free(model);
+        delete predictor;
+        delete hinter;
         delete pool;
         return 0;
     }
@@ -619,7 +806,8 @@ int main(int argc, char ** argv) {
     }
     int lo = std::stoi(range.substr(0, range.find('-'))), hi = std::stoi(range.substr(range.find('-') + 1));
     FILE * tsv = out_path.empty() ? nullptr : fopen(out_path.c_str(), "w");
-    if (tsv) fprintf(tsv, "prompt\tphase\tstep\ttokens\tseconds\tdisk_gb\tcpu_s\tpool_gb\twait_s\n");
+    // token: the generated id (bit-exact checks), last so the A6-A5 columns keep their places
+    if (tsv) fprintf(tsv, "prompt\tphase\tstep\ttokens\tseconds\tdisk_gb\tcpu_s\tpool_gb\twait_s\ttoken\n");
 
     auto sp = llama_sampler_chain_default_params();
     llama_sampler * smpl = llama_sampler_chain_init(sp);
@@ -628,6 +816,7 @@ int main(int argc, char ** argv) {
     llama_sampler_chain_add(smpl, llama_sampler_init_temp(0.7f));
     llama_sampler_chain_add(smpl, llama_sampler_init_dist(42));
 
+    const double load_s = secs(t_start, clk::now());
     double pp_s = 0, tg_s = 0;
     long flt_maj_tg = 0, flt_min_tg = 0;  // page faults of this process while generating
     auto faults = [] { struct rusage u; getrusage(RUSAGE_SELF, &u); return std::make_pair((long) u.ru_majflt, (long) u.ru_minflt); };
@@ -666,36 +855,55 @@ int main(int argc, char ** argv) {
             pp_s += s; pp_n += n;
             pp_use = {pp_use.disk_gb + d.disk_gb, pp_use.cpu_s + d.cpu_s, pp_use.pool_gb + d.pool_gb, pp_use.wait_s + d.wait_s};
         }
-        if (tsv) fprintf(tsv, "%d\t0\t0\t%d\t%.4f\t%.3f\t%.2f\t%.3f\t%.3f\n", pi, n, s, d.disk_gb, d.cpu_s, d.pool_gb, d.wait_s);
+        if (tsv) fprintf(tsv, "%d\t0\t0\t%d\t%.4f\t%.3f\t%.2f\t%.3f\t%.3f\t-1\n", pi, n, s, d.disk_gb, d.cpu_s, d.pool_gb, d.wait_s);
         llama_sampler_reset(smpl);
         int steps = measured ? n_gen : 16;
         for (int k = 0; k < steps; k++) {
             llama_token id = llama_sampler_sample(smpl, ctx, -1);
             if (llama_vocab_is_eog(vocab, id) && !fixed) break;  // --fixed: garbage text, keep the length
             std::fill(hc_seen.begin(), hc_seen.end(), 0);
+            tok_seq++;
             auto f0 = faults();
             auto t1 = clk::now();
             if (llama_decode(ctx, llama_batch_get_one(&id, 1)) != 0) { fprintf(stderr, "decode failed\n"); return 1; }
             double ds = secs(t1, clk::now());
             auto f1 = faults();
             if (measured) { tg_s += ds; tg_n++; flt_maj_tg += f1.first - f0.first; flt_min_tg += f1.second - f0.second; }
-            if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\t\t\t\t\n", pi, k, ds);
+            if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\t\t\t\t\t%d\n", pi, k, ds, id);
         }
         fprintf(stderr, "prompt %d done (%s)\n", pi, measured ? "measured" : "warmup");
     }
     if (tsv) fclose(tsv);
+    double pred_s = 0;  // the predictor's own time, over every generated token (warmup too)
+    double gemv_s = 0, pick_s = 0, phint_s = 0;  // the worker may still be on its last job: read under its lock
+    if (predictor) { std::lock_guard<std::mutex> l(predictor->m); pred_s = predictor->busy_s; gemv_s = t_gemv; pick_s = t_pick; phint_s = t_hint; }
+    double hint_s = 0, hint_first_ms = 0, hint_last_ms = 0;  // A12: threads' time per token, mean delays per layer
+    if (hinter) {
+        std::lock_guard<std::mutex> l(hinter->m);
+        hint_s = hinter->busy_s;
+        hint_first_ms = hinter->first_s * 1000 / std::max(1L, hinter->layers);
+        hint_last_ms = hinter->last_s * 1000 / std::max(1L, hinter->layers);
+    }
     printf("{\"mode\":\"%s\",\"predict\":%d,\"io_threads\":%d,\"pp_tokens\":%ld,\"pp_s\":%.2f,\"pp_tps\":%.3f,"
            "\"tg_tokens\":%ld,\"tg_s\":%.2f,\"tg_tps\":%.3f,\"ranges\":%ld,\"resident\":%ld,\"pred_ranges\":%ld,"
-           "\"read_gb\":%.2f,\"wait_s\":%.2f,\"pp_disk_gb\":%.2f,\"pp_cpu_cores\":%.2f,\"pp_pool_gb\":%.2f,\"pp_wait_s\":%.2f,\"batch\":%d,\"ubatch\":%d,\"layer_read\":%.2f,\"offload\":%d,\"resident_once\":%d,\"layer_ahead\":%d,\"whole_layers\":%ld,\"predict_s\":%.2f,\"majflt_per_tok\":%.0f,\"minflt_per_tok\":%.0f,\"pinned_gb\":%.2f,\"pin_s\":%.1f,\"gpu\":%d,\"cthreads\":%d,\"q1\":%.2f,\"q1_mean_kept\":%.2f,"
+           "\"read_gb\":%.2f,\"wait_s\":%.2f,\"pp_disk_gb\":%.2f,\"pp_cpu_cores\":%.2f,\"pp_pool_gb\":%.2f,\"pp_wait_s\":%.2f,\"batch\":%d,\"ubatch\":%d,\"layer_read\":%.2f,\"offload\":%d,\"resident_once\":%d,\"layer_ahead\":%d,\"whole_layers\":%ld,"
+           "\"predict_s\":%.2f,\"pred_ms_per_tok\":%.2f,\"pred_resident\":%ld,\"pred_dropped\":%ld,\"pred_late\":%ld,\"pred_experts\":%ld,\"pred_used\":%ld,\"pred_depth\":%d,\"pred_limit\":%d,\"fetch_ms_per_tok\":%.2f,\"load_s\":%.1f,\"hint_threads\":%d,\"hint_ms_per_tok\":%.2f,\"hint_first_ms\":%.3f,\"hint_last_ms\":%.3f,\"gemv_ms\":%.2f,\"pick_ms\":%.2f,\"hint_ms\":%.2f,"
+           "\"majflt_per_tok\":%.0f,\"minflt_per_tok\":%.0f,\"pinned_gb\":%.2f,\"pin_s\":%.1f,\"gpu\":%d,\"cthreads\":%d,\"q1\":%.2f,\"q1_mean_kept\":%.2f,"
            "\"by_matrix\":%d,\"fixed\":%d,\"moe_cache_mib\":%d}\n",
            mode.c_str(), predict_k, n_threads_io, pp_n, pp_s, pp_n / pp_s, tg_n, tg_s, tg_n / tg_s, c_ranges.load(),
            c_resident.load(), c_pred_ranges.load(), c_read_bytes.load() / 1e9, t_wait,
-           pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, (int) resident_once, layer_ahead, c_whole_layers.load(), t_predict,
+           pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, (int) resident_once, layer_ahead, c_whole_layers.load(),
+           pred_s, pred_s * 1000 / std::max(1L, tok_seq.load()),
+           c_pred_resident.load(), c_pred_dropped.load(), c_pred_late.load(), c_pred_experts.load(), c_pred_used.load(), pred_depth, pred_limit,
+           t_fetch * 1000 / std::max(1L, tok_seq.load()), load_s, hint_threads, hint_s * 1000 / std::max(1L, tok_seq.load()), hint_first_ms, hint_last_ms,
+           gemv_s * 1000 / std::max(1L, tok_seq.load()), pick_s * 1000 / std::max(1L, tok_seq.load()), phint_s * 1000 / std::max(1L, tok_seq.load()),
            (double) flt_maj_tg / std::max(1L, tg_n), (double) flt_min_tg / std::max(1L, tg_n), pinned_gb, pin_s, (int) gpu, n_cthreads, q1_thr,
            c_q1_rows ? (double) c_q1_kept / c_q1_rows : 10.0, (int) by_matrix, (int) fixed, moe_cache_mib);
     llama_sampler_free(smpl);
     llama_free(ctx);
     llama_model_free(model);
+    delete predictor;
+    delete hinter;
     delete pool;
     return 0;
 }

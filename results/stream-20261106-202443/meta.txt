@@ -1,0 +1,18 @@
+date: 2026-11-06 20:24:43 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin hybrid --pin --resident-first hybrid --pin hybrid --pin --resident-first
+lock: waited 406 s, held by: pid 32216, since 2026-11-06 20:17:18, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 2-2 -- hybrid --pin hybrid --pin --ubatch 2048 hybrid --pin hybrid --pin --ubatch 2048
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 1b948a456 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2056.19M  free = 1015.81M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418   2.3  25584 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  423   1.9   9376 /usr/libexec/runningboardd
+33856   1.5   2816 zsh
+  362   1.1   5040 /System/Library/CoreServices/powerd.bundle/powerd
+53451   0.9   2432 /usr/libexec/sysmond
+99691   0.9  59440 /Applications/cmux.app/Contents/MacOS/cmux
+45038   0.7   1840 caffeinate
