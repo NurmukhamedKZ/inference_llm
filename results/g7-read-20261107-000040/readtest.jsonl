@@ -1,0 +1,12 @@
+{"mode":"readtest","what":"aligned-3-requests","threads":4,"experts":400,"requests":1200,"gb":0.761,"s":0.219,"gbps":3.47,"ms_per_expert":0.548,"ms_per_10":5.479,"resident_after":0}
+{"mode":"readtest","what":"aligned-3-requests","threads":8,"experts":400,"requests":1200,"gb":0.760,"s":0.220,"gbps":3.46,"ms_per_expert":0.550,"ms_per_10":5.502,"resident_after":0}
+{"mode":"readtest","what":"aligned-3-requests","threads":16,"experts":400,"requests":1200,"gb":0.760,"s":0.220,"gbps":3.46,"ms_per_expert":0.549,"ms_per_10":5.493,"resident_after":0}
+{"mode":"readtest","what":"exact-3-requests","threads":8,"experts":400,"requests":1200,"gb":0.741,"s":0.220,"gbps":3.36,"ms_per_expert":0.551,"ms_per_10":5.506,"resident_after":10}
+{"mode":"readtest","what":"aligned-3-requests","threads":8,"experts":300,"requests":900,"gb":0.606,"s":0.174,"gbps":3.48,"ms_per_expert":0.581,"ms_per_10":5.807,"resident_after":0}
+{"mode":"readtest","what":"a3-packed-1-request","threads":8,"experts":300,"requests":300,"gb":0.595,"s":0.153,"gbps":3.88,"ms_per_expert":0.511,"ms_per_10":5.111,"resident_after":2}
+{"mode":"readtest","what":"aligned-3-requests","threads":4,"experts":400,"requests":1200,"gb":0.758,"s":0.218,"gbps":3.47,"ms_per_expert":0.546,"ms_per_10":5.459,"resident_after":0}
+{"mode":"readtest","what":"aligned-3-requests","threads":8,"experts":400,"requests":1200,"gb":0.759,"s":0.218,"gbps":3.48,"ms_per_expert":0.545,"ms_per_10":5.445,"resident_after":0}
+{"mode":"readtest","what":"aligned-3-requests","threads":16,"experts":400,"requests":1200,"gb":0.759,"s":0.219,"gbps":3.47,"ms_per_expert":0.546,"ms_per_10":5.465,"resident_after":0}
+{"mode":"readtest","what":"exact-3-requests","threads":8,"experts":400,"requests":1200,"gb":0.739,"s":0.219,"gbps":3.38,"ms_per_expert":0.547,"ms_per_10":5.468,"resident_after":0}
+{"mode":"readtest","what":"aligned-3-requests","threads":8,"experts":300,"requests":900,"gb":0.606,"s":0.175,"gbps":3.47,"ms_per_expert":0.582,"ms_per_10":5.819,"resident_after":0}
+{"mode":"readtest","what":"a3-packed-1-request","threads":8,"experts":300,"requests":300,"gb":0.595,"s":0.152,"gbps":3.92,"ms_per_expert":0.506,"ms_per_10":5.057,"resident_after":0}

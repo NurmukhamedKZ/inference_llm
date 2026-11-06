@@ -1,0 +1,33 @@
+background before: 00:06:05
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 4096.00M  used = 2449.75M  free = 1646.25M  (encrypted)
+  PID    %CPU MEM    COMMAND      
+  99691  67.4 301M-  cmux         
+  45244  23.4 479M+  2.1.319      
+  418    10.8 635M   WindowServer 
+  0      9.4  25M+   kernel_task  
+  2016   8.6  103M+  caveman-proxy
+  668    6.3  106M+  Finder       
+  42363  5.4  4112K+ top          
+  99959  5.2  323M+  2.1.319      
+  system (not in the sum): WindowServer 11, kernel_task 9
+  foreign CPU: 111% of a core (cmux 67, 2.1.319 23, caveman-proxy 9, Finder 6, 2.1.319 5)
+dirty: before: foreign CPU 111% of a core > 30% (cmux 67, 2.1.319 23, caveman-proxy 9, Finder 6, 2.1.319 5)
+swap before: total = 4096.00M  used = 2449.75M  free = 1646.25M  (encrypted)
+background after: 00:06:13
+  gpu util: 13%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 4096.00M  used = 2449.75M  free = 1646.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.0 635M   WindowServer    
+  0      6.8  25M    kernel_task     
+  42506  6.3  4112K+ top             
+  31550  5.9  14M    NeptuneOneWallpa
+  99691  5.4  301M-  cmux            
+  2481   4.4  443M+  2.1.319         
+  34491  3.3  230M+  VTDecoderXPCServ
+  45244  3.2  493M+  2.1.319         
+  system (not in the sum): WindowServer 10, kernel_task 7
+  foreign CPU: 22% of a core (NeptuneOneWallpa 6, cmux 5, 2.1.319 4, VTDecoderXPCServ 3, 2.1.319 3)
+swap after: total = 4096.00M  used = 2449.75M  free = 1646.25M  (encrypted)

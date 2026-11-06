@@ -1,0 +1,33 @@
+background before: 00:24:13
+  gpu util: 5%
+  memory: System-wide memory free percentage: 78%
+  swap: total = 4096.00M  used = 2401.75M  free = 1694.25M  (encrypted)
+  PID    %CPU MEM    COMMAND      
+  418    15.6 584M   WindowServer 
+  2016   9.4  116M-  caveman-proxy
+  45244  7.6  484M+  2.1.319      
+  61639  6.2  4112K+ top          
+  99691  5.0  412M-  cmux         
+  2481   4.5  448M-  2.1.319      
+  0      4.2  25M    kernel_task  
+  668    4.2  106M   Finder       
+  system (not in the sum): WindowServer 16, kernel_task 4
+  foreign CPU: 31% of a core (caveman-proxy 9, 2.1.319 8, cmux 5, 2.1.319 4, Finder 4)
+dirty: before: foreign CPU 31% of a core > 30% (caveman-proxy 9, 2.1.319 8, cmux 5, 2.1.319 4, Finder 4)
+swap before: total = 4096.00M  used = 2401.75M  free = 1694.25M  (encrypted)
+background after: 00:27:50
+  gpu util: 5%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2401.75M  free = 1694.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    15.5 584M   WindowServer    
+  64238  5.6  4112K+ top             
+  99691  5.3  412M-  cmux            
+  99959  4.1  321M+  2.1.319         
+  45244  4.0  483M   2.1.319         
+  0      3.4  25M    kernel_task     
+  2481   3.4  434M   2.1.319         
+  553    1.3  35M-   com.apple.Driver
+  system (not in the sum): WindowServer 16, kernel_task 3
+  foreign CPU: 18% of a core (cmux 5, 2.1.319 4, 2.1.319 4, 2.1.319 3, com.apple.Driver 1)
+swap after: total = 4096.00M  used = 2401.75M  free = 1694.25M  (encrypted)

@@ -1,0 +1,6 @@
+cache     0 (0.04 GB) pred  0: wait/layer med 5.56 p90 6.73 mean 5.43; per token 260 ms; hit 0.00 pf_hit 0.00 pf_late 0.00 miss 1.00; read 922 MB/tok at 2.42 GB/s; pf useful 0.00
+cache     0 (0.07 GB) pred 10: wait/layer med 4.32 p90 6.89 mean 4.65; per token 223 ms; hit 0.00 pf_hit 0.45 pf_late 0.20 miss 0.35; read 1226 MB/tok at 3.57 GB/s; pf useful 0.66
+cache   814 (2.00 GB) pred  0: wait/layer med 2.90 p90 5.76 mean 3.26; per token 156 ms; hit 0.46 pf_hit 0.00 pf_late 0.00 miss 0.54; read 496 MB/tok at 1.80 GB/s; pf useful 0.00
+cache   814 (2.00 GB) pred 10: wait/layer med 3.31 p90 4.95 mean 3.15; per token 151 ms; hit 0.41 pf_hit 0.29 pf_late 0.04 miss 0.25; read 724 MB/tok at 2.67 GB/s; pf useful 0.63
+cache  1628 (4.00 GB) pred  0: wait/layer med 2.07 p90 4.71 mean 2.48; per token 119 ms; hit 0.61 pf_hit 0.00 pf_late 0.00 miss 0.39; read 361 MB/tok at 1.51 GB/s; pf useful 0.00
+cache  1628 (4.00 GB) pred 10: wait/layer med 2.33 p90 4.42 mean 2.33; per token 112 ms; hit 0.57 pf_hit 0.21 pf_late 0.02 miss 0.19; read 518 MB/tok at 2.23 GB/s; pf useful 0.64

@@ -1,0 +1,12 @@
+aligned-3-requests     t= 4 n=400 3.47 GB/s  5.48 ms/10 experts  reqs=1200  resident_after=0
+aligned-3-requests     t= 8 n=400 3.46 GB/s  5.50 ms/10 experts  reqs=1200  resident_after=0
+aligned-3-requests     t=16 n=400 3.46 GB/s  5.49 ms/10 experts  reqs=1200  resident_after=0
+exact-3-requests       t= 8 n=400 3.36 GB/s  5.51 ms/10 experts  reqs=1200  resident_after=10
+aligned-3-requests     t= 8 n=300 3.48 GB/s  5.81 ms/10 experts  reqs=900  resident_after=0
+a3-packed-1-request    t= 8 n=300 3.88 GB/s  5.11 ms/10 experts  reqs=300  resident_after=2
+aligned-3-requests     t= 4 n=400 3.47 GB/s  5.46 ms/10 experts  reqs=1200  resident_after=0
+aligned-3-requests     t= 8 n=400 3.48 GB/s  5.45 ms/10 experts  reqs=1200  resident_after=0
+aligned-3-requests     t=16 n=400 3.47 GB/s  5.46 ms/10 experts  reqs=1200  resident_after=0
+exact-3-requests       t= 8 n=400 3.38 GB/s  5.47 ms/10 experts  reqs=1200  resident_after=0
+aligned-3-requests     t= 8 n=300 3.47 GB/s  5.82 ms/10 experts  reqs=900  resident_after=0
+a3-packed-1-request    t= 8 n=300 3.92 GB/s  5.06 ms/10 experts  reqs=300  resident_after=0

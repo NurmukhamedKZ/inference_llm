@@ -1,0 +1,2 @@
+trace: 299 generated tokens (<= 40 per prompt), 8 prompts
+experts used: 16844, resident in the page cache before the run: 12.2%

@@ -1,0 +1,3 @@
+trace: 299 generated tokens (<= 40 per prompt), 8 prompts
+prediction top-10 of L+1: 6.64 of 10 right
+experts used: 16844, resident in the page cache before the run: 9.4%
