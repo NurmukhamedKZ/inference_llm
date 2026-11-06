@@ -1,0 +1,34 @@
+date: 2026-11-06 22:24:05 +0500
+lock: waited 0 s
+power: Now drawing from 'AC Power'
+background before: 22:24:06
+  gpu util: 6%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 4096.00M  used = 2812.75M  free = 1283.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  2016   34.6 115M+  caveman-proxy   
+  45244  16.1 495M+  2.1.319         
+  418    15.7 609M+  WindowServer    
+  59328  6.7  382M+  plugin-container
+  7346   6.5  4416K+ top             
+  99691  5.2  430M   cmux            
+  0      4.9  33M-   kernel_task     
+  64217  2.7  72M    Activity Monitor
+  system (not in the sum): WindowServer 16, kernel_task 5
+  foreign CPU: 65% of a core (caveman-proxy 35, 2.1.319 16, plugin-container 7, cmux 5, Activity Monitor 3)
+dirty: before: foreign CPU 65% of a core > 30% (caveman-proxy 35, 2.1.319 16, plugin-container 7, cmux 5, Activity Monitor 3)
+background after: 22:26:13
+  gpu util: 4%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 3072.00M  used = 2018.44M  free = 1053.56M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    12.6 606M   WindowServer    
+  8543   6.2  3952K+ top             
+  45244  5.9  493M   2.1.319         
+  53451  4.5  2000K  sysmond         
+  0      3.4  25M+   kernel_task     
+  99691  3.1  428M   cmux            
+  2481   2.4  344M   2.1.319         
+  64217  2.3  89M    Activity Monitor
+  system (not in the sum): WindowServer 13, kernel_task 3
+  foreign CPU: 18% of a core (2.1.319 6, sysmond 4, cmux 3, 2.1.319 2, Activity Monitor 2)

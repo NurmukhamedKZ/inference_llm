@@ -1,0 +1,9 @@
+1-tpoolnone median 149.2 p10 123.9 p90 159.2
+1-tpool50 median 147.4 p10 146.1 p90 151.3
+1-tpool0 median 151.8 p10 143.6 p90 156.4
+2-tpoolnone median 158.8 p10 151.6 p90 161.3
+2-tpool50 median 161.5 p10 159.3 p90 166.5
+2-tpool0 median 166.9 p10 162.3 p90 186.5
+3-tpoolnone median 177.9 p10 172.6 p90 204.9
+3-tpool50 median 177.1 p10 174.3 p90 181.9
+3-tpool0 median 186.3 p10 173.1 p90 231.1

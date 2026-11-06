@@ -1,0 +1,40 @@
+date: 2026-11-06 22:30:46 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --tpool 50 observe --pin --fixed --no-expert-prefetch observe --pin --fixed --no-expert-prefetch --tpool 50 hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --tpool 50
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork d01aab268 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2010.44M  free = 1061.56M  (encrypted)
+memory: System-wide memory free percentage: 77%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 22:30:47
+  gpu util: 3%
+  memory: System-wide memory free percentage: 77%
+  swap: total = 3072.00M  used = 2002.44M  free = 1069.56M  (encrypted)
+  PID    %CPU  MEM    COMMAND         
+  1901   141.5 26M+   mediaanalysisd  
+  11640  44.2  4768K- speechmaintenanc
+  0      26.5  25M+   kernel_task     
+  572    20.9  30M-   mds_stores      
+  388    18.4  13M+   opendirectoryd  
+  1      13.4  25M-   launchd         
+  469    10.8  8144K+ lsd             
+  423    10.5  13M-   runningboardd   
+  system (not in the sum): kernel_task 26
+  foreign CPU: 260% of a core (mediaanalysisd 142, speechmaintenanc 44, mds_stores 21, opendirectoryd 18, launchd 13, lsd 11, runningboardd 10)
+dirty: before: foreign CPU 260% of a core > 30% (mediaanalysisd 142, speechmaintenanc 44, mds_stores 21, opendirectoryd 18, launchd 13, lsd 11, runningboardd 10)
+background after: 22:34:30
+  gpu util: 0%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 3072.00M  used = 1970.44M  free = 1101.56M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  2481   21.1 361M-  2.1.319         
+  17567  6.0  4080K+ top             
+  99896  4.8  406M   2.1.319         
+  45244  4.1  451M+  2.1.319         
+  0      3.6  25M    kernel_task     
+  99959  3.5  322M+  2.1.319         
+  485    1.8  20M-   airportd        
+  64217  1.2  144M-  Activity Monitor
+  system (not in the sum): kernel_task 4
+  foreign CPU: 36% of a core (2.1.319 21, 2.1.319 5, 2.1.319 4, 2.1.319 4, airportd 2, Activity Monitor 1)

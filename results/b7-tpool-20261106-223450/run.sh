@@ -1,0 +1,14 @@
+#!/bin/zsh
+# B7: --tpool A/B on the compute floor, alternating, 1 prompt x 100 tokens per run, no warmup.
+# ./heavy.sh zsh $D/run.sh $D
+set -u
+D=$1; M=models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf
+source ./bench_bg.sh; caffeinate -i -w $$ &
+background before > $D/meta.txt
+for i in 1 2 3; do for v in none 50 0; do
+  extra=(); [[ $v != none ]] && extra=(--tpool $v)
+  n=$i-tpool$v
+  build/stream_bench -m $M -p data/trace_prompts.txt --mode observe --pin --fixed --no-expert-prefetch "${extra[@]}" -n 100 --prompts 1-1 -o $D/$n.tsv > $D/$n.json 2> $D/$n.stderr
+  awk -F'\t' '$2 == 1 {print $5 * 1000}' $D/$n.tsv | sort -n | awk -v n=$n '{a[NR] = $1} END {printf "%s median %.1f p10 %.1f p90 %.1f\n", n, a[int(NR/2)+1], a[int(NR*0.1)+1], a[int(NR*0.9)+1]}' | tee -a $D/medians.txt
+done; done
+background after >> $D/meta.txt

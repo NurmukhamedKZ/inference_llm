@@ -1,0 +1,91 @@
+== main: 1 threads, 17166 samples
+  self    4113  24.0%  ggml_vec_dot_q8_0_q8_0
+  self    2677  15.6%  ggml_vec_dot_q6_K_q8_K
+  self    1697   9.9%  ggml_vec_dot_iq2_s_q8_K
+  self    1633   9.5%  ggml_graph_compute_thread
+  self    1348   7.9%  ggml_vec_dot_iq3_xxs_q8_K
+  self    1334   7.8%  ggml_vec_dot_bf16
+  self     632   3.7%  ggml_vec_dot_iq4_nl_q8_0
+  self     505   2.9%  ggml_vec_dot_f32
+  self     360   2.1%  _platform_memmove
+  self     360   2.1%  ggml_compute_forward_get_rows
+  self     341   2.0%  ggml_vec_dot_q2_0_q8_0
+  self     337   2.0%  ggml_compute_forward_mul_mat
+  self     315   1.8%  ggml_vec_dot_iq2_xxs_q8_K
+  self     226   1.3%  ???
+  self     122   0.7%  ggml_compute_forward_mul_mat_id
+  self     115   0.7%  std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsor
+  self      89   0.5%  _kernelrpc_mach_vm_deallocate_trap
+  self      88   0.5%  __bsdthread_create
+  self      75   0.4%  ggml_compute_forward_gated_delta_net
+  self      71   0.4%  ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long lon
+  self      70   0.4%  expf
+  self      70   0.4%  ggml_compute_forward_dsv4_hc_post
+  self      32   0.2%  ggml_compute_forward_rms_norm_mul_fused
+  self      31   0.2%  DYLD-STUB$$memcpy
+  self      23   0.1%  quantize_row_q8_K_ref
+  incl   17144  99.9%  llama_decode
+  incl   17028  99.2%  ggml_graph_compute
+  incl     152   0.9%  ggml_threadpool_new_impl
+  incl     130   0.8%  _pthread_create
+  incl     111   0.6%  ggml_threadpool_free
+  incl     101   0.6%  _pthread_join
+  incl      20   0.1%  llama_sampler_sample
+  incl   17144  99.9%  llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)
+  incl       2   0.0%  ggml_backend_sched_alloc_graph
+  incl       1   0.0%  llama_model::build_graph(llm_graph_params const&) const
+  incl       1   0.0%  llm_graph_result::set_inputs(llama_ubatch const*)
+  incl      93   0.5%  on_tensor(ggml_tensor*, bool, void*)
+== other: 4 threads, 68664 samples
+  self   51498  75.0%  __workq_kernreturn
+  self   17120  24.9%  __semwait_signal
+  self      18   0.0%  cerror_nocancel
+  self      12   0.0%  iokit_user_client_trap
+  self       4   0.0%  -[__NSArrayM objectAtIndexedSubscript:]
+  self       3   0.0%  objc_msgSend
+  self       2   0.0%  __ggml_metal_rsets_init_block_invoke
+  self       2   0.0%  IOConnectTrap3
+  self       1   0.0%  _pthread_exit_if_canceled
+  self       1   0.0%  __error
+  self       1   0.0%  ???
+  self       1   0.0%  objc_msgSend$lock
+  self       1   0.0%  -[__NSArrayM count]
+  self       0   0.0%  start_wqthread
+  self       0   0.0%  _pthread_wqthread
+  self       0   0.0%  _dispatch_worker_thread2
+  self       0   0.0%  _dispatch_root_queue_drain
+  self       0   0.0%  _dispatch_queue_override_invoke
+  self       0   0.0%  _dispatch_queue_override_invoke.cold.3
+  self       0   0.0%  _dispatch_client_callout
+  self       0   0.0%  _dispatch_call_block_and_release
+  self       0   0.0%  usleep
+  self       0   0.0%  nanosleep
+  self       0   0.0%  cerror
+  self       0   0.0%  -[IOGPUMetalResidencySet requestResidency]
+== ggml-worker: 21141 threads, 50345 samples
+  self   11296  22.4%  ggml_vec_dot_q8_0_q8_0
+  self    9526  18.9%  ggml_graph_compute_thread
+  self    7864  15.6%  ggml_vec_dot_q6_K_q8_K
+  self    5490  10.9%  ggml_vec_dot_iq2_s_q8_K
+  self    4306   8.6%  ggml_vec_dot_iq3_xxs_q8_K
+  self    3547   7.0%  ggml_vec_dot_bf16
+  self    1844   3.7%  ggml_vec_dot_iq4_nl_q8_0
+  self    1180   2.3%  ggml_vec_dot_f32
+  self    1015   2.0%  ggml_vec_dot_q2_0_q8_0
+  self     999   2.0%  ggml_vec_dot_iq2_xxs_q8_K
+  self     780   1.5%  ggml_compute_forward_mul_mat
+  self     586   1.2%  _platform_memmove
+  self     382   0.8%  ggml_compute_forward_mul_mat_id
+  self     362   0.7%  ???
+  self     177   0.4%  ggml_compute_forward_gated_delta_net
+  self     159   0.3%  ggml_barrier
+  self     114   0.2%  ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long lon
+  self      96   0.2%  thread_start
+  self      85   0.2%  ggml_compute_forward_dsv4_hc_post
+  self      82   0.2%  ggml_graph_compute_secondary_thread
+  self      67   0.1%  expf
+  self      52   0.1%  ggml_vec_dot_q5_0_q8_0
+  self      33   0.1%  ggml_vec_dot_f16
+  self      31   0.1%  DYLD-STUB$$memcpy
+  self      31   0.1%  quantize_row_q8_K_ref
+  incl       2   0.0%  _pthread_joiner_wake

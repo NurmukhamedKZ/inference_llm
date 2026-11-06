@@ -14,6 +14,14 @@
 - **Как ловили:** замер, повтор, сверка.
 ```
 
+## Swapouts +8 ГБ за один прогон `stream_bench --repack-core` (B7)
+
+- **Симптом:** прогон пола `observe --pin --fixed --repack-core` (1 промпт × 100 токенов) шёл 12 мин вместо ~40 с; swapouts +8 046 МБ по `vm_stat` до/после, swap 2,0 → 8,1 ГБ.
+- **Корень:** override на обычный CPU-буфер при `use_extra_bufts = true` не держит тензоры в `mmap`: `llama-model-loader.cpp:1258` для `overrides->buft == ggml_backend_cpu_buffer_type()` заново выбирает буфер из списка с extra-буферами, и переупаковываемые типы уходят в `CPU_REPACK`. Доказательство — stderr: `tensor blk.N.ffn_down_exps.weight (450 MiB iq4_nl) buffer type overridden to CPU_REPACK`, 31 слой ≈ 14 ГБ анонимной памяти.
+- **Исправление:** `use_extra_bufts` остаётся выключенным; `--repack-core` назначает `CPU_REPACK` явными override только видам тензоров ядра, у которых все слои `q8_0`/`q6_K` (`stream_bench.cpp`, `repack_kinds`); такие тензоры не закрепляются `--pin`. Новые запуски с этим флагом — под предохранителем: процесс убивается, если swapouts выросли больше чем на 256 МБ (`results/b7-repack2-*/guard.sh`).
+- **Класс:** скрытая копия mmap-весов в анонимную память — **второй раз** (первый — `--repack 1`, запись ниже).
+- **Как ловили:** `vm_stat` до/после каждого прогона в скрипте замера, затем `grep "overridden to"` в stderr.
+
 ## 27 ГБ swap от разбора GGUF (до воркфлоу)
 
 - **Симптом:** после запуска `gguf_layout.py` на полных шардах swap вырос до 27,7 ГБ, система тормозила.

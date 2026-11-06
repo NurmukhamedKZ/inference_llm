@@ -1,0 +1,6 @@
+1-base median 147.2 p10 144.1 p90 163.4
+1-repack median 139.8 p10 118.0 p90 142.2
+2-base median 149.5 p10 119.8 p90 152.9
+2-repack median 147.4 p10 121.2 p90 151.8
+3-base median 158.5 p10 130.5 p90 162.2
+3-repack median 155.1 p10 130.9 p90 171.6

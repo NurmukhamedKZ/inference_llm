@@ -1,0 +1,32 @@
+background before: 23:10:22
+  gpu util: 4%
+  memory: System-wide memory free percentage: 82%
+  swap: total = 4096.00M  used = 2713.75M  free = 1382.25M  (encrypted)
+  PID    %CPU MEM    COMMAND      
+  418    12.0 584M   WindowServer 
+  2481   7.0  516M-  2.1.319      
+  99691  6.4  414M+  cmux         
+  2016   6.3  110M-  caveman-proxy
+  67855  5.4  4080K+ top          
+  668    3.6  106M   Finder       
+  0      3.3  25M    kernel_task  
+  395    0.9  12M    locationd    
+  system (not in the sum): WindowServer 12, kernel_task 3
+  foreign CPU: 24% of a core (2.1.319 7, cmux 6, caveman-proxy 6, Finder 4, locationd 1)
+swap before: total = 4096.00M  used = 2713.75M  free = 1382.25M  (encrypted)
+background after: 23:19:09
+  gpu util: 3%
+  memory: System-wide memory free percentage: 83%
+  swap: total = 4096.00M  used = 2609.75M  free = 1486.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    14.6 583M   WindowServer    
+  70197  6.4  4080K+ top             
+  2481   5.7  496M+  2.1.319         
+  0      4.5  25M    kernel_task     
+  99691  3.5  414M+  cmux            
+  45244  2.5  469M+  2.1.319         
+  99896  1.9  482M-  2.1.319         
+  64217  1.1  77M-   Activity Monitor
+  system (not in the sum): WindowServer 15, kernel_task 4
+  foreign CPU: 15% of a core (2.1.319 6, cmux 4, 2.1.319 2, 2.1.319 2, Activity Monitor 1)
+swap after: total = 4096.00M  used = 2609.75M  free = 1486.25M  (encrypted)

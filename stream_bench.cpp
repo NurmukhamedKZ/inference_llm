@@ -34,6 +34,12 @@
 //   (B5 "compute floor"). Output differs from the model's, PPL is meaningless with it.
 // --extra-sync (with a callback): one more synchronized graph split per layer, to price the
 //   callback's syncs (B5); changes nothing else.
+// --op-times FILE (B7): a measuring tool - times every graph node of the measured generation
+//   steps (the callback asks for each node); per op / tensor / weight type: calls and ms per token,
+//   weight MB per token -> FILE (.tsv). Slows the token by the per-node dispatch cost.
+// JSON graphs_reused: llama.cpp graph reuse count (llama_perf_context n_reused).
+// (B7 tried --tpool, a persistent ggml threadpool like llama-cli's, and --repack-core, llama.cpp's
+//  CPU repack of the q8_0/q6_K core: no gain, code at the tag exp/B7-tpool-repack-core.)
 // Prefill (task A6-A5): --batch N (longest prompt, default 4096) and --ubatch N (llama.cpp's piece
 //   of the prompt per graph run, default 512; = prompt length runs it in one pass, A6);
 //   --layer-read FRAC (pread for a prompt batch): a layer whose chosen experts are >= FRAC of 512 is
@@ -484,6 +490,47 @@ static bool fixed = false;
 // B5, --extra-sync: also request ffn_moe_weights_norm (and do nothing with it) - one more graph
 // split and backend sync per layer; the time difference is the price of the callback's syncs.
 static bool extra_sync = false;
+static std::string op_times_path;  // B7, --op-times FILE
+static bool op_times = false;
+
+// B7, --op-times FILE: a measuring tool - the callback asks for every graph node, so llama.cpp runs
+// the graph one node per compute call and the time between two callbacks is that node's compute
+// plus the per-call dispatch cost (the empty ops VIEW/RESHAPE/PERMUTE/TRANSPOSE measure that cost
+// alone). Generation steps of measured prompts only. FILE gets one row per (op, node name, weight
+// name and type), layer numbers stripped: calls and ms per token, weight MB per token (MUL_MAT_ID:
+// only the used experts). The first node of a decode carries the host work before the graph runs
+// (graph build or reuse, alloc, inputs); the time after the last node is its own row. Off by
+// default; it also stops llama.cpp's CPU rms_norm+mul fusion (one node per compute call).
+static bool op_active = false, op_first = false;
+static clk::time_point op_last;
+struct OpStat { long n = 0; double s = 0, bytes = 0; };
+static std::map<std::string, OpStat> op_stats;
+
+static std::string strip_layer(const char * name) {  // "blk.3.attn_q.weight" -> "attn_q.weight", "norm-3" -> "norm"
+    std::string s(name);
+    if (s.rfind("blk.", 0) == 0) s = s.substr(s.find('.', 4) + 1);
+    std::string kind;
+    layer_of(s.c_str(), &kind);
+    return kind;
+}
+
+static void op_record(ggml_tensor * t) {
+    auto now = clk::now();
+    double dt = secs(op_last, now);
+    op_last = now;
+    if (!op_active) return;
+    std::string key = std::string(ggml_op_desc(t)) + "\t" + strip_layer(t->name) + "\t";
+    double bytes = 0;
+    if (ggml_tensor * w = t->src[0]) {
+        key += strip_layer(w->name) + "\t" + ggml_type_name(w->type);
+        if (t->op == GGML_OP_MUL_MAT) bytes = (double) ggml_nbytes(w);
+        if (t->op == GGML_OP_MUL_MAT_ID) bytes = (double) w->nb[2] * ggml_nelements(t->src[2]);  // used experts
+        if (t->op == GGML_OP_GET_ROWS) bytes = (double) ggml_row_size(w->type, w->ne[0]) * ggml_nrows(t);
+    } else key += "\t";
+    if (op_first) { key = "HOST before the 1st node (+ that node)\t\t\t"; op_first = false; }
+    OpStat & o = op_stats[key];
+    o.n++; o.s += dt; o.bytes += bytes;
+}
 
 static std::set<int> apply_q1(ggml_tensor * wt) {
     std::vector<float> w;
@@ -521,7 +568,9 @@ static bool on_tensor(ggml_tensor * t, bool ask, void *) {
     int L = layer_of(t->name, &kind);
     bool want = kind == "ffn_moe_topk" || (predict_k > 0 && kind == "hc_mixed") ||
                 ((q1_thr > 0 || extra_sync) && kind == "ffn_moe_weights_norm");
-    if (ask || !want || L < 0) return want;
+    if (ask) return want || op_times;
+    if (op_times) op_record(t);
+    if (!want || L < 0) return true;
     method = mode != "hybrid" ? mode : (t->ne[1] > 1 ? "pread" : "rdadvise");
     in_batch = t->ne[1] > 1;
     if (kind == "ffn_moe_weights_norm") {
@@ -719,6 +768,7 @@ int main(int argc, char ** argv) {
         else if (a == "--by-matrix") by_matrix = true;
         else if (a == "--fixed") fixed = true;
         else if (a == "--extra-sync") extra_sync = true;
+        else if (a == "--op-times") { op_times_path = next(); op_times = true; }
         else if (a == "--moe-cache") moe_cache_mib = std::stoi(next());
         else if (a == "--batch") n_batch = std::stoi(next());
         else if (a == "--ubatch") n_ubatch = std::stoi(next());
@@ -774,7 +824,7 @@ int main(int argc, char ** argv) {
     // copying the chosen experts into Metal buffers first (llama_context::sched_copy_experts), even
     // without --gpu; --no-offload keeps them on the CPU
     cp.op_offload = offload;
-    if (mode != "none" || q1_thr > 0 || fixed) cp.cb_eval = on_tensor;
+    if (mode != "none" || q1_thr > 0 || fixed || op_times) cp.cb_eval = on_tensor;
     llama_context * ctx = llama_init_from_model(model, cp);
 
     if (!ppl_path.empty()) {
@@ -865,8 +915,11 @@ int main(int argc, char ** argv) {
             tok_seq++;
             auto f0 = faults();
             auto t1 = clk::now();
+            op_last = t1; op_active = measured; op_first = true;
             if (llama_decode(ctx, llama_batch_get_one(&id, 1)) != 0) { fprintf(stderr, "decode failed\n"); return 1; }
             double ds = secs(t1, clk::now());
+            if (op_active) { OpStat & o = op_stats["HOST after the last node\t\t\t"]; o.n++; o.s += secs(op_last, clk::now()); }
+            op_active = false;
             auto f1 = faults();
             if (measured) { tg_s += ds; tg_n++; flt_maj_tg += f1.first - f0.first; flt_min_tg += f1.second - f0.second; }
             if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\t\t\t\t\t%d\n", pi, k, ds, id);
@@ -874,6 +927,14 @@ int main(int argc, char ** argv) {
         fprintf(stderr, "prompt %d done (%s)\n", pi, measured ? "measured" : "warmup");
     }
     if (tsv) fclose(tsv);
+    if (op_times) {  // B7: per token of the measured generation
+        FILE * f = fopen(op_times_path.c_str(), "w");
+        if (!f) { fprintf(stderr, "cannot write %s\n", op_times_path.c_str()); return 1; }
+        fprintf(f, "op\tnode\tweight\ttype\tcalls_per_tok\tms_per_tok\tweight_mb_per_tok\n");
+        double n = std::max(1L, tg_n);
+        for (auto & [k, o] : op_stats) fprintf(f, "%s\t%.2f\t%.4f\t%.3f\n", k.c_str(), o.n / n, o.s * 1000 / n, o.bytes / 1e6 / n);
+        fclose(f);
+    }
     double pred_s = 0;  // the predictor's own time, over every generated token (warmup too)
     double gemv_s = 0, pick_s = 0, phint_s = 0;  // the worker may still be on its last job: read under its lock
     if (predictor) { std::lock_guard<std::mutex> l(predictor->m); pred_s = predictor->busy_s; gemv_s = t_gemv; pick_s = t_pick; phint_s = t_hint; }
@@ -889,7 +950,7 @@ int main(int argc, char ** argv) {
            "\"read_gb\":%.2f,\"wait_s\":%.2f,\"pp_disk_gb\":%.2f,\"pp_cpu_cores\":%.2f,\"pp_pool_gb\":%.2f,\"pp_wait_s\":%.2f,\"batch\":%d,\"ubatch\":%d,\"layer_read\":%.2f,\"offload\":%d,\"resident_once\":%d,\"layer_ahead\":%d,\"whole_layers\":%ld,"
            "\"predict_s\":%.2f,\"pred_ms_per_tok\":%.2f,\"pred_resident\":%ld,\"pred_dropped\":%ld,\"pred_late\":%ld,\"pred_experts\":%ld,\"pred_used\":%ld,\"pred_depth\":%d,\"pred_limit\":%d,\"fetch_ms_per_tok\":%.2f,\"load_s\":%.1f,\"hint_threads\":%d,\"hint_ms_per_tok\":%.2f,\"hint_first_ms\":%.3f,\"hint_last_ms\":%.3f,\"gemv_ms\":%.2f,\"pick_ms\":%.2f,\"hint_ms\":%.2f,"
            "\"majflt_per_tok\":%.0f,\"minflt_per_tok\":%.0f,\"pinned_gb\":%.2f,\"pin_s\":%.1f,\"gpu\":%d,\"cthreads\":%d,\"q1\":%.2f,\"q1_mean_kept\":%.2f,"
-           "\"by_matrix\":%d,\"fixed\":%d,\"moe_cache_mib\":%d}\n",
+           "\"by_matrix\":%d,\"fixed\":%d,\"moe_cache_mib\":%d,\"graphs_reused\":%d,\"op_times\":%d}\n",
            mode.c_str(), predict_k, n_threads_io, pp_n, pp_s, pp_n / pp_s, tg_n, tg_s, tg_n / tg_s, c_ranges.load(),
            c_resident.load(), c_pred_ranges.load(), c_read_bytes.load() / 1e9, t_wait,
            pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, (int) resident_once, layer_ahead, c_whole_layers.load(),
@@ -898,7 +959,8 @@ int main(int argc, char ** argv) {
            t_fetch * 1000 / std::max(1L, tok_seq.load()), load_s, hint_threads, hint_s * 1000 / std::max(1L, tok_seq.load()), hint_first_ms, hint_last_ms,
            gemv_s * 1000 / std::max(1L, tok_seq.load()), pick_s * 1000 / std::max(1L, tok_seq.load()), phint_s * 1000 / std::max(1L, tok_seq.load()),
            (double) flt_maj_tg / std::max(1L, tg_n), (double) flt_min_tg / std::max(1L, tg_n), pinned_gb, pin_s, (int) gpu, n_cthreads, q1_thr,
-           c_q1_rows ? (double) c_q1_kept / c_q1_rows : 10.0, (int) by_matrix, (int) fixed, moe_cache_mib);
+           c_q1_rows ? (double) c_q1_kept / c_q1_rows : 10.0, (int) by_matrix, (int) fixed, moe_cache_mib,
+           llama_perf_context(ctx).n_reused, (int) op_times);
     llama_sampler_free(smpl);
     llama_free(ctx);
     llama_model_free(model);

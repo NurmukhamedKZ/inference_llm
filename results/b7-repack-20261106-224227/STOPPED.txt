@@ -1,0 +1,1 @@
+Stopped by hand at 22:55 during 2-base: 1-repack (first --repack-core version, use_extra_bufts + _exps->CPU override) put iq4_nl expert tensors into CPU_REPACK, swapouts +8 GB (docs/agents/bugs.md). Numbers of 1-repack are invalid.

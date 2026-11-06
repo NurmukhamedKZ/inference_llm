@@ -1,0 +1,33 @@
+background before: 23:08:08
+  gpu util: 13%
+  memory: System-wide memory free percentage: 80%
+  swap: total = 4096.00M  used = 2841.81M  free = 1254.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.1 636M   WindowServer    
+  2016   8.6  120M-  caveman-proxy   
+  2481   7.5  503M-  2.1.319         
+  31550  6.5  15M+   NeptuneOneWallpa
+  66285  6.3  4080K+ top             
+  0      5.2  25M    kernel_task     
+  99896  4.1  515M   2.1.319         
+  45244  3.8  485M-  2.1.319         
+  system (not in the sum): WindowServer 10, kernel_task 5
+  foreign CPU: 31% of a core (caveman-proxy 9, 2.1.319 8, NeptuneOneWallpa 6, 2.1.319 4, 2.1.319 4)
+dirty: before: foreign CPU 31% of a core > 30% (caveman-proxy 9, 2.1.319 8, NeptuneOneWallpa 6, 2.1.319 4, 2.1.319 4)
+swap before: total = 4096.00M  used = 2841.81M  free = 1254.19M  (encrypted)
+background after: 23:10:02
+  gpu util: 3%
+  memory: System-wide memory free percentage: 80%
+  swap: total = 4096.00M  used = 2713.75M  free = 1382.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    11.5 584M   WindowServer    
+  67708  6.2  4080K+ top             
+  99691  4.3  408M   cmux            
+  2481   4.0  510M+  2.1.319         
+  0      3.2  25M    kernel_task     
+  64217  1.2  76M-   Activity Monitor
+  553    1.1  36M    com.apple.Driver
+  395    0.8  12M+   locationd       
+  system (not in the sum): WindowServer 12, kernel_task 3
+  foreign CPU: 11% of a core (cmux 4, 2.1.319 4, Activity Monitor 1, com.apple.Driver 1, locationd 1)
+swap after: total = 4096.00M  used = 2713.75M  free = 1382.25M  (encrypted)
