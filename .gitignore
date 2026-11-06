@@ -1,0 +1,19 @@
+# Model weights and anything derived from them (tens of GB)
+models/
+*.gguf
+
+# Our llama.cpp fork is its own git repository (branch inference-llm), see CLAUDE.md
+llama.cpp/
+
+# Build outputs
+build/
+__pycache__/
+.DS_Store
+
+# Raw measurement data (GB); logs, summaries and reports in results/ are tracked
+results/**/*.bin
+results/**/*.kld
+results/**/index.tsv
+
+# Third-party reference solution: read-only, not ours to redistribute
+sources/

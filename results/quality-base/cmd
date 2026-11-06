@@ -1,0 +1,1 @@
+llama-perplexity -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -f data/quality.txt -c 512 --chunks 8 -t 4 -lm mmap --no-repack -ngl 99 --cpu-moe --kl-divergence-base results/quality-base/logits.kld

@@ -1,0 +1,10 @@
+# Prompts for the routing trace (IMPROVEMENTS.md B3). One per line, \n = newline.
+# Mixed on purpose: languages, tasks and formats, so expert statistics are not one-topic.
+Объясни простыми словами, почему небо голубое, а закат красный.
+Write a short story (about 150 words) about a lighthouse keeper who finds a message in a bottle.
+Напиши функцию на Python, которая находит все простые числа меньше n решетом Эратосфена, с комментариями.
+A train leaves at 9:40 and travels 270 km at 90 km/h, then stops for 25 minutes and travels another 120 km at 80 km/h. When does it arrive? Show the steps.
+Переведи на английский: «Модель не помещается в память, поэтому веса экспертов читаются с SSD по мере необходимости.»
+Extract all people, dates and places from this text as JSON:\n"On 12 March 1999 Anna Petrova met John Smith in Almaty, and a year later they opened an office in Berlin."
+Составь план недели для подготовки к экзамену по линейной алгебре: по дням, с темами и задачами.
+What are the trade-offs between SQL and NoSQL databases? Answer as a bulleted list.

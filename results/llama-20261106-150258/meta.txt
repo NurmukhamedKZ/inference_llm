@@ -1,0 +1,26 @@
+date: 2026-11-06 15:02:58 +0500
+command: ./bench_llama.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 3 128 32
+host: Mac16,13, Apple M4, 16 GB
+macOS: 27.0.1 (26A434)
+llama.cpp: version: 0.9.0 (build 12110, commit cd959bae9)
+power: 'AC Power'
+low power mode: 0
+swap: total = 3072.00M  used = 1726.88M  free = 1345.12M  (encrypted)
+memory: System-wide memory free percentage: 84%
+model files:
+-rw-r--r--@ 1 nurma  staff     10946618 Nov  6 12:31 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf
+-rw-r--r--@ 1 nurma  staff  49732486272 Nov  6 14:01 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00002-of-00004.gguf
+-rw-r--r--@ 1 nurma  staff   1037181344 Nov  6 12:38 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00003-of-00004.gguf
+-rw-r--r--@ 1 nurma  staff  28800138432 Nov  6 14:31 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00004-of-00004.gguf
+top CPU processes:
+  PID  %CPU    RSS COMM
+39167  32.3  33984 /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService
+74687  17.0 474304 /Users/nurma/.local/bin/claude
+39169  12.8   7216 /System/Library/PrivateFrameworks/OSAnalyticsPrivate.framework/XPCServices/ReportCrashService.xpc/Contents/MacOS/ReportCrashService
+  668   7.5  21616 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+    1   7.2  14288 /sbin/launchd
+39168   6.1   3744 /System/Library/CoreServices/ReportCrash
+  418   6.0  39824 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+39136   4.6  24544 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  457   4.5  10784 /usr/libexec/trustd
+ 1193   4.5 168816 /Applications/cmux.app/Contents/MacOS/cmux

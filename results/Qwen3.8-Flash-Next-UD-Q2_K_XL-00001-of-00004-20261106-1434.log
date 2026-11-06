@@ -1,0 +1,16 @@
+=== all on GPU (Metal): -ngl 99
+| model                          |       size |     params | backend    | threads |         lm |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ---------: | --------------: | -------------------: |
+    SSD avg 1822 MB/s over 176 s
+=== experts on CPU, rest GPU: -ngl 99 --n-cpu-moe 99
+| model                          |       size |     params | backend    |  n_cpu_moe | threads |         lm |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ---------: | ------: | ---------: | --------------: | -------------------: |
+| qwen4exp A3B Q2_K - Medium     |  74.11 GiB |   176.94 B | BLAS,MTL   |         99 |       4 |       mmap |           pp128 |          4.29 ± 0.37 |
+| qwen4exp A3B Q2_K - Medium     |  74.11 GiB |   176.94 B | BLAS,MTL   |         99 |       4 |       mmap |            tg32 |          1.62 ± 0.19 |
+    SSD avg 595 MB/s over 273 s
+=== all on CPU: -ngl 0
+| model                          |       size |     params | backend    | threads |         lm |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ---------: | --------------: | -------------------: |
+| qwen4exp A3B Q2_K - Medium     |  74.11 GiB |   176.94 B | BLAS,MTL   |       4 |       mmap |           pp128 |          1.94 ± 0.07 |
+| qwen4exp A3B Q2_K - Medium     |  74.11 GiB |   176.94 B | BLAS,MTL   |       4 |       mmap |            tg32 |          0.81 ± 0.14 |
+    SSD avg 467 MB/s over 481 s

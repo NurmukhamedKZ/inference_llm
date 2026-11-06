@@ -1,0 +1,38 @@
+#!/bin/zsh
+# Quality check against the llama.cpp reference (IMPROVEMENTS.md, B4).
+# Usage: ./bench_quality.sh <first shard .gguf> [extra llama-perplexity flags...]
+#
+# First run (no results/quality-base/logits.kld yet): saves the reference - perplexity of
+# data/quality.txt and the full logits of every scored token (--kl-divergence-base, ~2 GB).
+# Every later run: the same text through the given flags, compared with the reference:
+# perplexity, KL divergence and top-1 agreement ("Same top p") per token.
+# Everything lands in results/quality-<date>/: meta.txt, cmd, full log, exit code.
+set -u
+MODEL=$1; shift
+BASE=results/quality-base/logits.kld
+CHUNKS=8  # 8 x 512 tokens of data/quality.txt: Russian and English Wikipedia (data/quality.sources)
+if [[ -f $BASE ]]; then MODE=compare; DIR=results/quality-$(date +%Y%m%d-%H%M%S); KLD=(--kl-divergence --kl-divergence-base $BASE)
+else MODE=base; DIR=results/quality-base; KLD=(--kl-divergence-base $BASE); fi
+mkdir -p $DIR
+caffeinate -i -w $$ &
+
+{
+  echo "date: $(date '+%F %T %z')"
+  echo "mode: $MODE"
+  echo "llama.cpp: $(llama-cli --version 2>&1 | grep -m1 version)"
+  echo "power: $(pmset -g batt | head -1 | sed "s/Now drawing from //")"
+  echo "swap: $(sysctl -n vm.swapusage)"
+  echo "text: data/quality.txt, $CHUNKS chunks x 512 tokens"
+  cat data/quality.sources
+} > $DIR/meta.txt
+
+# Reference flags: experts on the CPU via mmap, the rest on Metal, no repack (see CLAUDE.md)
+cmd=(llama-perplexity -m $MODEL -f data/quality.txt -c 512 --chunks $CHUNKS -t 4
+     -lm mmap --no-repack -ngl 99 --cpu-moe $KLD "$@")
+print -r -- "${cmd[*]}" > $DIR/cmd
+"${cmd[@]}" > $DIR/log 2>&1
+echo $? > $DIR/exit
+echo "swap after: $(sysctl -n vm.swapusage)" >> $DIR/meta.txt
+
+echo "$MODE, exit $(cat $DIR/exit), $DIR"
+grep -E "Final estimate|Mean PPL|Mean KLD|Same top p|RMS Δp|error" $DIR/log | tail -12

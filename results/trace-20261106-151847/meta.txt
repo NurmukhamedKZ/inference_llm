@@ -1,0 +1,6 @@
+date: 2026-11-06 15:18:47 +0500
+cmd: build/trace_routing -m <shard1> -p data/trace_prompts.txt -o results/trace-20261106-151847 -n 128 --input hc_mixed
+llama.cpp: version: 0.9.0 (build 12110, commit cd959bae9)
+swap: total = 2048.00M  used = 1217.56M  free = 830.44M  (encrypted)
+exit=0
+swap after: total = 2048.00M  used = 1161.56M  free = 886.44M  (encrypted)

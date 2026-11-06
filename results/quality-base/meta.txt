@@ -1,0 +1,12 @@
+date: 2026-11-06 15:15:45 +0500
+mode: base
+llama.cpp: version: 0.9.0 (build 12110, commit cd959bae9)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1342.75M  free = 1729.25M  (encrypted)
+text: data/quality.txt, 8 chunks x 512 tokens
+Wikipedia (CC BY-SA 4.0), fetched 2026-11-06 via the MediaWiki API, plain-text extracts, in this order:
+ru-Джомолунгма: revid 155262492, first 8028 chars
+en-Mount_Everest: revid 1383585725, first 9000 chars
+ru-Твердотельный_накопитель: revid 155883871, first 7181 chars
+en-Solid-state_drive: revid 1383614185, first 9000 chars
+swap after: total = 2048.00M  used = 1201.56M  free = 846.44M  (encrypted)
