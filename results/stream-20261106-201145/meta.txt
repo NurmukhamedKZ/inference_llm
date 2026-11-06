@@ -1,0 +1,18 @@
+date: 2026-11-06 20:11:45 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 1-1 -- hybrid --pin hybrid --pin --layer-ahead 256 hybrid --pin hybrid --pin --layer-ahead 256
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2096.19M  free = 975.81M  (encrypted)
+memory: System-wide memory free percentage: 75%
+prompts: data/prefill_prompts.txt 1-1, 4 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+ 1473  13.8 259984 /Users/nurma/.local/bin/claude
+  418   7.2  35440 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+64217   6.5  19056 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
+26939   1.8  52944 /Users/nurma/.local/bin/node
+26935   1.6   2848 zsh
+26941   1.6   3200 /bin/zsh
+  395   1.6   8752 /usr/libexec/locationd

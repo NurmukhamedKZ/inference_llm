@@ -1,0 +1,18 @@
+date: 2026-11-06 19:33:36 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 0-1 -- hybrid --pin hybrid --pin --layer-read 0.3 hybrid --pin --layer-read 0.6 hybrid --pin hybrid --pin --layer-read 0.3 hybrid --pin --layer-read 0.6
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1691.38M  free = 1380.62M  (encrypted)
+memory: System-wide memory free percentage: 72%
+prompts: data/prefill_prompts.txt 0-1, 4 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+ 2016  43.4  82048 /Users/nurma/.caveman/bin/caveman-proxy
+99691  36.6 137904 /Applications/cmux.app/Contents/MacOS/cmux
+45244  31.1 445376 /Users/nurma/.local/bin/claude
+  418  11.7  42240 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  578   8.1  17616 /usr/sbin/coreaudiod
+49485   6.7 635040 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+  807   5.5  21360 /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd

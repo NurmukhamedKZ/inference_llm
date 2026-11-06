@@ -1,0 +1,28 @@
+date: 2026-11-06 20:55:38 +0500
+command: ./bench_llama.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 2 512 0
+lock: waited 359 s, held by: pid 76283, since 2026-11-06 20:49:30, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin hybrid --pin --hint-threads 1 hybrid --pin --hint-threads 2 hybrid --pin --hint-threads 4 hybrid --pin
+host: Mac16,13, Apple M4, 16 GB
+macOS: 27.0.1 (26A434)
+binary: /opt/homebrew/bin/llama-bench
+llama.cpp: version: 0.9.0 (build 12110, commit cd959bae9)
+power: 'AC Power'
+low power mode: 0
+swap: total = 3072.00M  used = 2457.94M  free = 614.06M  (encrypted)
+memory: System-wide memory free percentage: 71%
+model files:
+-rw-r--r--@ 1 nurma  staff     10946618 Nov  6 12:31 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf
+-rw-r--r--@ 1 nurma  staff  49732486272 Nov  6 14:01 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00002-of-00004.gguf
+-rw-r--r--@ 1 nurma  staff   1037181344 Nov  6 12:38 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00003-of-00004.gguf
+-rw-r--r--@ 1 nurma  staff  28800138432 Nov  6 14:31 models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00004-of-00004.gguf
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418  27.0  44320 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+65153  24.8 281248 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+  578   8.8  16816 /usr/sbin/coreaudiod
+99691   7.8  69248 /Applications/cmux.app/Contents/MacOS/cmux
+36273   4.8  28496 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+  807   3.9  19232 /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+  504   3.3   9584 /usr/libexec/syspolicyd
+  419   2.2   9424 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  457   2.0   6784 /usr/libexec/trustd
+41993   1.2   2704 /System/Library/CoreServices/UniversalControl.app/Contents/MacOS/UniversalControl

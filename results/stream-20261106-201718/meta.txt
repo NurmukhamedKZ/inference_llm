@@ -1,0 +1,18 @@
+date: 2026-11-06 20:17:19 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 2-2 -- hybrid --pin hybrid --pin --ubatch 2048 hybrid --pin hybrid --pin --ubatch 2048
+lock: waited 43 s, held by: pid 27043, since 2026-11-06 20:15:55, zsh -c build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin -n 24 --prompts 1-1 2>/dev/null; build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin --predict 10 -n 24 --prompts 1-1 2>/dev/null
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2072.19M  free = 999.81M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/prefill_prompts.txt 2-2, 4 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+99896  17.9 173728 /Users/nurma/.local/bin/claude
+ 1473  14.1 214864 /Users/nurma/.local/bin/claude
+  418  14.1  38288 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  530   8.0   7168 /usr/libexec/searchpartyd
+32554   4.6   1840 caffeinate
+99691   3.9  66800 /Applications/cmux.app/Contents/MacOS/cmux
+64217   3.5  17632 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor

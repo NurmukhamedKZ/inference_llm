@@ -1,0 +1,18 @@
+date: 2026-11-06 21:08:44 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 2-2 -- hybrid --pin hybrid --pin --gpu --ubatch 2048 hybrid --pin hybrid --pin --gpu --ubatch 2048
+lock: waited 426 s, held by: pid 84636, since 2026-11-06 21:01:23, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin hybrid --pin --hint-threads 1 hybrid --pin hybrid --pin --hint-threads 1
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2377.94M  free = 694.06M  (encrypted)
+memory: System-wide memory free percentage: 72%
+prompts: data/prefill_prompts.txt 2-2, 4 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418  20.2  49328 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+99691  13.9 171024 /Applications/cmux.app/Contents/MacOS/cmux
+97287   6.9 115024 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+99959   5.5 100928 /Users/nurma/.local/bin/claude
+99698   3.6  27888 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+49521   2.5  29136 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+64217   2.3  19264 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor

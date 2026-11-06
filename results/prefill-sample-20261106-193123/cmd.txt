@@ -1,0 +1,2 @@
+build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/prefill_prompts.txt --mode hybrid --pin -n 1 --prompts 1-1 -o s512.tsv  (under ./heavy.sh, no warmup)
+sample <pid> 45 -mayDie -file s512.sample  (macOS sample, 1 ms; main thread during llama_decode of the 512-token prompt: 8936 samples)

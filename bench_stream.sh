@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Generation on real prompts with the expert prefetcher (stream_bench.cpp), mode by mode.
-# Usage: ./bench_stream.sh <first shard .gguf> [n_gen=48] [prompts=1-3] -- "<mode args>" "<mode args>" ...
+# Usage: [PROMPTS=data/prefill_prompts.txt] ./bench_stream.sh <first shard .gguf> [n_gen=48] [prompts=1-3] -- "<mode args>" "<mode args>" ...
 #   e.g. ./bench_stream.sh models/.../-00001-of-00004.gguf 48 1-3 -- "none" "pread --pin"
 # Each mode is its own process: one warmup prompt (not measured, from the end of the prompt file)
 # puts the page cache in a comparable state, then the measured prompts.
@@ -9,6 +9,7 @@
 set -u
 [[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
 MODEL=$1; NGEN=${2:-48}; RANGE=${3:-1-3}; shift 3; [[ ${1:-} == -- ]] && shift
+PROMPTS=${PROMPTS:-data/trace_prompts.txt}
 DIR=results/stream-$(date +%Y%m%d-%H%M%S)
 mkdir -p $DIR
 caffeinate -i -w $$ &
@@ -22,7 +23,7 @@ caffeinate -i -w $$ &
   echo "power: $(pmset -g batt | head -1 | sed "s/Now drawing from //")"
   echo "swap: $(sysctl -n vm.swapusage)"
   echo "memory: $(memory_pressure | tail -1)"
-  echo "prompts: data/trace_prompts.txt $RANGE, $NGEN generated tokens each, 1 warmup prompt per mode"
+  echo "prompts: $PROMPTS $RANGE, $NGEN generated tokens each, 1 warmup prompt per mode"
   echo "top CPU processes:"
   ps -Ao pid,%cpu,rss,comm -r | head -8
 } > $DIR/meta.txt
@@ -33,7 +34,9 @@ monitor() {
     local swap=$(sysctl -n vm.swapusage | awk '{sub("M", "", $6); print $6}')
     local free=$(memory_pressure | awk '/free percentage/ {sub("%", "", $NF); print $NF}')
     local wired=$(vm_stat | awk '/wired down/ {sub("\\.", "", $NF); printf "%.2f", $NF * 16384 / 1e9}')
-    print "$(date +%s)\t$mbs\t$swap\t$free\t$wired"
+    local gpu=$(ioreg -r -d 1 -w 0 -c IOAccelerator | grep -o '"Device Utilization %"=[0-9]*' | head -1 | cut -d= -f2)
+    local rss=$(ps -o rss= -p $(pgrep -nx stream_bench || echo 0) 2>/dev/null | awk '{printf "%.2f", $1 / 1e6}')
+    print "$(date +%s)\t$mbs\t$swap\t$free\t$wired\t${gpu:-nan}\t${rss:-nan}"
   done
 }
 
@@ -41,10 +44,10 @@ i=0
 for args in "$@"; do
   i=$((i + 1))
   name=$i-${${args// /}//--/}
-  cmd=(build/stream_bench -m $MODEL -p data/trace_prompts.txt -n $NGEN --prompts $RANGE --warmup 1
+  cmd=(build/stream_bench -m $MODEL -p $PROMPTS -n $NGEN --prompts $RANGE --warmup 1
        -o $DIR/$name.tsv --mode ${=args})
   print -r -- "${cmd[*]}" > $DIR/$name.cmd
-  print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct\twired_GB" > $DIR/$name.monitor.tsv
+  print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct\twired_GB\tgpu_util_pct\trss_GB" > $DIR/$name.monitor.tsv
   vm_stat > $DIR/$name.vm_before
   monitor >> $DIR/$name.monitor.tsv &
   mon=$!

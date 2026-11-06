@@ -1,0 +1,18 @@
+date: 2026-11-06 20:29:27 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 2-2 -- hybrid --pin --ubatch 2048 hybrid --pin --ubatch 2048 --layer-ahead 256 hybrid --pin --gpu --ubatch 2048 hybrid --pin --gpu --ubatch 2048 --layer-ahead 256 hybrid --pin --gpu hybrid --pin --ubatch 2048 hybrid --pin --ubatch 2048 --layer-ahead 256 hybrid --pin --gpu --ubatch 2048 hybrid --pin --gpu --ubatch 2048 --layer-ahead 256 hybrid --pin --gpu
+lock: waited 259 s, held by: pid 33856, since 2026-11-06 20:24:43, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin hybrid --pin --resident-first hybrid --pin hybrid --pin --resident-first
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2048.19M  free = 1023.81M  (encrypted)
+memory: System-wide memory free percentage: 75%
+prompts: data/prefill_prompts.txt 2-2, 4 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+ 1473   2.1 171888 /Users/nurma/.local/bin/claude
+  668   1.2   4896 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  362   1.0   4880 /System/Library/CoreServices/powerd.bundle/powerd
+45583   1.0   2816 zsh
+  418   0.9  26864 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+99691   0.8  57216 /Applications/cmux.app/Contents/MacOS/cmux
+  553   0.7  39904 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN

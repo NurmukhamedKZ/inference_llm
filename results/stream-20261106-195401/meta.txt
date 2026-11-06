@@ -1,0 +1,18 @@
+date: 2026-11-06 19:54:01 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 0-1 -- hybrid --pin hybrid --pin --no-offload hybrid --pin --gpu hybrid --pin hybrid --pin --no-offload hybrid --pin --gpu
+lock: waited 89 s, held by: pid 99824, since 2026-11-06 19:51:50, zsh -c build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin -n 16 --prompts 1-1 -o /private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm/6eafd9ae-1b85-414c-a034-f8d248eeb587/scratchpad/a.tsv 2>/dev/null; build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin --predict 10 -n 16 --prompts 1-1 -o /private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm/6eafd9ae-1b85-414c-a034-f8d248eeb587/scratchpad/b.tsv 2>/dev/null; build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin --resident-first -n 16 --prompts 1-1 -o /private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm/6eafd9ae-1b85-414c-a034-f8d248eeb587/scratchpad/c.tsv 2>/private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm/6eafd9ae-1b85-414c-a034-f8d248eeb587/scratchpad/c.err
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2075.31M  free = 996.69M  (encrypted)
+memory: System-wide memory free percentage: 67%
+prompts: data/prefill_prompts.txt 0-1, 4 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418  11.7  28864 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1473  10.2 247184 /Users/nurma/.local/bin/claude
+  422   8.0  26880 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+31550   6.4   8352 /System/Library/ExtensionKit/Extensions/NeptuneOneWallpaper.appex/Contents/MacOS/NeptuneOneWallpaper
+ 7171   4.8   1840 caffeinate
+64217   3.1  17376 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
+99691   2.7  78832 /Applications/cmux.app/Contents/MacOS/cmux

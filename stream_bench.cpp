@@ -26,6 +26,15 @@
 //   (B5 "compute floor"). Output differs from the model's, PPL is meaningless with it.
 // --extra-sync (with a callback): one more synchronized graph split per layer, to price the
 //   callback's syncs (B5); changes nothing else.
+// Prefill (task A6-A5): --batch N (longest prompt, default 4096) and --ubatch N (llama.cpp's piece
+//   of the prompt per graph run, default 512; = prompt length runs it in one pass, A6);
+//   --layer-read FRAC (pread for a prompt batch): a layer whose chosen experts are >= FRAC of 512 is
+//   read whole, three expert tensors in 16 MB chunks (A5; 0 = off). --selftest checks that rule.
+//   --layer-ahead N: a prompt batch of >= N tokens reads every layer whole and queues the next layer
+//   in the background while this one computes (A5, two buffers).
+//   --resident-once: a prompt batch asks mincore once per expert tensor, not once per expert range.
+//   --no-offload: prompt batches compute the experts on the CPU instead of copying them to Metal.
+//   Per prompt the .tsv gets disk GB (this process, proc_pid_rusage), CPU seconds, pool GB, wait s.
 //
 // Build: clang++ -std=c++17 -O2 -DACCELERATE_NEW_LAPACK stream_bench.cpp -framework Accelerate -Illama.cpp/include -Illama.cpp/ggml/include \
 //   -Lllama.cpp/build/bin -lllama -lggml -lggml-base -Wl,-rpath,$PWD/llama.cpp/build/bin \
@@ -42,11 +51,13 @@
 #include <Accelerate/Accelerate.h>
 
 #include <fcntl.h>
+#include <libproc.h>
 #include <sys/resource.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
 #include <algorithm>
+#include <cassert>
 #include <cerrno>
 #include <cmath>
 #include <iterator>
@@ -128,7 +139,7 @@ struct Pool {
         done.wait(l, [&] { return pending[layer] == 0; });
     }
     void run() {
-        std::vector<char> buf(2 << 20);
+        std::vector<char> buf(16 << 20);  // one pread per job: an expert (<= 1 MB) or an A5 chunk
         for (;;) {
             Job j;
             {
@@ -165,6 +176,16 @@ static int predict_k = 0;
 static Pool * pool = nullptr;
 static std::vector<int> hc_seen;
 
+// A5: when a prompt batch chose at least this share of a layer's experts, read the layer's three
+// expert tensors whole, in chunks of layer_chunk bytes, instead of expert by expert. 0 = off.
+static float layer_frac = 0;
+static const size_t layer_chunk = 16 << 20;
+static std::atomic<long> c_whole_layers{0};
+
+static bool read_whole_layer(size_t n_chosen, int n_experts, float frac) {
+    return frac > 0 && n_chosen >= frac * n_experts;
+}
+
 static bool resident(const Shard & s, size_t off, size_t len) {
     size_t a = off / page * page, e = (off + len + page - 1) / page * page;
     std::vector<char> vec((e - a) / page);
@@ -173,12 +194,58 @@ static bool resident(const Shard & s, size_t off, size_t len) {
     return true;
 }
 
+// --resident-once: in a prompt batch ask mincore once per expert tensor of the layer (3 calls)
+// instead of once per chosen range (~1500 calls, ~20% of a 512-token prefill by `sample`)
+static bool resident_once = false, in_batch = false;
+
+// The layer's three expert tensors whole, in layer_chunk pieces (A5). The pieces' offsets are the
+// same on every call, so a piece already queued (an earlier read-ahead) is not queued again.
+static void read_layer(int layer, bool urgent) {
+    c_whole_layers++;
+    for (int p = 0; p < 3; p++) {
+        const Slice & sl = exps[layer][p];
+        const Shard & sh = shards[sl.shard];
+        for (size_t o = 0, total = sl.bytes * n_expert; o < total; o += layer_chunk) {
+            size_t off = sl.off + o, len = std::min(layer_chunk, total - o);
+            c_ranges++;
+            if (pool->queued(sl.shard, off)) continue;
+            if (resident(sh, off, len)) { c_resident++; continue; }
+            pool->push({(size_t) sl.shard, off, len, layer}, urgent);
+        }
+    }
+}
+
+// --layer-ahead N: in a prompt batch of >= N tokens every layer is read whole, and the next layer
+// is queued (background) as soon as this one's reads are, so it streams in while this layer computes
+// (A5, two buffers). 0 = off.
+static int layer_ahead = 0;
+
 // N3, --by-matrix: hint in the order the CPU computes the layer - every expert's gate, then every
 // up, then every down (the graph runs ffn_moe_gate, ffn_moe_up, ffn_moe_down; mul_mat_id walks
 // experts by ascending id, as std::set does). Default: expert by expert (e1 gate, e1 up, e1 down, e2 ...)
 static bool by_matrix = false;
 
 static void fetch(int layer, const std::set<int> & ids, bool predicted) {
+    if (method == "pread" && !predicted && read_whole_layer(ids.size(), n_expert, layer_frac)) {
+        read_layer(layer, true);
+        return;
+    }
+    std::array<std::vector<char>, 3> rv;  // page residency of each whole expert tensor, if asked
+    std::array<size_t, 3> ra{};
+    if (method == "pread" && !predicted && resident_once && in_batch)
+        for (int p = 0; p < 3; p++) {
+            const Slice & sl = exps[layer][p];
+            size_t a = sl.off / page * page, e = (sl.off + sl.bytes * n_expert + page - 1) / page * page;
+            rv[p].resize((e - a) / page);
+            ra[p] = a;
+            if (mincore(shards[sl.shard].map + a, e - a, rv[p].data()) != 0) rv[p].clear();  // fall back
+        }
+    auto is_resident = [&](int p, const Shard & sh, size_t off, size_t len) {
+        if (rv[p].empty()) return resident(sh, off, len);
+        for (size_t i = (off - ra[p]) / page; i <= (off + len - 1 - ra[p]) / page; i++)
+            if (!(rv[p][i] & 1)) return false;
+        return true;
+    };
     auto one = [&](int e, int p) {
         const Slice & sl = exps[layer][p];
         const Shard & sh = shards[sl.shard];
@@ -192,7 +259,7 @@ static void fetch(int layer, const std::set<int> & ids, bool predicted) {
             fcntl(sh.fd, F_RDADVISE, &ra);
         } else if (method == "pread") {
             if (pool->queued(sl.shard, off)) return;  // a prediction is already reading it
-            if (resident(sh, off, len)) { c_resident++; return; }
+            if (is_resident(p, sh, off, len)) { c_resident++; return; }
             pool->push({(size_t) sl.shard, off, len, layer}, !predicted);
         }
     };
@@ -285,6 +352,7 @@ static bool on_tensor(ggml_tensor * t, bool ask, void *) {
                 ((q1_thr > 0 || extra_sync) && kind == "ffn_moe_weights_norm");
     if (ask || !want || L < 0) return want;
     method = mode != "hybrid" ? mode : (t->ne[1] > 1 ? "pread" : "rdadvise");
+    in_batch = t->ne[1] > 1;
     if (kind == "ffn_moe_weights_norm") {
         if (q1_thr <= 0) return true;  // --extra-sync: requested only to split the graph once more
         std::set<int> ids = apply_q1(t);
@@ -333,7 +401,11 @@ static bool on_tensor(ggml_tensor * t, bool ask, void *) {
     rows(t, top);
     std::set<int> ids(top.begin(), top.end());
     if (method == "pread") pool->promote(L);
-    fetch(L, ids, false);
+    if (method == "pread" && layer_ahead > 0 && t->ne[1] > 1 && t->ne[1] >= layer_ahead) {
+        read_layer(L, true);
+        // not the last layer: a prompt batch computes it for the last token only (10 experts)
+        if (L + 2 < n_layer) read_layer(L + 1, false);
+    } else fetch(L, ids, false);
     if (method == "pread") {
         auto t0 = clk::now();
         pool->wait_layer(L);  // only this layer's reads; the next layer's guesses keep going
@@ -442,8 +514,8 @@ static double perplexity(llama_context * ctx, const llama_vocab * vocab, const s
 
 int main(int argc, char ** argv) {
     std::string model_path, prompts_path, out_path, range = "1-4", ppl_path;
-    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_ubatch = 512;
-    bool pin = false, gpu = false;
+    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 512;
+    bool pin = false, gpu = false, offload = true;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
         auto next = [&]() { return std::string(i + 1 < argc ? argv[++i] : ""); };
@@ -466,7 +538,21 @@ int main(int argc, char ** argv) {
         else if (a == "--fixed") fixed = true;
         else if (a == "--extra-sync") extra_sync = true;
         else if (a == "--moe-cache") moe_cache_mib = std::stoi(next());
+        else if (a == "--batch") n_batch = std::stoi(next());
         else if (a == "--ubatch") n_ubatch = std::stoi(next());
+        else if (a == "--layer-read") layer_frac = std::stof(next());
+        else if (a == "--no-offload") offload = false;
+        else if (a == "--resident-once") resident_once = true;
+        else if (a == "--layer-ahead") layer_ahead = std::stoi(next());
+        else if (a == "--selftest") {
+            // A5 threshold: nothing chosen, everything chosen, exactly at and just under the threshold, off
+            assert(!read_whole_layer(0, 512, 0.3f));
+            assert(read_whole_layer(512, 512, 0.3f));
+            assert(read_whole_layer(256, 512, 0.5f) && !read_whole_layer(255, 512, 0.5f));
+            assert(!read_whole_layer(512, 512, 0));
+            puts("selftest ok");
+            return 0;
+        }
         else { fprintf(stderr, "unknown argument %s\n", a.c_str()); return 1; }
     }
     page = (size_t) getpagesize();
@@ -493,10 +579,16 @@ int main(int argc, char ** argv) {
     const llama_vocab * vocab = llama_model_get_vocab(model);
     auto cp = llama_context_default_params();
     cp.n_ctx = 4096;
-    cp.n_batch = 512;
-    cp.n_ubatch = n_ubatch;  // --ubatch 8: --ppl through the moe-cache path (it serves ubatches <= 32 only)
+    cp.n_batch = n_batch;    // the longest prompt that one llama_decode takes (A6)
+    // llama.cpp runs the prompt through the graph in pieces of this many tokens (A6); --ubatch 8:
+    // --ppl through the moe-cache path (it serves ubatches <= 32 only)
+    cp.n_ubatch = n_ubatch;
     cp.n_threads = cp.n_threads_batch = n_cthreads;
     cp.moe_cache_size = (size_t) moe_cache_mib << 20;  // N1: llama.cpp's expert cache on Metal (needs --gpu)
+    // by default a batch of >= 32 tokens runs the CPU-side expert matmuls (MUL_MAT_ID) on Metal,
+    // copying the chosen experts into Metal buffers first (llama_context::sched_copy_experts), even
+    // without --gpu; --no-offload keeps them on the CPU
+    cp.op_offload = offload;
     if (mode != "none" || q1_thr > 0 || fixed) cp.cb_eval = on_tensor;
     llama_context * ctx = llama_init_from_model(model, cp);
 
@@ -527,7 +619,7 @@ int main(int argc, char ** argv) {
     }
     int lo = std::stoi(range.substr(0, range.find('-'))), hi = std::stoi(range.substr(range.find('-') + 1));
     FILE * tsv = out_path.empty() ? nullptr : fopen(out_path.c_str(), "w");
-    if (tsv) fprintf(tsv, "prompt\tphase\tstep\ttokens\tseconds\n");
+    if (tsv) fprintf(tsv, "prompt\tphase\tstep\ttokens\tseconds\tdisk_gb\tcpu_s\tpool_gb\twait_s\n");
 
     auto sp = llama_sampler_chain_default_params();
     llama_sampler * smpl = llama_sampler_chain_init(sp);
@@ -539,6 +631,17 @@ int main(int argc, char ** argv) {
     double pp_s = 0, tg_s = 0;
     long flt_maj_tg = 0, flt_min_tg = 0;  // page faults of this process while generating
     auto faults = [] { struct rusage u; getrusage(RUSAGE_SELF, &u); return std::make_pair((long) u.ru_majflt, (long) u.ru_minflt); };
+    // prefill profile: this process's bytes from the disk (page faults, our reads and the kernel's
+    // read-ahead for them), CPU time of all its threads, our pool's bytes and the layers' wait for it
+    struct Use { double disk_gb, cpu_s, pool_gb, wait_s; };
+    auto use = [] {
+        rusage_info_v4 ri;
+        proc_pid_rusage(getpid(), RUSAGE_INFO_V4, (rusage_info_t *) &ri);
+        struct rusage u; getrusage(RUSAGE_SELF, &u);
+        auto tv = [](timeval t) { return t.tv_sec + t.tv_usec / 1e6; };
+        return Use{ri.ri_diskio_bytesread / 1e9, tv(u.ru_utime) + tv(u.ru_stime), c_read_bytes.load() / 1e9, t_wait};
+    };
+    Use pp_use{0, 0, 0, 0};
     long pp_n = 0, tg_n = 0;
     std::vector<int> order;
     for (int w = 0; w < warmup; w++) order.push_back(-1 - w);  // warmup prompts: from the end of the file
@@ -552,11 +655,18 @@ int main(int argc, char ** argv) {
         int n = llama_tokenize(vocab, text.c_str(), (int) text.size(), tok.data(), (int) tok.size(), false, true);
         tok.resize(n);
         std::fill(hc_seen.begin(), hc_seen.end(), 0);
+        if (n > n_batch) { fprintf(stderr, "prompt %d: %d tokens > --batch %d\n", pi, n, n_batch); return 1; }
+        auto u0 = use();
         auto t0 = clk::now();
         if (llama_decode(ctx, llama_batch_get_one(tok.data(), n)) != 0) { fprintf(stderr, "prompt decode failed\n"); return 1; }
         double s = secs(t0, clk::now());
-        if (measured) { pp_s += s; pp_n += n; }
-        if (tsv) fprintf(tsv, "%d\t0\t0\t%d\t%.4f\n", pi, n, s);
+        auto u1 = use();
+        Use d{u1.disk_gb - u0.disk_gb, u1.cpu_s - u0.cpu_s, u1.pool_gb - u0.pool_gb, u1.wait_s - u0.wait_s};
+        if (measured) {
+            pp_s += s; pp_n += n;
+            pp_use = {pp_use.disk_gb + d.disk_gb, pp_use.cpu_s + d.cpu_s, pp_use.pool_gb + d.pool_gb, pp_use.wait_s + d.wait_s};
+        }
+        if (tsv) fprintf(tsv, "%d\t0\t0\t%d\t%.4f\t%.3f\t%.2f\t%.3f\t%.3f\n", pi, n, s, d.disk_gb, d.cpu_s, d.pool_gb, d.wait_s);
         llama_sampler_reset(smpl);
         int steps = measured ? n_gen : 16;
         for (int k = 0; k < steps; k++) {
@@ -569,17 +679,18 @@ int main(int argc, char ** argv) {
             double ds = secs(t1, clk::now());
             auto f1 = faults();
             if (measured) { tg_s += ds; tg_n++; flt_maj_tg += f1.first - f0.first; flt_min_tg += f1.second - f0.second; }
-            if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\n", pi, k, ds);
+            if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\t\t\t\t\n", pi, k, ds);
         }
         fprintf(stderr, "prompt %d done (%s)\n", pi, measured ? "measured" : "warmup");
     }
     if (tsv) fclose(tsv);
     printf("{\"mode\":\"%s\",\"predict\":%d,\"io_threads\":%d,\"pp_tokens\":%ld,\"pp_s\":%.2f,\"pp_tps\":%.3f,"
            "\"tg_tokens\":%ld,\"tg_s\":%.2f,\"tg_tps\":%.3f,\"ranges\":%ld,\"resident\":%ld,\"pred_ranges\":%ld,"
-           "\"read_gb\":%.2f,\"wait_s\":%.2f,\"predict_s\":%.2f,\"majflt_per_tok\":%.0f,\"minflt_per_tok\":%.0f,\"pinned_gb\":%.2f,\"pin_s\":%.1f,\"gpu\":%d,\"cthreads\":%d,\"q1\":%.2f,\"q1_mean_kept\":%.2f,"
+           "\"read_gb\":%.2f,\"wait_s\":%.2f,\"pp_disk_gb\":%.2f,\"pp_cpu_cores\":%.2f,\"pp_pool_gb\":%.2f,\"pp_wait_s\":%.2f,\"batch\":%d,\"ubatch\":%d,\"layer_read\":%.2f,\"offload\":%d,\"resident_once\":%d,\"layer_ahead\":%d,\"whole_layers\":%ld,\"predict_s\":%.2f,\"majflt_per_tok\":%.0f,\"minflt_per_tok\":%.0f,\"pinned_gb\":%.2f,\"pin_s\":%.1f,\"gpu\":%d,\"cthreads\":%d,\"q1\":%.2f,\"q1_mean_kept\":%.2f,"
            "\"by_matrix\":%d,\"fixed\":%d,\"moe_cache_mib\":%d}\n",
            mode.c_str(), predict_k, n_threads_io, pp_n, pp_s, pp_n / pp_s, tg_n, tg_s, tg_n / tg_s, c_ranges.load(),
-           c_resident.load(), c_pred_ranges.load(), c_read_bytes.load() / 1e9, t_wait, t_predict,
+           c_resident.load(), c_pred_ranges.load(), c_read_bytes.load() / 1e9, t_wait,
+           pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, (int) resident_once, layer_ahead, c_whole_layers.load(), t_predict,
            (double) flt_maj_tg / std::max(1L, tg_n), (double) flt_min_tg / std::max(1L, tg_n), pinned_gb, pin_s, (int) gpu, n_cthreads, q1_thr,
            c_q1_rows ? (double) c_q1_kept / c_q1_rows : 10.0, (int) by_matrix, (int) fixed, moe_cache_mib);
     llama_sampler_free(smpl);
