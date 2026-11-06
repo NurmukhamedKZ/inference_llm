@@ -1,0 +1,1 @@
+{"mode":"hybrid","predict":0,"io_threads":8,"pp_tokens":143,"pp_s":26.61,"pp_tps":5.374,"tg_tokens":144,"tg_s":34.86,"tg_tps":4.131,"ranges":297549,"resident":1702,"pred_ranges":0,"read_gb":40.78,"wait_s":11.00,"predict_s":0.00,"majflt_per_tok":19497,"minflt_per_tok":5749,"pinned_gb":4.41,"pin_s":0.1,"gpu":0,"cthreads":6,"q1":0.00,"q1_mean_kept":10.00}

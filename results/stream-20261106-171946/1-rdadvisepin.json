@@ -1,0 +1,1 @@
+{"mode":"rdadvise","predict":0,"io_threads":8,"pp_tokens":143,"pp_s":30.22,"pp_tps":4.732,"tg_tokens":144,"tg_s":32.75,"tg_tps":4.397,"ranges":297549,"resident":0,"pred_ranges":0,"read_gb":0.00,"wait_s":0.00,"predict_s":0.00,"majflt_per_tok":16664,"minflt_per_tok":5892,"pinned_gb":4.41,"pin_s":0.1,"gpu":0,"cthreads":4,"q1":0.00,"q1_mean_kept":10.00}

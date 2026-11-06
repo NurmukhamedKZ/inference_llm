@@ -17,3 +17,6 @@ results/**/index.tsv
 
 # Third-party reference solution: read-only, not ours to redistribute
 sources/
+
+# Cloned third-party repos for research (research/TASK.md)
+research/repos/
