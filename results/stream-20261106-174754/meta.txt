@@ -1,0 +1,17 @@
+date: 2026-11-06 17:47:54 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin hybrid --pin rdadvise --pin
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1746.81M  free = 1325.19M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+93067   9.2 157408 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+  418   9.1  33584 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  578   9.0  16992 /usr/sbin/coreaudiod
+  423   5.5  13200 /usr/libexec/runningboardd
+  807   5.2  19840 /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+  663   4.9  22592 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  352   4.6  12016 /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted
