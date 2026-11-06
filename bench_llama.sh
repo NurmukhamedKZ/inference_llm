@@ -17,6 +17,7 @@
 # command buffer touches resident; a 74 GiB mmap is over recommendedMaxWorkingSetSize (12.7 GB)
 # and fails with kIOGPUCommandBufferCallbackErrorOutOfMemory (results/gpu-debug.log, 2026-11-06).
 set -u
+[[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
 BIN=${LLAMA_BIN_DIR:-$(dirname $(command -v llama-cli))}  # LLAMA_BIN_DIR=llama.cpp/build/bin for our fork
 MODEL=$1; REPS=${2:-3}; PP=${3:-128}; TG=${4:-32}
 DIR=results/llama-$(date +%Y%m%d-%H%M%S)
@@ -26,6 +27,7 @@ caffeinate -i -w $$ &  # the Mac must not sleep mid-measurement
 {
   echo "date: $(date '+%F %T %z')"
   echo "command: $0 $*"
+  echo "lock: waited ${HEAVY_LOCK_WAITED:-?} s${HEAVY_LOCK_BUSY:+, held by: $HEAVY_LOCK_BUSY}"
   echo "host: $(sysctl -n hw.model), $(sysctl -n machdep.cpu.brand_string), $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
   echo "macOS: $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
   echo "binary: $(command -v $BIN/llama-bench || echo $BIN/llama-bench)"

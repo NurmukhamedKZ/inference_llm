@@ -8,6 +8,7 @@
 # perplexity, KL divergence and top-1 agreement ("Same top p") per token.
 # Everything lands in results/quality-<date>/: meta.txt, cmd, full log, exit code.
 set -u
+[[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
 BIN=${LLAMA_BIN_DIR:-$(dirname $(command -v llama-cli))}  # LLAMA_BIN_DIR=llama.cpp/build/bin for our fork
 MODEL=$1; shift
 BASE=results/quality-base/logits.kld
@@ -20,6 +21,7 @@ caffeinate -i -w $$ &
 {
   echo "date: $(date '+%F %T %z')"
   echo "mode: $MODE"
+  echo "lock: waited ${HEAVY_LOCK_WAITED:-?} s${HEAVY_LOCK_BUSY:+, held by: $HEAVY_LOCK_BUSY}"
   echo "binary: $(command -v $BIN/llama-perplexity || echo $BIN/llama-perplexity)"
   echo "llama.cpp: $($BIN/llama-perplexity --version 2>&1 | grep -m1 version)"
   echo "power: $(pmset -g batt | head -1 | sed "s/Now drawing from //")"

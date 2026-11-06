@@ -1,9 +1,10 @@
+# No trailing slash where worktree.sh puts a symlink: "dir/" never matches a symlink
 # Model weights and anything derived from them (tens of GB)
-models/
+/models
 *.gguf
 
 # Our llama.cpp fork is its own git repository (branch inference-llm), see CLAUDE.md
-llama.cpp/
+/llama.cpp
 
 # Build outputs
 build/
@@ -16,7 +17,10 @@ results/**/*.kld
 results/**/index.tsv
 
 # Third-party reference solution: read-only, not ours to redistribute
-sources/
+/sources
 
 # Cloned third-party repos for research (research/TASK.md)
-research/repos/
+/research/repos
+
+# Coder worktrees (worktree.sh)
+/.claude/worktrees/

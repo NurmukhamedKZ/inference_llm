@@ -7,6 +7,7 @@
 # Saves in results/stream-<date>/: meta.txt, per mode <i>-<name>.{cmd,json,tsv,stderr,exit,monitor.tsv},
 # summary.md (python3 stream_summary.py <dir>).
 set -u
+[[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
 MODEL=$1; NGEN=${2:-48}; RANGE=${3:-1-3}; shift 3; [[ ${1:-} == -- ]] && shift
 DIR=results/stream-$(date +%Y%m%d-%H%M%S)
 mkdir -p $DIR
@@ -15,6 +16,7 @@ caffeinate -i -w $$ &
 {
   echo "date: $(date '+%F %T %z')"
   echo "command: $0 $MODEL $NGEN $RANGE -- $*"
+  echo "lock: waited ${HEAVY_LOCK_WAITED:-?} s${HEAVY_LOCK_BUSY:+, held by: $HEAVY_LOCK_BUSY}"
   echo "host: $(sysctl -n hw.model), $(sysctl -n machdep.cpu.brand_string), $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
   echo "binary: build/stream_bench (llama.cpp fork $(git -C llama.cpp rev-parse --short HEAD) $(git -C llama.cpp status --porcelain | wc -l | tr -d ' ') local changes)"
   echo "power: $(pmset -g batt | head -1 | sed "s/Now drawing from //")"

@@ -69,6 +69,8 @@ SSD, замер `bench_ssd.py` (чтение мимо кэша ОС, `F_NOCACHE`
 | `stream_bench.cpp` → `build/stream_bench` | **текущий лучший движок**: генерация на реальных промптах через форк llama.cpp + предвыборщик экспертов в callback графа. Режимы `--mode none / observe / madvise / rdadvise / pread / hybrid`, `--pin` (mlock ядра, C1), `--predict K` (P1), `--q1 THR`, `--gpu`, `--cthreads`, `--ppl FILE --chunks N` (perplexity как у llama-perplexity — для проверки качества). Сборка и описание — в шапке файла |
 | `bench_stream.sh` + `stream_summary.py` | серия режимов `stream_bench` с прогревом и журналом: `./bench_stream.sh <шард 1> 48 1-3 -- "rdadvise --pin" "hybrid --pin" …` → `results/stream-<дата>/summary.md` |
 | `gguf_layout.py` | раскладка тензоров по заголовкам GGUF, работает и на обрезанных файлах |
+| `heavy.sh` | общая блокировка тяжёлых запусков для параллельных кодеров: `./heavy.sh <команда…>`; `bench_*.sh` берут её сами; `--selftest` |
+| `worktree.sh` | worktree кодера с симлинками на модель и большие данные: `./worktree.sh task/<…> [--fork]`, `./worktree.sh --rm task/<…>` |
 | `results/` | логи замеров (создаётся скриптами) |
 | `sources/` | чужое решение хакатона (стриминг NF4-весов на T4 для QLoRA) — только читать, не править; разбор идей в `IMPROVEMENTS.md`, раздел S |
 
