@@ -1,0 +1,1 @@
+build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt -n 32 --prompts 1-2 --warmup 1 -o results/stream-20261106-182009/8-nonegpupinmoe-cache6000.tsv --mode none --gpu --pin --moe-cache 6000

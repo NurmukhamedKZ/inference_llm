@@ -4,7 +4,7 @@
 #   e.g. ./bench_stream.sh models/.../-00001-of-00004.gguf 48 1-3 -- "none" "pread --pin"
 # Each mode is its own process: one warmup prompt (not measured, from the end of the prompt file)
 # puts the page cache in a comparable state, then the measured prompts.
-# Saves in results/stream-<date>/: meta.txt, per mode <i>-<name>.{cmd,json,tsv,stderr,exit,monitor.tsv},
+# Saves in results/stream-<date>/: meta.txt, per mode <i>-<name>.{cmd,json,tsv,stderr,exit,monitor.tsv,vm_before,vm_after},
 # summary.md (python3 stream_summary.py <dir>).
 set -u
 [[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
@@ -32,7 +32,8 @@ monitor() {
     local mbs=$(iostat -d -c 2 -w 1 disk0 | tail -1 | awk '{print $3}')
     local swap=$(sysctl -n vm.swapusage | awk '{sub("M", "", $6); print $6}')
     local free=$(memory_pressure | awk '/free percentage/ {sub("%", "", $NF); print $NF}')
-    print "$(date +%s)\t$mbs\t$swap\t$free"
+    local wired=$(vm_stat | awk '/wired down/ {sub("\\.", "", $NF); printf "%.2f", $NF * 16384 / 1e9}')
+    print "$(date +%s)\t$mbs\t$swap\t$free\t$wired"
   done
 }
 
@@ -43,11 +44,13 @@ for args in "$@"; do
   cmd=(build/stream_bench -m $MODEL -p data/trace_prompts.txt -n $NGEN --prompts $RANGE --warmup 1
        -o $DIR/$name.tsv --mode ${=args})
   print -r -- "${cmd[*]}" > $DIR/$name.cmd
-  print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct" > $DIR/$name.monitor.tsv
+  print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct\twired_GB" > $DIR/$name.monitor.tsv
+  vm_stat > $DIR/$name.vm_before
   monitor >> $DIR/$name.monitor.tsv &
   mon=$!
   "${cmd[@]}" > $DIR/$name.json 2> $DIR/$name.stderr
   echo $? > $DIR/$name.exit
+  vm_stat > $DIR/$name.vm_after
   kill $mon 2>/dev/null
   echo "$name: exit $(cat $DIR/$name.exit) $(cat $DIR/$name.json)"
 done

@@ -1,0 +1,18 @@
+date: 2026-11-06 19:24:33 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- observe --pin --fixed observe --pin --fixed --extra-sync observe --gpu --pin --fixed observe --gpu --pin --fixed --extra-sync observe --gpu --pin --fixed --moe-cache 2000 observe --gpu --pin --fixed --moe-cache 2000 --extra-sync hybrid --pin observe --pin --fixed
+lock: waited 213 s, held by: pid 55968, since 2026-11-06 19:19:21, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 0-1 -- hybrid --pin hybrid --pin --gpu hybrid --pin hybrid --pin --gpu
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1715.38M  free = 1356.62M  (encrypted)
+memory: System-wide memory free percentage: 66%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418  20.5  35040 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  578   9.0  17168 /usr/sbin/coreaudiod
+  807   6.0  20496 /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+49485   4.9  86096 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+99691   2.8  56592 /Applications/cmux.app/Contents/MacOS/cmux
+  423   2.0   9008 /usr/libexec/runningboardd
+68690   1.6   2800 zsh

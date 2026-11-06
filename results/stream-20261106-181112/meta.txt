@@ -1,0 +1,17 @@
+date: 2026-11-06 18:11:12 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin hybrid --pin --by-matrix hybrid --pin hybrid --pin --by-matrix
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 2048.00M  used = 977.25M  free = 1070.75M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  485   3.1   9520 /usr/libexec/airportd
+ 3741   1.6   2800 /bin/zsh
+99691   1.3  57712 /Applications/cmux.app/Contents/MacOS/cmux
+  423   1.3   8384 /usr/libexec/runningboardd
+  553   1.2  40832 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+  498   0.8   3536 /usr/libexec/symptomsd
+  388   0.7   4624 /usr/libexec/opendirectoryd

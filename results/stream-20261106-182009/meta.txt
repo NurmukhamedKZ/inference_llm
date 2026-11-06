@@ -1,0 +1,17 @@
+date: 2026-11-06 18:20:09 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin none --gpu --pin none --gpu --pin --moe-cache 2000 none --gpu --pin --moe-cache 4000 none --gpu none --gpu --moe-cache 2000 none --gpu --moe-cache 4000 none --gpu --pin --moe-cache 6000 none --gpu --moe-cache 6000
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 0 local changes)
+power: 'AC Power'
+swap: total = 2048.00M  used = 921.25M  free = 1126.75M  (encrypted)
+memory: System-wide memory free percentage: 76%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+99691  26.3 190992 /Applications/cmux.app/Contents/MacOS/cmux
+ 1473  25.6 342000 /Users/nurma/.local/bin/claude
+ 2016  18.1  59376 /Users/nurma/.caveman/bin/caveman-proxy
+  466   3.6   8544 /System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+  504   2.8   8304 /usr/libexec/syspolicyd
+82152   1.8   6304 /System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd
+ 9899   1.5   2800 /bin/zsh
