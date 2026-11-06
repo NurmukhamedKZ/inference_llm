@@ -1,0 +1,5 @@
+date: 2026-11-06 16:50:47 +0500
+driver: build/stream_bench --ppl data/quality.txt --chunks 8, CPU, rdadvise --pin; paired comparison (same config), see IMPROVEMENTS.md Q1
+fork: cd959bae9
+swap: total = 2048.00M  used = 1049.56M  free = 998.44M  (encrypted)
+swap after: total = 2048.00M  used = 1256.25M  free = 791.75M  (encrypted)

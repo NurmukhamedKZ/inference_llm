@@ -17,6 +17,7 @@
 # command buffer touches resident; a 74 GiB mmap is over recommendedMaxWorkingSetSize (12.7 GB)
 # and fails with kIOGPUCommandBufferCallbackErrorOutOfMemory (results/gpu-debug.log, 2026-11-06).
 set -u
+BIN=${LLAMA_BIN_DIR:-$(dirname $(command -v llama-cli))}  # LLAMA_BIN_DIR=llama.cpp/build/bin for our fork
 MODEL=$1; REPS=${2:-3}; PP=${3:-128}; TG=${4:-32}
 DIR=results/llama-$(date +%Y%m%d-%H%M%S)
 mkdir -p $DIR
@@ -27,7 +28,8 @@ caffeinate -i -w $$ &  # the Mac must not sleep mid-measurement
   echo "command: $0 $*"
   echo "host: $(sysctl -n hw.model), $(sysctl -n machdep.cpu.brand_string), $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
   echo "macOS: $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
-  echo "llama.cpp: $(llama-cli --version 2>&1 | grep -m1 version)"
+  echo "binary: $(command -v $BIN/llama-bench || echo $BIN/llama-bench)"
+  echo "llama.cpp: $($BIN/llama-bench --version 2>&1 | grep -m1 version)"
   echo "power: $(pmset -g batt | head -1 | sed "s/Now drawing from //")"
   echo "low power mode: $(pmset -g | awk '/lowpowermode/{print $2}')"
   echo "swap: $(sysctl -n vm.swapusage)"
@@ -51,7 +53,7 @@ run() {  # $1 = config name, rest = extra llama-bench flags
   local name=$1; shift
   # --repack 0: the default repack copies the CPU-side expert weights into anonymous memory,
   # which for a 74 GiB model goes straight to swap (12 GB swapped out on an 8-token test, slower)
-  local cmd=(llama-bench -m $MODEL -t 4 -r $REPS -p $PP -n $TG -lm mmap --repack 0 -o jsonl "$@")
+  local cmd=($BIN/llama-bench -m $MODEL -t 4 -r $REPS -p $PP -n $TG -lm mmap --repack 0 -o jsonl "$@")
   print -r -- "${cmd[*]}" > $DIR/$name.cmd
   vm_stat > $DIR/$name.vm_before
   print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct" > $DIR/$name.monitor.tsv

@@ -1,0 +1,1 @@
+{"mode":"none","predict":0,"io_threads":8,"pp_tokens":143,"pp_s":91.92,"pp_tps":1.556,"tg_tokens":144,"tg_s":105.02,"tg_tps":1.371,"ranges":0,"resident":0,"pred_ranges":0,"read_gb":0.00,"wait_s":0.00,"predict_s":0.00,"majflt_per_tok":22651,"minflt_per_tok":14298,"pinned_gb":0.00,"pin_s":0.0}

@@ -1,0 +1,52 @@
+#!/bin/zsh
+# Generation on real prompts with the expert prefetcher (stream_bench.cpp), mode by mode.
+# Usage: ./bench_stream.sh <first shard .gguf> [n_gen=48] [prompts=1-3] -- "<mode args>" "<mode args>" ...
+#   e.g. ./bench_stream.sh models/.../-00001-of-00004.gguf 48 1-3 -- "none" "pread --pin"
+# Each mode is its own process: one warmup prompt (not measured, from the end of the prompt file)
+# puts the page cache in a comparable state, then the measured prompts.
+# Saves in results/stream-<date>/: meta.txt, per mode <i>-<name>.{cmd,json,tsv,stderr,exit,monitor.tsv},
+# summary.md (python3 stream_summary.py <dir>).
+set -u
+MODEL=$1; NGEN=${2:-48}; RANGE=${3:-1-3}; shift 3; [[ ${1:-} == -- ]] && shift
+DIR=results/stream-$(date +%Y%m%d-%H%M%S)
+mkdir -p $DIR
+caffeinate -i -w $$ &
+
+{
+  echo "date: $(date '+%F %T %z')"
+  echo "command: $0 $MODEL $NGEN $RANGE -- $*"
+  echo "host: $(sysctl -n hw.model), $(sysctl -n machdep.cpu.brand_string), $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
+  echo "binary: build/stream_bench (llama.cpp fork $(git -C llama.cpp rev-parse --short HEAD) $(git -C llama.cpp status --porcelain | wc -l | tr -d ' ') local changes)"
+  echo "power: $(pmset -g batt | head -1 | sed "s/Now drawing from //")"
+  echo "swap: $(sysctl -n vm.swapusage)"
+  echo "memory: $(memory_pressure | tail -1)"
+  echo "prompts: data/trace_prompts.txt $RANGE, $NGEN generated tokens each, 1 warmup prompt per mode"
+  echo "top CPU processes:"
+  ps -Ao pid,%cpu,rss,comm -r | head -8
+} > $DIR/meta.txt
+
+monitor() {
+  while :; do
+    local mbs=$(iostat -d -c 2 -w 1 disk0 | tail -1 | awk '{print $3}')
+    local swap=$(sysctl -n vm.swapusage | awk '{sub("M", "", $6); print $6}')
+    local free=$(memory_pressure | awk '/free percentage/ {sub("%", "", $NF); print $NF}')
+    print "$(date +%s)\t$mbs\t$swap\t$free"
+  done
+}
+
+i=0
+for args in "$@"; do
+  i=$((i + 1))
+  name=$i-${${args// /}//--/}
+  cmd=(build/stream_bench -m $MODEL -p data/trace_prompts.txt -n $NGEN --prompts $RANGE --warmup 1
+       -o $DIR/$name.tsv --mode ${=args})
+  print -r -- "${cmd[*]}" > $DIR/$name.cmd
+  print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct" > $DIR/$name.monitor.tsv
+  monitor >> $DIR/$name.monitor.tsv &
+  mon=$!
+  "${cmd[@]}" > $DIR/$name.json 2> $DIR/$name.stderr
+  echo $? > $DIR/$name.exit
+  kill $mon 2>/dev/null
+  echo "$name: exit $(cat $DIR/$name.exit) $(cat $DIR/$name.json)"
+done
+python3 stream_summary.py $DIR | tee $DIR/summary.md

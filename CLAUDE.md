@@ -51,6 +51,7 @@ SSD, замер `bench_ssd.py` (чтение мимо кэша ОС, `F_NOCACHE`
   - `--repack 0` — по умолчанию repack копирует веса экспертов на CPU в обычную память, и это уходит в swap (12 ГБ на коротком тесте, и медленнее);
   - `--n-cpu-moe 99` вместе с `-ngl 99`: эксперты на CPU, остальное на Metal. Чистое `-ngl 99` падает с `kIOGPUCommandBufferCallbackErrorOutOfMemory`: Metal требует, чтобы вся память, которую трогает команда GPU, была резидентной, а лимит (`recommendedMaxWorkingSetSize`) — 12,7 ГБ. GPU не умеет подтягивать страницы `mmap` на лету — поэтому в своём движке эксперты для GPU обязаны лежать в своих резидентных буферах.
   - `--lazy-mode auto` (по умолчанию) уже читает n-gram таблицу построчно.
+- **Наш форк llama.cpp — `llama.cpp/`**: отдельный git-репозиторий (в основной не входит, см. `.gitignore`), ветка `inference-llm` от `cd959bae9` — того же коммита, что brew 0.9.0, поэтому без наших патчей результаты совпадают с базовой линией. Все изменения движка — коммитами в эту ветку. Сборка: `cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF && cmake --build build -j 8 --target llama-bench llama-perplexity llama-cli llama-completion llama-tokenize llama-server`; бинарники в `llama.cpp/build/bin/`. Скрипты замеров по умолчанию зовут brew-версию; для форка: `LLAMA_BIN_DIR=llama.cpp/build/bin ./bench_llama.sh …` (то же для `bench_quality.sh`). Какой бинарник реально использовался — строка `binary:` в `meta.txt` прогона.
 - `hf` CLI для загрузок. Загрузки рвутся (`CAS service error`) — запускать в цикле повторов; `hf download` продолжает с места обрыва. Код выхода смотреть у `hf`, не у `| tail`.
 
 ## Файлы
@@ -65,6 +66,8 @@ SSD, замер `bench_ssd.py` (чтение мимо кэша ОС, `F_NOCACHE`
 | `trace_routing.cpp` → `build/trace_routing` | трасса роутинга по реальным промптам (эксперты, веса, логиты роутера, его вход `hc_mixed`); сборка и запуск — в шапке файла; `--list` печатает имена тензоров графа |
 | `analyze_trace.py` | разбор трассы: кэш (LRU/LFU/статический/Belady), предвыборка, общие эксперты, top-k, prefill → `report.md`. Запускать без `-I` (импортирует `gguf_layout`) |
 | `data/` | `quality.txt` + `quality.sources` (текст эталона), `trace_prompts.txt`, `vocab.gguf` (только токенизатор) |
+| `stream_bench.cpp` → `build/stream_bench` | **текущий лучший движок**: генерация на реальных промптах через форк llama.cpp + предвыборщик экспертов в callback графа. Режимы `--mode none / observe / madvise / rdadvise / pread / hybrid`, `--pin` (mlock ядра, C1), `--predict K` (P1), `--q1 THR`, `--gpu`, `--cthreads`, `--ppl FILE --chunks N` (perplexity как у llama-perplexity — для проверки качества). Сборка и описание — в шапке файла |
+| `bench_stream.sh` + `stream_summary.py` | серия режимов `stream_bench` с прогревом и журналом: `./bench_stream.sh <шард 1> 48 1-3 -- "rdadvise --pin" "hybrid --pin" …` → `results/stream-<дата>/summary.md` |
 | `gguf_layout.py` | раскладка тензоров по заголовкам GGUF, работает и на обрезанных файлах |
 | `results/` | логи замеров (создаётся скриптами) |
 | `sources/` | чужое решение хакатона (стриминг NF4-весов на T4 для QLoRA) — только читать, не править; разбор идей в `IMPROVEMENTS.md`, раздел S |
@@ -77,6 +80,8 @@ SSD, замер `bench_ssd.py` (чтение мимо кэша ОС, `F_NOCACHE`
 - **Шаблон чата** — в метаданных `tokenizer.chat_template` (ChatML; пустой `<think>\n\n</think>\n\n` = без размышлений).
 
 ## Правила работы
+
+- **Git.** Основной репозиторий — код, документы, логи и сводки замеров (ветка `main`); модели, сырые `*.bin` / `*.kld`, `build/`, `llama.cpp/`, `sources/` — вне его. Коммитить, когда пользователь просит.
 
 - **Меряем всё.** Каждая идея из `IMPROVEMENTS.md` проверяется отдельно против базовой линии llama.cpp на этой модели: ≥ 3 повтора, медиана, лог в `results/`, итог и дата — в `IMPROVEMENTS.md`. Во время замера не должно идти загрузок и тяжёлых приложений; если шло — так и записать.
 - **Качество не теряем незаметно.** Всё, что меняет вычисления (пропуск экспертов, другие кванты, подмена экспертов), сверяется с llama.cpp: perplexity на фиксированном тексте и расхождение логитов на фиксированных промптах. Чисто системные изменения (I/O, кэш, синхронизация) обязаны давать те же логиты.
