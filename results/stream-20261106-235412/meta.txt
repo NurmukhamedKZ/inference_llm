@@ -1,0 +1,40 @@
+date: 2026-11-06 23:54:12 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --offload-core hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --offload-core hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --offload-core
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork bf3550750 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2481.75M  free = 1614.25M  (encrypted)
+memory: System-wide memory free percentage: 79%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 23:54:14
+  gpu util: 12%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2481.75M  free = 1614.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  17348  95.4 8032K+ spotlightknowled
+  99691  32.4 300M+  cmux            
+  418    12.3 635M   WindowServer    
+  45244  9.4  476M-  2.1.319         
+  2016   9.2  125M-  caveman-proxy   
+  99896  6.8  497M-  2.1.319         
+  31550  6.5  14M    NeptuneOneWallpa
+  22469  6.4  4112K+ top             
+  system (not in the sum): WindowServer 12
+  foreign CPU: 160% of a core (spotlightknowled 95, cmux 32, 2.1.319 9, caveman-proxy 9, 2.1.319 7, NeptuneOneWallpa 6)
+dirty: before: foreign CPU 160% of a core > 30% (spotlightknowled 95, cmux 32, 2.1.319 9, caveman-proxy 9, 2.1.319 7, NeptuneOneWallpa 6)
+background after: 00:06:03
+  gpu util: 13%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 4096.00M  used = 2449.75M  free = 1646.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  41.0 301M+  cmux            
+  418    10.8 635M   WindowServer    
+  53451  6.6  2064K  sysmond         
+  31550  6.5  14M+   NeptuneOneWallpa
+  42337  6.1  4128K+ top             
+  0      6.0  25M    kernel_task     
+  2481   4.4  436M+  2.1.319         
+  34491  3.6  228M+  VTDecoderXPCServ
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 62% of a core (cmux 41, sysmond 7, NeptuneOneWallpa 6, 2.1.319 4, VTDecoderXPCServ 4)

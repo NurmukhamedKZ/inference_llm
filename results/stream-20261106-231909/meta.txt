@@ -1,0 +1,40 @@
+date: 2026-11-06 23:19:09 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ubatch 4096 hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --offload-core hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ubatch 4096 hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --offload-core hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ubatch 4096 hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --offload-core
+lock: waited 15 s, held by: pid 67851, since 2026-11-06 23:10:21, zsh results/b7-threads-20261106-231021/run.sh results/b7-threads-20261106-231021
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork bf3550750 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2609.75M  free = 1486.25M  (encrypted)
+memory: System-wide memory free percentage: 83%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 23:19:10
+  gpu util: 0%
+  memory: System-wide memory free percentage: 83%
+  swap: total = 4096.00M  used = 2609.75M  free = 1486.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  2481   23.0 504M+  2.1.319         
+  2016   7.6  106M-  caveman-proxy   
+  53451  7.1  1984K  sysmond         
+  70247  6.0  4080K+ top             
+  418    5.1  583M   WindowServer    
+  0      4.6  25M+   kernel_task     
+  64217  3.7  77M+   Activity Monitor
+  99896  2.4  482M-  2.1.319         
+  system (not in the sum): WindowServer 5, kernel_task 5
+  foreign CPU: 44% of a core (2.1.319 23, caveman-proxy 8, sysmond 7, Activity Monitor 4, 2.1.319 2)
+dirty: before: foreign CPU 44% of a core > 30% (2.1.319 23, caveman-proxy 8, sysmond 7, Activity Monitor 4, 2.1.319 2)
+background after: 23:34:07
+  gpu util: 0%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 4096.00M  used = 2545.75M  free = 1550.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  93854  5.9  4080K+ top             
+  0      2.2  25M    kernel_task     
+  418    1.8  582M   WindowServer    
+  99691  1.7  406M-  cmux            
+  64217  1.3  77M-   Activity Monitor
+  395    1.1  12M    locationd       
+  423    1.0  13M+   runningboardd   
+  553    0.9  36M    com.apple.Driver
+  system (not in the sum): kernel_task 2, WindowServer 2
+  foreign CPU: 6% of a core (cmux 2, Activity Monitor 1, locationd 1, runningboardd 1, com.apple.Driver 1)

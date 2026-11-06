@@ -1,0 +1,18 @@
+date: 2026-11-06 21:35:02 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin hybrid --pin --ubatch 4096 hybrid --pin --ubatch 2048 hybrid --pin --offload-core hybrid --pin hybrid --pin --ubatch 4096 hybrid --pin --ubatch 2048 hybrid --pin --offload-core
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork cd959bae9 1 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2305.94M  free = 766.06M  (encrypted)
+memory: System-wide memory free percentage: 77%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418   8.4  39904 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 2016   7.6  94624 /Users/nurma/.caveman/bin/caveman-proxy
+53451   7.5   2480 /usr/libexec/sysmond
+99959   3.1 140928 /Users/nurma/.local/bin/claude
+45244   3.0 411872 /Users/nurma/.local/bin/claude
+  553   2.9  46448 /System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN
+99691   2.5 170976 /Applications/cmux.app/Contents/MacOS/cmux

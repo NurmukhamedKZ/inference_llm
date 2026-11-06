@@ -1,0 +1,39 @@
+date: 2026-11-06 22:55:20 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 1-2 -- hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --ubatch 2048 --offload-core hybrid --pin --no-expert-prefetch --gpu --ubatch 2048 hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --ubatch 2048 --offload-core hybrid --pin --no-expert-prefetch --gpu --ubatch 2048 hybrid --pin --no-expert-prefetch --ubatch 2048 hybrid --pin --no-expert-prefetch --ubatch 2048 --offload-core hybrid --pin --no-expert-prefetch --gpu --ubatch 2048
+lock: waited 103 s, held by: pid 26695, since 2026-11-06 22:53:37, zsh results/b7-repack-20261106-224227/run.sh results/b7-repack-20261106-224227
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork bf3550750 0 local changes)
+power: 'AC Power'
+swap: total = 15360.00M  used = 13644.19M  free = 1715.81M  (encrypted)
+memory: System-wide memory free percentage: 58%
+prompts: data/prefill_prompts.txt 1-2, 4 generated tokens each, 1 warmup prompt per mode
+background before: 22:55:21
+  gpu util: 13%
+  memory: System-wide memory free percentage: 81%
+  swap: total = 4096.00M  used = 3249.81M  free = 846.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  0      35.0 25M+   kernel_task     
+  418    8.2  636M   WindowServer    
+  31550  6.1  15M-   NeptuneOneWallpa
+  45563  5.2  4048K+ top             
+  99691  4.7  297M+  cmux            
+  39432  4.6  17M-   signpost_reporte
+  5290   4.2  38M-   ServiceExtension
+  34491  2.5  230M   VTDecoderXPCServ
+  system (not in the sum): kernel_task 35, WindowServer 8
+  foreign CPU: 22% of a core (NeptuneOneWallpa 6, cmux 5, signpost_reporte 5, ServiceExtension 4, VTDecoderXPCServ 2)
+background after: 23:07:31
+  gpu util: 13%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 4096.00M  used = 2841.81M  free = 1254.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  65529  41.7 197M+  2.1.319         
+  99691  33.3 298M-  cmux            
+  418    8.9  636M   WindowServer    
+  0      7.2  25M+   kernel_task     
+  99896  6.5  522M+  2.1.319         
+  65537  5.7  4096K+ top             
+  31550  5.2  14M+   NeptuneOneWallpa
+  45244  4.7  486M-  2.1.319         
+  system (not in the sum): WindowServer 9, kernel_task 7
+  foreign CPU: 91% of a core (2.1.319 42, cmux 33, 2.1.319 6, NeptuneOneWallpa 5, 2.1.319 5)

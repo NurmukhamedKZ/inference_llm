@@ -41,14 +41,20 @@
 // (B7 tried --tpool, a persistent ggml threadpool like llama-cli's, and --repack-core, llama.cpp's
 //  CPU repack of the q8_0/q6_K core: no gain, code at the tag exp/B7-tpool-repack-core.)
 // Prefill (task A6-A5): --batch N (longest prompt, default 4096) and --ubatch N (llama.cpp's piece
-//   of the prompt per graph run, default 512; = prompt length runs it in one pass, A6);
+//   of the prompt per graph run, default 2048 since G8-A6: a 2048-token prompt reads the experts once
+//   instead of 4 times, x2 prefill; 4096 costs generation 4-5% - its Metal buffer is wired memory);
 //   --layer-read FRAC (pread for a prompt batch): a layer whose chosen experts are >= FRAC of 512 is
 //   read whole, three expert tensors in 16 MB chunks (A5; 0 = off). --selftest checks that rule.
 //   --layer-ahead N: a prompt batch of >= N tokens reads every layer whole and queues the next layer
 //   in the background while this one computes (A5, two buffers).
 //   --resident-once: a prompt batch asks mincore once per expert tensor, not once per expert range.
+//   --offload-core (G8, fork patch in ggml-backend.cpp): a batch of >= 32 tokens also runs the core's
+//   matmuls on Metal - BLAS claims the core weights' host buffer and op_offload skipped them; one
+//   token stays on the CPU, weights stay one copy (mmap, copied to Metal per ubatch).
 //   --no-offload: prompt batches compute the experts on the CPU instead of copying them to Metal.
-//   Per prompt the .tsv gets disk GB (this process, proc_pid_rusage), CPU seconds, pool GB, wait s.
+//   Per prompt the .tsv gets disk GB (this process, proc_pid_rusage), CPU seconds, pool GB, wait s;
+//   per generated step the token id (compare_runs.py checks two runs token by token).
+// --logits-out FILE: each measured prompt's last-token logits, n_vocab floats (compare_runs.py).
 //
 // Build: clang++ -std=c++17 -O2 -DACCELERATE_NEW_LAPACK stream_bench.cpp -framework Accelerate -Illama.cpp/include -Illama.cpp/ggml/include \
 //   -Lllama.cpp/build/bin -lllama -lggml -lggml-base -Wl,-rpath,$PWD/llama.cpp/build/bin \
@@ -733,14 +739,19 @@ static int selftest() {  // P6 pick(): every range resident, none, limit below k
     assert(lim.size() == 4 && lim.back() == std::make_pair(3, 0));
     auto some = pick(by, 3, [](int e, int p) { return e == 7 || p == 1; });  // 7 resident, up resident
     assert(some.size() == 3 && some[0] == std::make_pair(3, 0) && some[1] == std::make_pair(3, 2) && some[2] == std::make_pair(5, 0));
+    // A5 threshold: nothing chosen, everything chosen, exactly at and just under the threshold, off
+    assert(!read_whole_layer(0, 512, 0.3f));
+    assert(read_whole_layer(512, 512, 0.3f));
+    assert(read_whole_layer(256, 512, 0.5f) && !read_whole_layer(255, 512, 0.5f));
+    assert(!read_whole_layer(512, 512, 0));
     printf("selftest ok\n");
     return 0;
 }
 
 int main(int argc, char ** argv) {
     const auto t_start = clk::now();  // A11: load_s = start to the first prompt
-    std::string model_path, prompts_path, out_path, range = "1-4", ppl_path;
-    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 512, hint_threads = 0;
+    std::string model_path, prompts_path, out_path, range = "1-4", ppl_path, logits_path;
+    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 2048, hint_threads = 0;
     bool pin = false, gpu = false, offload = true;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
@@ -770,21 +781,14 @@ int main(int argc, char ** argv) {
         else if (a == "--extra-sync") extra_sync = true;
         else if (a == "--op-times") { op_times_path = next(); op_times = true; }
         else if (a == "--moe-cache") moe_cache_mib = std::stoi(next());
+        else if (a == "--logits-out") logits_path = next();
         else if (a == "--batch") n_batch = std::stoi(next());
         else if (a == "--ubatch") n_ubatch = std::stoi(next());
         else if (a == "--layer-read") layer_frac = std::stof(next());
         else if (a == "--no-offload") offload = false;
+        else if (a == "--offload-core") setenv("GGML_SCHED_OFFLOAD_ACCEL", "1", 1);  // G8, read by the scheduler
         else if (a == "--resident-once") resident_once = true;
         else if (a == "--layer-ahead") layer_ahead = std::stoi(next());
-        else if (a == "--selftest") {
-            // A5 threshold: nothing chosen, everything chosen, exactly at and just under the threshold, off
-            assert(!read_whole_layer(0, 512, 0.3f));
-            assert(read_whole_layer(512, 512, 0.3f));
-            assert(read_whole_layer(256, 512, 0.5f) && !read_whole_layer(255, 512, 0.5f));
-            assert(!read_whole_layer(512, 512, 0));
-            puts("selftest ok");
-            return 0;
-        }
         else { fprintf(stderr, "unknown argument %s\n", a.c_str()); return 1; }
     }
     page = (size_t) getpagesize();
@@ -858,6 +862,7 @@ int main(int argc, char ** argv) {
     FILE * tsv = out_path.empty() ? nullptr : fopen(out_path.c_str(), "w");
     // token: the generated id (bit-exact checks), last so the A6-A5 columns keep their places
     if (tsv) fprintf(tsv, "prompt\tphase\tstep\ttokens\tseconds\tdisk_gb\tcpu_s\tpool_gb\twait_s\ttoken\n");
+    FILE * lgf = logits_path.empty() ? nullptr : fopen(logits_path.c_str(), "wb");
 
     auto sp = llama_sampler_chain_default_params();
     llama_sampler * smpl = llama_sampler_chain_init(sp);
@@ -906,6 +911,8 @@ int main(int argc, char ** argv) {
             pp_use = {pp_use.disk_gb + d.disk_gb, pp_use.cpu_s + d.cpu_s, pp_use.pool_gb + d.pool_gb, pp_use.wait_s + d.wait_s};
         }
         if (tsv) fprintf(tsv, "%d\t0\t0\t%d\t%.4f\t%.3f\t%.2f\t%.3f\t%.3f\t-1\n", pi, n, s, d.disk_gb, d.cpu_s, d.pool_gb, d.wait_s);
+        // --logits-out: the prompt's last-token logits (what the first generated token is sampled from)
+        if (lgf && measured) fwrite(llama_get_logits_ith(ctx, -1), sizeof(float), llama_vocab_n_tokens(vocab), lgf);
         llama_sampler_reset(smpl);
         int steps = measured ? n_gen : 16;
         for (int k = 0; k < steps; k++) {
@@ -927,6 +934,7 @@ int main(int argc, char ** argv) {
         fprintf(stderr, "prompt %d done (%s)\n", pi, measured ? "measured" : "warmup");
     }
     if (tsv) fclose(tsv);
+    if (lgf) fclose(lgf);
     if (op_times) {  // B7: per token of the measured generation
         FILE * f = fopen(op_times_path.c_str(), "w");
         if (!f) { fprintf(stderr, "cannot write %s\n", op_times_path.c_str()); return 1; }
@@ -947,13 +955,13 @@ int main(int argc, char ** argv) {
     }
     printf("{\"mode\":\"%s\",\"predict\":%d,\"io_threads\":%d,\"pp_tokens\":%ld,\"pp_s\":%.2f,\"pp_tps\":%.3f,"
            "\"tg_tokens\":%ld,\"tg_s\":%.2f,\"tg_tps\":%.3f,\"ranges\":%ld,\"resident\":%ld,\"pred_ranges\":%ld,"
-           "\"read_gb\":%.2f,\"wait_s\":%.2f,\"pp_disk_gb\":%.2f,\"pp_cpu_cores\":%.2f,\"pp_pool_gb\":%.2f,\"pp_wait_s\":%.2f,\"batch\":%d,\"ubatch\":%d,\"layer_read\":%.2f,\"offload\":%d,\"resident_once\":%d,\"layer_ahead\":%d,\"whole_layers\":%ld,"
+           "\"read_gb\":%.2f,\"wait_s\":%.2f,\"pp_disk_gb\":%.2f,\"pp_cpu_cores\":%.2f,\"pp_pool_gb\":%.2f,\"pp_wait_s\":%.2f,\"batch\":%d,\"ubatch\":%d,\"layer_read\":%.2f,\"offload\":%d,\"offload_core\":%d,\"resident_once\":%d,\"layer_ahead\":%d,\"whole_layers\":%ld,"
            "\"predict_s\":%.2f,\"pred_ms_per_tok\":%.2f,\"pred_resident\":%ld,\"pred_dropped\":%ld,\"pred_late\":%ld,\"pred_experts\":%ld,\"pred_used\":%ld,\"pred_depth\":%d,\"pred_limit\":%d,\"fetch_ms_per_tok\":%.2f,\"load_s\":%.1f,\"hint_threads\":%d,\"hint_ms_per_tok\":%.2f,\"hint_first_ms\":%.3f,\"hint_last_ms\":%.3f,\"gemv_ms\":%.2f,\"pick_ms\":%.2f,\"hint_ms\":%.2f,"
            "\"majflt_per_tok\":%.0f,\"minflt_per_tok\":%.0f,\"pinned_gb\":%.2f,\"pin_s\":%.1f,\"gpu\":%d,\"cthreads\":%d,\"q1\":%.2f,\"q1_mean_kept\":%.2f,"
            "\"by_matrix\":%d,\"fixed\":%d,\"moe_cache_mib\":%d,\"graphs_reused\":%d,\"op_times\":%d}\n",
            mode.c_str(), predict_k, n_threads_io, pp_n, pp_s, pp_n / pp_s, tg_n, tg_s, tg_n / tg_s, c_ranges.load(),
            c_resident.load(), c_pred_ranges.load(), c_read_bytes.load() / 1e9, t_wait,
-           pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, (int) resident_once, layer_ahead, c_whole_layers.load(),
+           pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, getenv("GGML_SCHED_OFFLOAD_ACCEL") != nullptr, (int) resident_once, layer_ahead, c_whole_layers.load(),
            pred_s, pred_s * 1000 / std::max(1L, tok_seq.load()),
            c_pred_resident.load(), c_pred_dropped.load(), c_pred_late.load(), c_pred_experts.load(), c_pred_used.load(), pred_depth, pred_limit,
            t_fetch * 1000 / std::max(1L, tok_seq.load()), load_s, hint_threads, hint_s * 1000 / std::max(1L, tok_seq.load()), hint_first_ms, hint_last_ms,

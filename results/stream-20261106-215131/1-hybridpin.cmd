@@ -1,0 +1,1 @@
+build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/short_prompts.txt -n 48 --prompts 0-2 --warmup 1 -o results/stream-20261106-215131/1-hybridpin.tsv --logits-out results/stream-20261106-215131/1-hybridpin.logits --mode hybrid --pin

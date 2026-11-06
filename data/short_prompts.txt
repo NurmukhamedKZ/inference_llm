@@ -1,0 +1,7 @@
+# Prompts under 32 tokens with the chat template (task G8-A6): their prefill is below llama.cpp's op offload
+# batch (32), so every op runs where a generated token's does - a bit-exact check of the one-token path.
+# Lengths by llama-tokenize -m data/vocab.gguf. The last line is the warmup prompt.
+Почему небо голубое? Ответь коротко.
+Write a haiku about the sea.
+Сколько будет 17 умножить на 23?
+Name three prime numbers.

@@ -1,0 +1,18 @@
+date: 2026-11-06 21:51:31 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 0-2 -- hybrid --pin hybrid --pin --offload-core
+lock: waited 10 s, held by: pid 32841, since 2026-11-06 21:49:42, zsh -c cd llama.cpp && cmake --build build -j 8 --target llama-bench llama-perplexity llama-cli llama-completion llama-tokenize llama-server 2>&1 | grep -E ' error|Built target llama$'; cd .. && clang++ -std=c++17 -O2 -Wall -DACCELERATE_NEW_LAPACK stream_bench.cpp -framework Accelerate -Illama.cpp/include -Illama.cpp/ggml/include -Lllama.cpp/build/bin -lllama -lggml -lggml-base -Wl,-rpath,$PWD/llama.cpp/build/bin -o build/stream_bench && build/stream_bench --selftest && build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin -n 24 --prompts 1-1 -o /private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm/6eafd9ae-1b85-414c-a034-f8d248eeb587/scratchpad/f1.tsv 2>/dev/null | grep -o '"tg_tps":[0-9.]*'; build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt --mode hybrid --pin --no-expert-prefetch -n 24 --prompts 1-1 -o /private/tmp/claude-501/-Users-nurma-vscode-projects-inference-llm/6eafd9ae-1b85-414c-a034-f8d248eeb587/scratchpad/f2.tsv 2>/dev/null | grep -o '"tg_tps":[0-9.]*\|"load_s":[0-9.]*'; build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf --mode hybrid --pin --no-expert-prefetch --ppl data/quality.txt --chunks 1 2>/dev/null
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork eeb976f5a 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2382.00M  free = 690.00M  (encrypted)
+memory: System-wide memory free percentage: 71%
+prompts: data/short_prompts.txt 0-2, 48 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+  418   8.6  35792 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+58090   7.6   8496 (2.1.319)
+99691   3.1  78592 /Applications/cmux.app/Contents/MacOS/cmux
+  376   3.0   7408 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+64217   2.3  19792 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
+45244   2.3 240656 /Users/nurma/.local/bin/claude
+57995   2.0   2832 zsh

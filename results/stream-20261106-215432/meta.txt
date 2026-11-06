@@ -1,0 +1,18 @@
+date: 2026-11-06 21:54:32 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 4 1-2 -- hybrid --pin hybrid --pin --ubatch 2048 hybrid --pin --ubatch 2048 --offload-core hybrid --pin --gpu --ubatch 2048 hybrid --pin --ubatch 2048 --offload-core --layer-ahead 256 hybrid --pin --ubatch 2048 hybrid --pin --ubatch 2048 --offload-core hybrid --pin --gpu --ubatch 2048 hybrid --pin --ubatch 2048 --offload-core --layer-ahead 256
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork eeb976f5a 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2334.00M  free = 738.00M  (encrypted)
+memory: System-wide memory free percentage: 64%
+prompts: data/prefill_prompts.txt 1-2, 4 generated tokens each, 1 warmup prompt per mode
+top CPU processes:
+  PID  %CPU    RSS COMM
+63811  86.7 192320 /Library/Developer/CommandLineTools/usr/bin/clang
+99691  22.0 106720 /Applications/cmux.app/Contents/MacOS/cmux
+  418  13.3  49424 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+82058   9.7   8208 /usr/libexec/spotlightknowledged.updater
+ 1473   4.4 206976 /Users/nurma/.local/bin/claude
+14191   4.2 234704 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService
+63878   3.7   3968 ugrep

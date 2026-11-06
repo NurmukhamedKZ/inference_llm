@@ -4,7 +4,7 @@
 #   e.g. ./bench_stream.sh models/.../-00001-of-00004.gguf 48 1-3 -- "none" "pread --pin"
 # Each mode is its own process: one warmup prompt (not measured, from the end of the prompt file)
 # puts the page cache in a comparable state, then the measured prompts.
-# Saves in results/stream-<date>/: meta.txt (with background load before/after, bench_bg.sh), per mode <i>-<name>.{cmd,json,tsv,stderr,exit,monitor.tsv,vm_before,vm_after},
+# Saves in results/stream-<date>/: meta.txt (with background load before/after, bench_bg.sh), per mode <i>-<name>.{cmd,json,tsv,logits,stderr,exit,monitor.tsv,vm_before,vm_after},
 # summary.md (python3 stream_summary.py <dir>).
 set -u
 [[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
@@ -45,7 +45,7 @@ for args in "$@"; do
   i=$((i + 1))
   name=$i-${${args// /}//--/}
   cmd=(build/stream_bench -m $MODEL -p $PROMPTS -n $NGEN --prompts $RANGE --warmup 1
-       -o $DIR/$name.tsv --mode ${=args})
+       -o $DIR/$name.tsv --logits-out $DIR/$name.logits --mode ${=args})
   print -r -- "${cmd[*]}" > $DIR/$name.cmd
   print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct\twired_GB\tgpu_util_pct\trss_GB" > $DIR/$name.monitor.tsv
   vm_stat > $DIR/$name.vm_before
