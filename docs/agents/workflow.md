@@ -35,7 +35,7 @@
 
 Третий кодер на домашнем ПК (i5-10400F, 16 ГБ, RTX 3060; `ssh windows-ml`, Tailscale). **Только задания без модели:** анализ трасс и логов, исследование (llama.cpp, PR, статьи), код за флагом, ревью. Сборка форка под Metal, `heavy.sh`, `stream_bench`, `bench_*`, `--ppl` — только на Mac: код Windows-кодера мерит Mac-кодер или main, и вердикт по скорости ставится по этому замеру. В лимит «до двух» не входит — Mac он не нагружает.
 
-- **Запуск:** панель cmux `ssh -t windows-ml claude --remote-control win-coder`. Main тоже должен быть с Remote Control (`/remote-control` или `claude --remote-control main`), иначе они друг друга не видят.
+- **Запуск:** панель cmux `ssh -t windows-ml "cd /d D:\work\inference_llm && claude --remote-control win-coder"` (без `cd` кодер откроется в `C:\Users\sshuser`; первый запуск в папке спросит «trust this folder»). Main тоже должен быть с Remote Control (`/remote-control` или `claude --remote-control main`), иначе они друг друга не видят.
 - **Связь:** `SendMessage` вместо `cmux agent message`, адрес — имя из `ListAgents` (`win-coder`; ответ — на `from` входящего). Доставку маршрут не подтверждает: ждём ответа, молчание — не согласие.
 - **Код:** рабочая копия `D:\work\inference_llm`. Main отдаёт ветку `./wingit.sh push task/<…>`; кодер работает в ней (`git switch task/<…>`), коммитит, пишет «## Итог» в файл задания и сообщает main; main забирает `./wingit.sh pull task/<…>` и дальше как обычно (ревью, мерж). Модели и `results/`-данные на Windows нет — нужные файлы main кладёт `scp`.
 - **Права:** кодер работает как `sshuser` (администратор Windows) в auto mode; системные правки Windows — только по просьбе пользователя.
