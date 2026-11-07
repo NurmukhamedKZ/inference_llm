@@ -1,0 +1,35 @@
+date: 2026-11-07 09:13:07 +0500
+lock: waited 0 s
+power: Now drawing from 'AC Power'
+background before: 09:13:08
+  gpu util: 6%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 3072.00M  used = 1780.88M  free = 1291.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    28.1 615M   WindowServer    
+  99691  17.7 440M+  cmux            
+  376    12.5 42M+   mds             
+  99896  10.6 452M+  2.1.319         
+  0      8.3  20M-   kernel_task     
+  668    8.1  106M   Finder          
+  351    5.8  6336K+ fseventsd       
+  1901   5.1  78M+   mediaanalysisd  
+  system (not in the sum): WindowServer 28, kernel_task 8
+  foreign CPU: 60% of a core (cmux 18, mds 12, 2.1.319 11, Finder 8, fseventsd 6, mediaanalysisd 5)
+dirty: before: foreign CPU 60% of a core > 30% (cmux 18, mds 12, 2.1.319 11, Finder 8, fseventsd 6, mediaanalysisd 5)
+swap: total = 3072.00M  used = 1780.88M  free = 1291.12M  (encrypted)
+background after: 09:13:48
+  gpu util: 3%
+  memory: System-wide memory free percentage: 71%
+  swap: total = 3072.00M  used = 1780.88M  free = 1291.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    17.2 601M   WindowServer    
+  1      16.6 25M    launchd         
+  99691  13.2 445M   cmux            
+  99896  8.6  473M-  2.1.319         
+  0      7.6  20M    kernel_task     
+  20406  6.9  4224K+ top             
+  6666   2.2  500M-  2.1.319         
+  659    2.1  20M    AXVisualSupportA
+  system (not in the sum): WindowServer 17, kernel_task 8
+  foreign CPU: 43% of a core (launchd 17, cmux 13, 2.1.319 9, 2.1.319 2, AXVisualSupportA 2)

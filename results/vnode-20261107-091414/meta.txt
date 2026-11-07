@@ -1,0 +1,34 @@
+date: 2026-11-07 09:14:14 +0500
+lock: waited 0 s
+power: Now drawing from 'AC Power'
+background before: 09:14:15
+  gpu util: 5%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    12.3 569M   WindowServer    
+  6666   10.0 469M-  2.1.319         
+  21834  6.2  4192K+ top             
+  99691  5.4  435M-  cmux            
+  0      5.0  21M+   kernel_task     
+  668    3.0  106M   Finder          
+  553    2.5  35M-   com.apple.Driver
+  2016   2.4  117M-  caveman-proxy   
+  system (not in the sum): WindowServer 12, kernel_task 5
+  foreign CPU: 23% of a core (2.1.319 10, cmux 5, Finder 3, com.apple.Driver 2, caveman-proxy 2)
+swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+background after: 09:15:29
+  gpu util: 3%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.5 569M   WindowServer    
+  99896  8.5  528M+  2.1.319         
+  99691  7.2  431M-  cmux            
+  22297  6.7  4192K+ top             
+  0      4.3  20M    kernel_task     
+  64217  2.7  92M+   Activity Monitor
+  813    1.1  14M    Siri            
+  663    1.1  73M    ControlCenter   
+  system (not in the sum): WindowServer 10, kernel_task 4
+  foreign CPU: 21% of a core (2.1.319 8, cmux 7, Activity Monitor 3, Siri 1, ControlCenter 1)

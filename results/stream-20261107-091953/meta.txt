@@ -1,0 +1,39 @@
+date: 2026-11-07 09:19:53 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --skip-resident 4 hybrid --pin --no-expert-prefetch --skip-resident 8 hybrid --pin --no-expert-prefetch --skip-resident 16 hybrid --pin --no-expert-prefetch --touch-threads 2 hybrid --pin --no-expert-prefetch --touch-threads 4 observe --pin --no-expert-prefetch --touch-threads 4 hybrid --pin --no-expert-prefetch
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork c68618a25 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 09:19:54
+  gpu util: 1%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  24169  7.0  4176K+ top             
+  64217  3.1  91M-   Activity Monitor
+  0      2.0  20M    kernel_task     
+  418    2.0  522M   WindowServer    
+  99896  1.9  538M   2.1.319         
+  658    1.0  6800K+ ContinuityCaptur
+  99691  0.8  428M   cmux            
+  530    0.8  11M+   searchpartyd    
+  system (not in the sum): kernel_task 2, WindowServer 2
+  foreign CPU: 8% of a core (Activity Monitor 3, 2.1.319 2, ContinuityCaptur 1, cmux 1, searchpartyd 1)
+background after: 09:27:33
+  gpu util: 0%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  35724  6.6  4176K+ top             
+  64217  2.7  92M+   Activity Monitor
+  418    2.3  560M   WindowServer    
+  0      2.2  20M    kernel_task     
+  99691  2.0  432M   cmux            
+  99896  1.6  436M   2.1.319         
+  7038   1.2  22M    caveman-mcp     
+  553    0.9  35M-   com.apple.Driver
+  system (not in the sum): WindowServer 2, kernel_task 2
+  foreign CPU: 8% of a core (Activity Monitor 3, cmux 2, 2.1.319 2, caveman-mcp 1, com.apple.Driver 1)

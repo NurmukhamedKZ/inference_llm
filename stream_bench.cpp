@@ -23,6 +23,9 @@
 //  fork tag exp/P5-resident-first.)
 // --no-expert-prefetch (fork, A11): no POSIX_MADV_WILLNEED on the expert tensors at model load.
 // --hint-threads N (A12): the real experts' F_RDADVISE from N threads instead of the callback.
+// (A14 --skip-resident K, no hint for experts used in the last K steps, and A15 --touch-threads N,
+//  threads touching the layer's experts through llama.cpp's own mapping: no gain, code at the tag
+//  exp/A14-A15-skip-touch.)
 // --selftest: assert checks of the P6 range selection.
 // The -o .tsv has the generated token ids (column token): compare two runs for bit-exactness.
 // --by-matrix: hints in compute order - all gate ranges, then all up, then all down (N3).

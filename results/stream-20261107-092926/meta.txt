@@ -1,0 +1,39 @@
+date: 2026-11-07 09:29:26 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --touch-threads 1 hybrid --pin --no-expert-prefetch --touch-threads 2 hybrid --pin --no-expert-prefetch --touch-threads 4 observe --pin --no-expert-prefetch --touch-threads 4 hybrid --pin --no-expert-prefetch
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork c68618a25 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+memory: System-wide memory free percentage: 75%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 09:29:27
+  gpu util: 5%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    12.5 569M   WindowServer    
+  6666   9.1  361M+  2.1.319         
+  36390  6.0  4176K+ top             
+  99691  4.1  437M-  cmux            
+  2016   3.9  112M+  caveman-proxy   
+  0      3.4  20M    kernel_task     
+  64217  0.9  92M-   Activity Monitor
+  663    0.7  73M    ControlCenter   
+  system (not in the sum): WindowServer 12, kernel_task 3
+  foreign CPU: 19% of a core (2.1.319 9, cmux 4, caveman-proxy 4, Activity Monitor 1, ControlCenter 1)
+background after: 09:35:02
+  gpu util: 2%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 3072.00M  used = 1772.88M  free = 1299.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  49061  15.7 24M-   duetexpertd     
+  418    6.9  573M-  WindowServer    
+  45000  6.7  4192K+ top             
+  0      6.4  20M+   kernel_task     
+  706    6.3  38M-   corespotlightd  
+  99896  6.0  450M-  2.1.319         
+  657    5.8  6512K  tccd            
+  99246  5.1  16M+   contactsd       
+  system (not in the sum): WindowServer 7, kernel_task 6
+  foreign CPU: 39% of a core (duetexpertd 16, corespotlightd 6, 2.1.319 6, tccd 6, contactsd 5)
