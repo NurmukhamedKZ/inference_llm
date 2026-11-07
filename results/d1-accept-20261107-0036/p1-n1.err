@@ -1,0 +1,21 @@
+0.00.473.720 E llama_init_from_model: failed to initialize the context: qwen4exp requires ctx_other to be set (this warning is normal during memory fitting)
+0.00.486.403 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.00.595.649 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.31.855.463 I cmn          init: llama threadpool init, n_threads = 4
+0.35.056.546 I common_speculative_init_result: loading draft model 'models/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf'
+/Users/nurma/vscode_projects/inference_llm/.claude/worktrees/task-D1-mtp/llama.cpp/ggml/src/ggml-backend.cpp:345: GGML_ASSERT(buffer) failed
+WARNING: Using native backtrace. Set GGML_BACKTRACE_LLDB for more info.
+WARNING: GGML_BACKTRACE_LLDB may cause native MacOS Terminal.app to crash.
+See: https://github.com/ggml-org/llama.cpp/pull/17869
+0   libggml-base.0.29.0.dylib           0x00000001004953d0 ggml_print_backtrace + 276
+1   libggml-base.0.29.0.dylib           0x00000001005093c4 ggml_abort + 156
+2   libggml-base.0.29.0.dylib           0x00000001004abb84 ggml_backend_buffer_is_host + 96
+3   libllama.0.9.0.dylib                0x0000000101295354 _ZNK14llama_kv_cache16set_input_k_idxsEP11ggml_tensorPK12llama_ubatchRKNS_9slot_infoE + 116
+4   libllama.0.9.0.dylib                0x00000001011652c8 _ZN20llama_model_qwen4exp21llm_graph_input_kpool9set_inputEPK12llama_ubatch + 44
+5   libllama.0.9.0.dylib                0x000000010127b1b8 _ZN16llm_graph_result10set_inputsEPK12llama_ubatch + 52
+6   libllama.0.9.0.dylib                0x00000001012523fc _ZN13llama_context14process_ubatchERK12llama_ubatch14llm_graph_typeP22llama_memory_context_iR11ggml_status + 492
+7   libllama.0.9.0.dylib                0x000000010125406c _ZN13llama_context6decodeERK15llama_batch_ext + 2488
+8   libllama-common.0.9.0.dylib         0x0000000100ce5ed0 _Z25common_context_can_seq_rmP13llama_context + 768
+9   llama-speculative-simple            0x0000000100392d00 main + 480
+10  dyld                                0x000000019db93e80 start + 6688
+exit 134

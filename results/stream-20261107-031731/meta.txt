@@ -1,0 +1,40 @@
+date: 2026-11-07 03:17:31 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch --greedy hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 --head-offload hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 2
+lock: waited 337 s, held by: pid 47285, since 2026-11-07 03:10:03, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork e70da5b0b 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1908.88M  free = 1163.12M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 03:17:32
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1908.88M  free = 1163.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  65.0 338M+  cmux            
+  2481   13.8 493M+  2.1.319         
+  2016   11.4 111M+  caveman-proxy   
+  418    10.3 649M   WindowServer    
+  0      8.5  20M+   kernel_task     
+  668    7.0  106M   Finder          
+  62644  6.7  4080K+ top             
+  31550  5.6  15M-   NeptuneOneWallpa
+  system (not in the sum): WindowServer 10, kernel_task 8
+  foreign CPU: 103% of a core (cmux 65, 2.1.319 14, caveman-proxy 11, Finder 7, NeptuneOneWallpa 6)
+dirty: before: foreign CPU 103% of a core > 30% (cmux 65, 2.1.319 14, caveman-proxy 11, Finder 7, NeptuneOneWallpa 6)
+background after: 03:22:56
+  gpu util: 0%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1900.88M  free = 1171.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  53451  7.9  2112K- sysmond         
+  71373  6.7  4096K+ top             
+  64217  5.9  90M-   Activity Monitor
+  485    2.9  19M+   airportd        
+  2481   1.9  470M   2.1.319         
+  0      1.8  20M    kernel_task     
+  553    1.5  35M-   com.apple.Driver
+  99691  1.5  338M+  cmux            
+  system (not in the sum): kernel_task 2
+  foreign CPU: 22% of a core (sysmond 8, Activity Monitor 6, airportd 3, 2.1.319 2, com.apple.Driver 2, cmux 2)

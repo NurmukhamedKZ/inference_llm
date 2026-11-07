@@ -1,0 +1,7 @@
+<|im_start|>user
+Объясни простыми словами, почему небо голубое, а закат красный.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

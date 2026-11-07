@@ -1,0 +1,2 @@
+heavy.sh: lock busy, waiting: pid 28157, since 2026-11-07 02:46:18, zsh -c cd llama.cpp && cmake --build build -j 8 --target llama-bench llama-perplexity llama-cli llama-completion llama-tokenize llama-server 2>&1 | grep -E "error:" | head; echo done
+heavy.sh: got the lock after 7 s

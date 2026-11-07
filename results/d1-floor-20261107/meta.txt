@@ -1,0 +1,32 @@
+background before: 02:46:26
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.2 649M   WindowServer    
+  504    6.9  43M+   syspolicyd      
+  29733  6.6  4080K+ top             
+  323    6.5  26M+   XprotectService 
+  31550  6.5  15M    NeptuneOneWallpa
+  0      5.7  20M-   kernel_task     
+  2481   3.7  491M+  2.1.319         
+  34491  3.6  231M+  VTDecoderXPCServ
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 27% of a core (syspolicyd 7, XprotectService 6, NeptuneOneWallpa 6, 2.1.319 4, VTDecoderXPCServ 4)
+swap before: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+background after: 02:59:43
+  gpu util: 13%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.6  649M   WindowServer    
+  53451  7.3  2048K+ sysmond         
+  2481   6.9  468M-  2.1.319         
+  32986  6.3  4080K+ top             
+  31550  6.0  14M+   NeptuneOneWallpa
+  0      5.2  20M    kernel_task     
+  64217  3.4  91M+   Activity Monitor
+  34491  3.1  229M+  VTDecoderXPCServ
+  system (not in the sum): WindowServer 10, kernel_task 5
+  foreign CPU: 27% of a core (sysmond 7, 2.1.319 7, NeptuneOneWallpa 6, Activity Monitor 3, VTDecoderXPCServ 3)
+swap after: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)

@@ -1,0 +1,1 @@
+--mtp: no --ppl / --logits-out (prompt decoded without its last token)
