@@ -1,0 +1,1 @@
+INVALID: XProtectRemediator (2 x ~70-88% CPU + kernel_task 57%) scanned during the series; tokens 350-440 ms vs 232 an hour earlier, multi-minute stalls (tg_s 1050 for 64 tokens).

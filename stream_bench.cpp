@@ -38,8 +38,10 @@
 //   steps (the callback asks for each node); per op / tensor / weight type: calls and ms per token,
 //   weight MB per token -> FILE (.tsv). Slows the token by the per-node dispatch cost.
 // JSON graphs_reused: llama.cpp graph reuse count (llama_perf_context n_reused).
-// (B7 tried --tpool, a persistent ggml threadpool like llama-cli's, and --repack-core, llama.cpp's
-//  CPU repack of the q8_0/q6_K core: no gain, code at the tag exp/B7-tpool-repack-core.)
+// --tpool POLL (G11): attach a persistent ggml CPU threadpool (poll 0..100, llama-cli uses 50). B7 saw
+//  no gain on a hot machine; re-measured cold in G11. (G11 also tried the pool's
+//  thread priority and QOS_CLASS_USER_INTERACTIVE: no effect, flags dropped.) (B7's --repack-core: no gain, tag
+//  exp/B7-tpool-repack-core.)
 // Prefill (task A6-A5): --batch N (longest prompt, default 4096) and --ubatch N (llama.cpp's piece
 //   of the prompt per graph run, default 2048 since G8-A6: a 2048-token prompt reads the experts once
 //   instead of 4 times, x2 prefill; 4096 costs generation 4-5% - its Metal buffer is wired memory);
@@ -55,6 +57,12 @@
 //   Per prompt the .tsv gets disk GB (this process, proc_pid_rusage), CPU seconds, pool GB, wait s;
 //   per generated step the token id (compare_runs.py checks two runs token by token).
 // --logits-out FILE: each measured prompt's last-token logits, n_vocab floats (compare_runs.py).
+// --step-logits FILE: the logits of every measured generation step (before its sampling), n_vocab
+//   floats each; with --force REF.tsv the generated ids are taken from a reference run's .tsv, so two
+//   runs' step logits compare on the same inputs (compare_runs.py a.logits b.logits).
+// --bf16-neon (G9, fork): GGML_BF16_NEON=1 - NEON ggml_vec_dot_bf16 instead of the scalar loop.
+// --rs-view (G10, fork): LLAMA_RS_VIEW=1 - a single sequence's DeltaNet state is read in place (a
+//   view of its cache row) instead of a get_rows copy.
 //
 // Build: clang++ -std=c++17 -O2 -DACCELERATE_NEW_LAPACK stream_bench.cpp -framework Accelerate -Illama.cpp/include -Illama.cpp/ggml/include \
 //   -Lllama.cpp/build/bin -lllama -lggml -lggml-base -Wl,-rpath,$PWD/llama.cpp/build/bin \
@@ -64,6 +72,7 @@
 // Prints one JSON line: tokens, seconds and tok/s for prompt and generation, prefetch counters.
 
 #include "ggml-backend.h"
+#include "ggml-cpu.h"
 #include "ggml.h"
 #include "gguf.h"
 #include "llama.h"
@@ -92,6 +101,7 @@
 #include <map>
 #include <mutex>
 #include <set>
+#include <sstream>
 #include <string>
 #include <thread>
 #include <vector>
@@ -750,8 +760,8 @@ static int selftest() {  // P6 pick(): every range resident, none, limit below k
 
 int main(int argc, char ** argv) {
     const auto t_start = clk::now();  // A11: load_s = start to the first prompt
-    std::string model_path, prompts_path, out_path, range = "1-4", ppl_path, logits_path;
-    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 2048, hint_threads = 0;
+    std::string model_path, prompts_path, out_path, range = "1-4", ppl_path, logits_path, step_logits_path, force_path;
+    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 2048, hint_threads = 0, tpool_poll = -1;
     bool pin = false, gpu = false, offload = true;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
@@ -782,6 +792,11 @@ int main(int argc, char ** argv) {
         else if (a == "--op-times") { op_times_path = next(); op_times = true; }
         else if (a == "--moe-cache") moe_cache_mib = std::stoi(next());
         else if (a == "--logits-out") logits_path = next();
+        else if (a == "--step-logits") step_logits_path = next();
+        else if (a == "--force") force_path = next();
+        else if (a == "--bf16-neon") setenv("GGML_BF16_NEON", "1", 1);  // G9, fork: ggml-cpu/vec.cpp
+        else if (a == "--rs-view") setenv("LLAMA_RS_VIEW", "1", 1);  // G10, fork: qwen4exp DeltaNet state read in place
+        else if (a == "--tpool") tpool_poll = std::stoi(next());
         else if (a == "--batch") n_batch = std::stoi(next());
         else if (a == "--ubatch") n_ubatch = std::stoi(next());
         else if (a == "--layer-read") layer_frac = std::stof(next());
@@ -830,6 +845,19 @@ int main(int argc, char ** argv) {
     cp.op_offload = offload;
     if (mode != "none" || q1_thr > 0 || fixed || op_times) cp.cb_eval = on_tensor;
     llama_context * ctx = llama_init_from_model(model, cp);
+    // --tpool POLL (B7, G11): the persistent CPU threadpool llama-cli / llama-bench attach (common.cpp);
+    // without it ggml creates and joins n-1 threads for every graph split (~49 per token)
+    ggml_threadpool * tpool = nullptr;
+    auto * cpu_reg = ggml_backend_dev_backend_reg(ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU));
+    auto * tpool_free = (decltype(ggml_threadpool_free) *) ggml_backend_reg_get_proc_address(cpu_reg, "ggml_threadpool_free");
+    if (tpool_poll >= 0) {
+        auto * tpool_new = (decltype(ggml_threadpool_new) *) ggml_backend_reg_get_proc_address(cpu_reg, "ggml_threadpool_new");
+        ggml_threadpool_params tpp = ggml_threadpool_params_default(n_cthreads);
+        tpp.poll = (uint32_t) tpool_poll;
+        tpool = tpool_new(&tpp);
+        if (!tpool) { fprintf(stderr, "threadpool create failed\n"); return 1; }
+        llama_attach_threadpool(ctx, tpool, nullptr);
+    }
 
     if (!ppl_path.empty()) {
         auto t0 = clk::now();
@@ -838,6 +866,7 @@ int main(int argc, char ** argv) {
                mode.c_str(), q1_thr, (int) gpu, ppl, ppl_chunks, secs(t0, clk::now()),
                c_q1_rows ? (double) c_q1_kept / c_q1_rows : 10.0);
         llama_free(ctx);  // Metal asserts at exit if its buffers are still alive
+        if (tpool) tpool_free(tpool);
         llama_model_free(model);
         delete predictor;
         delete hinter;
@@ -863,6 +892,19 @@ int main(int argc, char ** argv) {
     // token: the generated id (bit-exact checks), last so the A6-A5 columns keep their places
     if (tsv) fprintf(tsv, "prompt\tphase\tstep\ttokens\tseconds\tdisk_gb\tcpu_s\tpool_gb\twait_s\ttoken\n");
     FILE * lgf = logits_path.empty() ? nullptr : fopen(logits_path.c_str(), "wb");
+    FILE * slf = step_logits_path.empty() ? nullptr : fopen(step_logits_path.c_str(), "wb");
+    std::map<int, std::vector<llama_token>> forced;  // --force: prompt -> generated ids of a reference .tsv
+    if (!force_path.empty()) {
+        std::ifstream ff(force_path);
+        std::string line;
+        std::getline(ff, line);  // header: prompt phase step tokens seconds ... token
+        while (std::getline(ff, line)) {
+            std::vector<std::string> c;
+            std::stringstream ls(line);
+            for (std::string x; std::getline(ls, x, '\t');) c.push_back(x);
+            if (c.size() >= 10 && c[1] == "1") forced[std::stoi(c[0])].push_back(std::stoi(c[9]));
+        }
+    }
 
     auto sp = llama_sampler_chain_default_params();
     llama_sampler * smpl = llama_sampler_chain_init(sp);
@@ -916,7 +958,13 @@ int main(int argc, char ** argv) {
         llama_sampler_reset(smpl);
         int steps = measured ? n_gen : 16;
         for (int k = 0; k < steps; k++) {
+            // --step-logits: the logits this step samples from (G9: compare two runs fed the same ids)
+            if (slf && measured) fwrite(llama_get_logits_ith(ctx, -1), sizeof(float), llama_vocab_n_tokens(vocab), slf);
             llama_token id = llama_sampler_sample(smpl, ctx, -1);
+            if (!force_path.empty()) {  // --force: the reference run's ids, so both runs see the same inputs
+                if (k >= (int) forced[pi].size()) break;
+                id = forced[pi][k];
+            }
             if (llama_vocab_is_eog(vocab, id) && !fixed) break;  // --fixed: garbage text, keep the length
             std::fill(hc_seen.begin(), hc_seen.end(), 0);
             tok_seq++;
@@ -935,6 +983,7 @@ int main(int argc, char ** argv) {
     }
     if (tsv) fclose(tsv);
     if (lgf) fclose(lgf);
+    if (slf) fclose(slf);
     if (op_times) {  // B7: per token of the measured generation
         FILE * f = fopen(op_times_path.c_str(), "w");
         if (!f) { fprintf(stderr, "cannot write %s\n", op_times_path.c_str()); return 1; }
@@ -971,6 +1020,7 @@ int main(int argc, char ** argv) {
            llama_perf_context(ctx).n_reused, (int) op_times);
     llama_sampler_free(smpl);
     llama_free(ctx);
+    if (tpool) tpool_free(tpool);
     llama_model_free(model);
     delete predictor;
     delete hinter;

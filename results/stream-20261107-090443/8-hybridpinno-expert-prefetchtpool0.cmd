@@ -1,0 +1,1 @@
+build/stream_bench -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -p data/trace_prompts.txt -n 32 --prompts 1-2 --warmup 1 -o results/stream-20261107-090443/8-hybridpinno-expert-prefetchtpool0.tsv --logits-out results/stream-20261107-090443/8-hybridpinno-expert-prefetchtpool0.logits --mode hybrid --pin --no-expert-prefetch --tpool 0

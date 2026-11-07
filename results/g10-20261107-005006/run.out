@@ -1,0 +1,9 @@
+heavy.sh: lock busy, waiting: pid 86215, since 2026-11-07 00:50:03, results/d1-accept-20261107-0036/run.sh results/d1-accept-20261107-0036 1 1
+heavy.sh: still waiting 30 s: pid 86215, since 2026-11-07 00:50:03, results/d1-accept-20261107-0036/run.sh results/d1-accept-20261107-0036 1 1
+heavy.sh: got the lock after 34 s
+floor-1-base median 117.8 p10 116.6 p90 119.9
+floor-1-view median 115.4 p10 114.5 p90 117.1
+floor-2-base median 117.5 p10 116.6 p90 119.2
+floor-2-view median 115.0 p10 114.4 p90 117.0
+floor-3-base median 117.5 p10 116.6 p90 119.9
+floor-3-view median 115.3 p10 114.5 p90 120.1

@@ -1,0 +1,10 @@
+ 1 | hybrid --pin --no-expert-prefetch                       | 2.83 | 348 | 294–506 | 19559 | 1.7
+ 2 | hybrid --pin --no-expert-prefetch --rs-view             | 0.06 | 390 | 321–493 | 21323 | 2.2
+ 3 | hybrid --pin --no-expert-prefetch --tpool 0             | 0.07 | 405 | 323–554 | 21778 | 2.2
+ 4 | hybrid --pin --no-expert-prefetch --tpool 50            | 2.55 | 385 | 310–459 | 21116 | 1.4
+ 5 | hybrid --pin --no-expert-prefetch --bf16-neon           | 0.07 | 383 | 291–531 | 20293 | 1.9
+ 6 | hybrid --pin --no-expert-prefetch                       | 0.04 | 384 | 324–469 | 20515 | 1.7
+ 7 | hybrid --pin --no-expert-prefetch --rs-view             | 2.71 | 360 | 291–461 | 19632 | 1.7
+ 8 | hybrid --pin --no-expert-prefetch --tpool 0             | 0.04 | 401 | 309–536 | 21188 | 2.0
+ 9 | hybrid --pin --no-expert-prefetch --tpool 50            | 0.07 | 444 | 377–617 | 21766 | 2.6
+10 | hybrid --pin --no-expert-prefetch --bf16-neon           | 2.43 | 405 | 328–473 | 20633 | 1.9

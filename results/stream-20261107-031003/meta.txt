@@ -1,0 +1,40 @@
+date: 2026-11-07 03:10:03 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon
+lock: waited 128 s, held by: pid 35465, since 2026-11-07 03:04:08, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch --greedy hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 2 hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 --verify-pread
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 664cb6500 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+memory: System-wide memory free percentage: 72%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 03:10:04
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  69.5 338M+  cmux            
+  68427  18.9 371M+  2.1.319         
+  0      8.5  20M+   kernel_task     
+  418    8.3  649M   WindowServer    
+  668    7.1  106M+  Finder          
+  2016   6.2  103M-  caveman-proxy   
+  31550  5.8  15M-   NeptuneOneWallpa
+  50652  3.7  4080K+ top             
+  system (not in the sum): kernel_task 8, WindowServer 8
+  foreign CPU: 108% of a core (cmux 70, 2.1.319 19, Finder 7, caveman-proxy 6, NeptuneOneWallpa 6)
+dirty: before: foreign CPU 108% of a core > 30% (cmux 70, 2.1.319 19, Finder 7, caveman-proxy 6, NeptuneOneWallpa 6)
+background after: 03:17:31
+  gpu util: 13%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 3072.00M  used = 1908.88M  free = 1163.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  1      22.1 25M    launchd         
+  418    10.5 649M   WindowServer    
+  99691  9.9  338M   cmux            
+  31550  6.8  15M-   NeptuneOneWallpa
+  62596  6.4  4096K+ top             
+  0      6.2  20M    kernel_task     
+  34491  3.4  231M   VTDecoderXPCServ
+  64217  3.1  90M    Activity Monitor
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 45% of a core (launchd 22, cmux 10, NeptuneOneWallpa 7, VTDecoderXPCServ 3, Activity Monitor 3)

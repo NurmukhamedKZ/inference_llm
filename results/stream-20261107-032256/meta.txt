@@ -1,0 +1,40 @@
+date: 2026-11-07 03:22:56 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view hybrid --pin --no-expert-prefetch --tpool 0 hybrid --pin --no-expert-prefetch --tpool 50 hybrid --pin --no-expert-prefetch --bf16-neon hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view hybrid --pin --no-expert-prefetch --tpool 0 hybrid --pin --no-expert-prefetch --tpool 50 hybrid --pin --no-expert-prefetch --bf16-neon
+lock: waited 300 s, held by: pid 53814, since 2026-11-07 03:17:31, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch --greedy hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 --head-offload hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 2
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 664cb6500 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1900.88M  free = 1171.12M  (encrypted)
+memory: System-wide memory free percentage: 75%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 03:22:57
+  gpu util: 0%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1900.88M  free = 1171.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  67.3 338M+  cmux            
+  68427  18.4 362M+  2.1.319         
+  668    6.6  106M+  Finder          
+  2016   6.2  124M+  caveman-proxy   
+  0      5.9  20M+   kernel_task     
+  578    5.7  26M+   coreaudiod      
+  71419  3.8  4080K+ top             
+  352    2.4  9441K+ mediaremoted    
+  system (not in the sum): kernel_task 6
+  foreign CPU: 107% of a core (cmux 67, 2.1.319 18, Finder 7, caveman-proxy 6, coreaudiod 6, mediaremoted 2)
+dirty: before: foreign CPU 107% of a core > 30% (cmux 67, 2.1.319 18, Finder 7, caveman-proxy 6, coreaudiod 6, mediaremoted 2)
+background after: 06:56:53
+  gpu util: 0%
+  memory: System-wide memory free percentage: 70%
+  swap: total = 3072.00M  used = 1812.88M  free = 1259.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  88104  87.8 62M-   XProtectRemediat
+  88187  87.6 144M+  XProtectRemediat
+  1      13.0 25M+   launchd         
+  88418  7.3  4176K+ top             
+  99896  3.9  488M   2.1.319         
+  0      3.8  20M    kernel_task     
+  457    2.2  9440K  trustd          
+  64217  1.1  91M+   Activity Monitor
+  system (not in the sum): kernel_task 4
+  foreign CPU: 196% of a core (XProtectRemediat 88, XProtectRemediat 88, launchd 13, 2.1.319 4, trustd 2, Activity Monitor 1)

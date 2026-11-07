@@ -1,0 +1,6 @@
+floor-1-base median 114.3 p10 112.5 p90 117.1
+floor-1-split median 112.9 p10 112.2 p90 114.8
+floor-2-base median 112.4 p10 112.1 p90 114.1
+floor-2-split median 112.4 p10 112.1 p90 113.7
+floor-3-base median 112.7 p10 112.1 p90 113.7
+floor-3-split median 112.4 p10 112.2 p90 113.5

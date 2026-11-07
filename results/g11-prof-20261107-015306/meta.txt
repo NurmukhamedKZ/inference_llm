@@ -1,0 +1,32 @@
+background before: 01:54:46
+  gpu util: 6%
+  memory: System-wide memory free percentage: 77%
+  swap: total = 3072.00M  used = 1940.88M  free = 1131.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    17.1 597M   WindowServer    
+  7297   5.8  4096K+ top             
+  68427  5.3  356M+  2.1.319         
+  99691  4.9  434M   cmux            
+  2481   4.2  461M   2.1.319         
+  0      4.0  20M    kernel_task     
+  64217  1.8  90M+   Activity Monitor
+  99896  0.5  408M   2.1.319         
+  system (not in the sum): WindowServer 17, kernel_task 4
+  foreign CPU: 17% of a core (2.1.319 5, cmux 5, 2.1.319 4, Activity Monitor 2, 2.1.319 0)
+swap before: total = 3072.00M  used = 1940.88M  free = 1131.12M  (encrypted)
+background after: 01:55:31
+  gpu util: 5%
+  memory: System-wide memory free percentage: 77%
+  swap: total = 3072.00M  used = 1940.88M  free = 1131.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    15.8 597M   WindowServer    
+  7668   6.6  4032K+ top             
+  68427  6.1  357M+  2.1.319         
+  99691  4.5  436M   cmux            
+  2481   4.1  457M+  2.1.319         
+  0      4.0  20M-   kernel_task     
+  1      2.4  25M+   launchd         
+  64217  2.4  90M    Activity Monitor
+  system (not in the sum): WindowServer 16, kernel_task 4
+  foreign CPU: 19% of a core (2.1.319 6, cmux 4, 2.1.319 4, launchd 2, Activity Monitor 2)
+swap after: total = 3072.00M  used = 1940.88M  free = 1131.12M  (encrypted)

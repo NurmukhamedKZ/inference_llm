@@ -1,0 +1,6 @@
+1 hybrid --pin --no-expert-prefetch                                 tok/s 4.17 median 242 ms p10 192 p90 301 faults/tok 20046
+2 hybrid --pin --no-expert-prefetch --rs-view --tpool 50            tok/s 3.92 median 254 ms p10 188 p90 327 faults/tok 20318
+3 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon tok/s 4.41 median 227 ms p10 170 p90 313 faults/tok 19233
+4 hybrid --pin --no-expert-prefetch                                 tok/s 4.16 median 234 ms p10 189 p90 312 faults/tok 19701
+5 hybrid --pin --no-expert-prefetch --rs-view --tpool 50            tok/s 4.22 median 235 ms p10 184 p90 290 faults/tok 19564
+6 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon tok/s 4.50 median 227 ms p10 172 p90 296 faults/tok 19027

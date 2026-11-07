@@ -1,0 +1,32 @@
+background before: 00:50:41
+  gpu util: 13%
+  memory: System-wide memory free percentage: 71%
+  swap: total = 3072.00M  used = 1921.94M  free = 1150.06M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  0      17.8 25M+   kernel_task     
+  418    8.4  636M   WindowServer    
+  668    6.8  106M+  Finder          
+  361    5.9  2080K+ coresymbolicatio
+  31550  4.4  15M+   NeptuneOneWallpa
+  99691  3.9  296M-  cmux            
+  86514  3.9  4128K+ top             
+  2481   3.7  459M+  2.1.319         
+  system (not in the sum): kernel_task 18, WindowServer 8
+  foreign CPU: 25% of a core (Finder 7, coresymbolicatio 6, NeptuneOneWallpa 4, cmux 4, 2.1.319 4)
+swap before: total = 3072.00M  used = 1921.94M  free = 1150.06M  (encrypted)
+background after: 01:30:13
+  gpu util: 5%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1948.88M  free = 1123.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  2481   18.2 452M+  2.1.319         
+  418    15.1 596M   WindowServer    
+  97869  5.3  4032K+ top             
+  68427  5.0  348M+  2.1.319         
+  0      3.8  20M-   kernel_task     
+  99691  3.6  433M   cmux            
+  99896  3.2  526M+  2.1.319         
+  64217  1.4  90M-   Activity Monitor
+  system (not in the sum): WindowServer 15, kernel_task 4
+  foreign CPU: 31% of a core (2.1.319 18, 2.1.319 5, cmux 4, 2.1.319 3, Activity Monitor 1)
+swap after: total = 3072.00M  used = 1948.88M  free = 1123.12M  (encrypted)

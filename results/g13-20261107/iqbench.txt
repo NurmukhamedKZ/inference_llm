@@ -1,0 +1,4 @@
+iq2_s    ggml 134.5 us (3.90 GB/s/core), colibri 226.7 us (2.32 GB/s/core); max|err| vs double ref (mean |y| 3.35): ggml 0.0468 colibri 0.0456; ggml vs colibri 0.0757
+iq3_xxs  ggml 106.7 us (5.88 GB/s/core), colibri 186.7 us (3.36 GB/s/core); max|err| vs double ref (mean |y| 8.07): ggml 0.138 colibri 0.152; ggml vs colibri 0.177
+iq2_s    ggml 81.8 us (6.41 GB/s/core), colibri 217.2 us (2.42 GB/s/core); max|err| vs double ref (mean |y| 3.35): ggml 0.0468 colibri 0.0456; ggml vs colibri 0.0757
+iq3_xxs  ggml 106.5 us (5.89 GB/s/core), colibri 186.0 us (3.37 GB/s/core); max|err| vs double ref (mean |y| 8.07): ggml 0.138 colibri 0.152; ggml vs colibri 0.177

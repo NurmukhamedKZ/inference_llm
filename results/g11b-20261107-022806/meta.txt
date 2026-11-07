@@ -1,0 +1,32 @@
+background before: 02:28:08
+  gpu util: 13%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.8  649M   WindowServer    
+  53451  7.1  2032K+ sysmond         
+  31550  6.1  15M    NeptuneOneWallpa
+  19131  6.0  4080K+ top             
+  0      5.2  20M    kernel_task     
+  99691  4.9  337M   cmux            
+  68427  3.8  356M+  2.1.319         
+  34491  3.8  229M+  VTDecoderXPCServ
+  system (not in the sum): WindowServer 10, kernel_task 5
+  foreign CPU: 26% of a core (sysmond 7, NeptuneOneWallpa 6, cmux 5, 2.1.319 4, VTDecoderXPCServ 4)
+swap before: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+background after: 02:41:34
+  gpu util: 13%
+  memory: System-wide memory free percentage: 78%
+  swap: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.6  649M   WindowServer    
+  23219  6.6  4080K+ top             
+  2481   5.9  453M   2.1.319         
+  31550  5.4  13M    NeptuneOneWallpa
+  0      4.8  20M    kernel_task     
+  34491  3.5  229M+  VTDecoderXPCServ
+  68427  3.5  352M+  2.1.319         
+  553    1.1  35M    com.apple.Driver
+  system (not in the sum): WindowServer 10, kernel_task 5
+  foreign CPU: 19% of a core (2.1.319 6, NeptuneOneWallpa 5, VTDecoderXPCServ 4, 2.1.319 4, com.apple.Driver 1)
+swap after: total = 3072.00M  used = 1916.88M  free = 1155.12M  (encrypted)

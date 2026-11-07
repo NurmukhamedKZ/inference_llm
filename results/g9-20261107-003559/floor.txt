@@ -1,0 +1,6 @@
+floor-1-base median 119.5 p10 116.9 p90 121.6
+floor-1-neon median 110.2 p10 109.1 p90 111.7
+floor-2-base median 117.6 p10 116.7 p90 120.4
+floor-2-neon median 110.0 p10 109.1 p90 111.2
+floor-3-base median 117.3 p10 116.6 p90 119.2
+floor-3-neon median 109.6 p10 109.0 p90 110.9

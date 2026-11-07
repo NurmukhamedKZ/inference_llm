@@ -1,0 +1,3 @@
+prompt 1: 12 of 48 / 48 tokens identical  DIFFERS
+prompt 2: 48 of 48 / 48 tokens identical
+prompt 3: 28 of 48 / 48 tokens identical  DIFFERS

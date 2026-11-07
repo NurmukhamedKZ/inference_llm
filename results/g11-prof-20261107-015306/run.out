@@ -1,0 +1,2 @@
+heavy.sh: lock busy, waiting: pid 644, since 2026-11-07 01:52:13, results/d1-exact-20261107/run.sh results/d1-exact-20261107 --greedy --mtp models/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf --draft 1 --mtp models/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf --draft 2 --mtp models/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf --draft 3
+heavy.sh: got the lock after 9 s

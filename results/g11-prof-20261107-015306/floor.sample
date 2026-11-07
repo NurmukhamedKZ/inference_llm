@@ -1,0 +1,1272 @@
+Analysis of sampling stream_bench (pid 7325) every 1 millisecond
+Process:         stream_bench [7325]
+Path:            /Users/USER/*/stream_bench
+Load Address:    0x100700000
+Identifier:      stream_bench
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [6745]
+Target Type:     live task
+
+Date/Time:       2026-11-07 01:55:08.677 +0500
+Launch Time:     2026-11-07 01:54:46.625 +0500
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         696.0M
+Physical footprint (peak):  752.0M
+Idle exit:                  untracked
+----
+
+Call graph:
+    10293 Thread_12387419   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 10293 start  (in dyld) + 6688  [0x19db93e80]
+    +   10282 main  (in stream_bench) + 15488  [0x100704630]
+    +   ! 10282 llama_decode  (in libllama.0.9.0.dylib) + 52  [0x100ee9dd8]
+    +   !   10276 llama_context::decode(llama_batch_ext const&)  (in libllama.0.9.0.dylib) + 2488  [0x100ee43b4]
+    +   !   : 10270 llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)  (in libllama.0.9.0.dylib) + 516  [0x100ee275c]
+    +   !   : | 10270 llama_context::graph_compute(ggml_cgraph*, bool)  (in libllama.0.9.0.dylib) + 180  [0x100ee2d88]
+    +   !   : |   10205 ggml_backend_sched_graph_compute_async  (in libggml-base.0.29.0.dylib) + 764  [0x10082fe60]
+    +   !   : |   + 10195 ggml_backend_cpu_graph_compute(ggml_backend*, ggml_cgraph*)  (in libggml-cpu.0.29.0.dylib) + 120  [0x100b207d4]
+    +   !   : |   + ! 10188 ggml_graph_compute  (in libggml-cpu.0.29.0.dylib) + 440  [0x100b1d6d0]
+    +   !   : |   + ! : 5826 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1248  [0x100b1e4d0]
+    +   !   : |   + ! : | 5582 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3052  [0x100b1c2f0]
+    +   !   : |   + ! : | + 2782 ggml_vec_dot_q8_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 396,328,...  [0x100bc98f4,0x100bc98b0,...]
+    +   !   : |   + ! : | + 1675 ggml_vec_dot_q6_K_q8_K  (in libggml-cpu.0.29.0.dylib) + 1396,1580,...  [0x100bcb504,0x100bcb5bc,...]
+    +   !   : |   + ! : | + 846 ggml_vec_dot_bf16  (in libggml-cpu.0.29.0.dylib) + 512,484,...  [0x100b7199c,0x100b71980,...]
+    +   !   : |   + ! : | + 279 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,40,...  [0x100b715f0,0x100b715d8,...]
+    +   !   : |   + ! : | 172 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3080,3052,...  [0x100b1c30c,0x100b1c2f0,...]
+    +   !   : |   + ! : | 32 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3180  [0x100b1c370]
+    +   !   : |   + ! : | + 22 _platform_memmove  (in libsystem_platform.dylib) + 0,204,...  [0x19df73d60,0x19df73e2c,...]
+    +   !   : |   + ! : | + 10 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 0,4  [0x100bd6040,0x100bd6044]
+    +   !   : |   + ! : | 23 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 912  [0x100b1ba94]
+    +   !   : |   + ! : | + 10 quantize_row_q8_0  (in libggml-cpu.0.29.0.dylib) + 0,92,...  [0x100bc7f9c,0x100bc7ff8,...]
+    +   !   : |   + ! : | + 7 quantize_row_q8_K_ref  (in libggml-base.0.29.0.dylib) + 1784,1808,...  [0x1008616c8,0x1008616e0,...]
+    +   !   : |   + ! : | + 5 ggml_cpu_fp32_to_bf16  (in libggml-cpu.0.29.0.dylib) + 128,0,...  [0x100b1ecfc,0x100b1ec7c,...]
+    +   !   : |   + ! : | + 1 quantize_row_q8_K  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bc8268]
+    +   !   : |   + ! : | 11 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 2396  [0x100b1c060]
+    +   !   : |   + ! : | + 11 ggml_is_contiguous  (in libggml-base.0.29.0.dylib) + 0,20,...  [0x1008123e8,0x1008123fc,...]
+    +   !   : |   + ! : | 5 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 2492  [0x100b1c0c0]
+    +   !   : |   + ! : | + 4 ggml_row_size  (in libggml-base.0.29.0.dylib) + 0  [0x100812150]
+    +   !   : |   + ! : | + 1 DYLD-STUB$$ggml_row_size  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bd5fc8]
+    +   !   : |   + ! : | 1 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 296  [0x100b1b82c]
+    +   !   : |   + ! : |   1 ggml_type_size  (in libggml-base.0.29.0.dylib) + 16  [0x1008120ac]
+    +   !   : |   + ! : 2952 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1344  [0x100b1e530]
+    +   !   : |   + ! : | 2882 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1796  [0x100b1f860]
+    +   !   : |   + ! : | + 1132 ggml_vec_dot_iq2_s_q8_K  (in libggml-cpu.0.29.0.dylib) + 476,416,...  [0x100bcbcc0,0x100bcbc84,...]
+    +   !   : |   + ! : | + 968 ggml_vec_dot_iq3_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 184,244,...  [0x100bcbdc4,0x100bcbe00,...]
+    +   !   : |   + ! : | + 344 ggml_vec_dot_iq4_nl_q8_0  (in libggml-cpu.0.29.0.dylib) + 192,164,...  [0x100bcc6e8,0x100bcc6cc,...]
+    +   !   : |   + ! : | + 212 ggml_vec_dot_q2_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 216,136,...  [0x100bc8530,0x100bc84e0,...]
+    +   !   : |   + ! : | + 208 ggml_vec_dot_iq2_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 172,356,...  [0x100bcb7ec,0x100bcb8a4,...]
+    +   !   : |   + ! : | + 18 ggml_vec_dot_q5_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 300,132,...  [0x100bc91d8,0x100bc9130,...]
+    +   !   : |   + ! : | 60 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1816,1796,...  [0x100b1f874,0x100b1f860,...]
+    +   !   : |   + ! : | 8 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 900  [0x100b1f4e0]
+    +   !   : |   + ! : | + 6 quantize_row_q8_K_ref  (in libggml-base.0.29.0.dylib) + 1808,1792  [0x1008616e0,0x1008616d0]
+    +   !   : |   + ! : | + 2 quantize_row_q8_0  (in libggml-cpu.0.29.0.dylib) + 52,148  [0x100bc7fd0,0x100bc8030]
+    +   !   : |   + ! : | 1 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1856  [0x100b1f89c]
+    +   !   : |   + ! : | + 1 _platform_memmove  (in libsystem_platform.dylib) + 24  [0x19df73d78]
+    +   !   : |   + ! : | 1 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 2608  [0x100b1fb8c]
+    +   !   : |   + ! : |   1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x19df73b1c]
+    +   !   : |   + ! : 451 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 320,332,...  [0x100b1e130,0x100b1e13c,...]
+    +   !   : |   + ! : 274 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1088  [0x100b1e430]
+    +   !   : |   + ! : | 89 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1272  [0x100bac73c]
+    +   !   : |   + ! : | + 89 _platform_memmove  (in libsystem_platform.dylib) + 88,100,...  [0x19df73db8,0x19df73dc4,...]
+    +   !   : |   + ! : | 57 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1788  [0x100bac940]
+    +   !   : |   + ! : | + 15 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aac  [0x1adb41aac]
+    +   !   : |   + ! : | + 9 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a88  [0x1adb41a88]
+    +   !   : |   + ! : | + 7 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aa0  [0x1adb41aa0]
+    +   !   : |   + ! : | + 6 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a8c  [0x1adb41a8c]
+    +   !   : |   + ! : | + 5 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a50  [0x1adb41a50]
+    +   !   : |   + ! : | + 4 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a60  [0x1adb41a60]
+    +   !   : |   + ! : | + 3 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a80  [0x1adb41a80]
+    +   !   : |   + ! : | + 3 DYLD-STUB$$vDSP_vsmul  (in libvDSP.dylib) + 0  [0x1adc1c4c8]
+    +   !   : |   + ! : | + 2 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a7c  [0x1adb41a7c]
+    +   !   : |   + ! : | + 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a70  [0x1adb41a70]
+    +   !   : |   + ! : | + 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a98  [0x1adb41a98]
+    +   !   : |   + ! : | + 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0xe3380  [0x1adbc3380]
+    +   !   : |   + ! : | 50 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2528,2512,...  [0x100bacc24,0x100bacc14,...]
+    +   !   : |   + ! : | 40 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2340  [0x100bacb68]
+    +   !   : |   + ! : | + 40 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,40,...  [0x100b715f0,0x100b715d8,...]
+    +   !   : |   + ! : | 37 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2800  [0x100bacd34]
+    +   !   : |   + ! : | + 37 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,40,...  [0x100b715f0,0x100b715d8,...]
+    +   !   : |   + ! : | 1 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+    +   !   : |   + ! : 183 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1184  [0x100b1e490]
+    +   !   : |   + ! : | 157 _platform_memmove  (in libsystem_platform.dylib) + 88,104,...  [0x19df73db8,0x19df73dc8,...]
+    +   !   : |   + ! : | 22 ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib) + 1444  [0x100b73b1c]
+    +   !   : |   + ! : | + 19 _platform_memmove  (in libsystem_platform.dylib) + 428,452,...  [0x19df73f0c,0x19df73f24,...]
+    +   !   : |   + ! : | + 3 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+    +   !   : |   + ! : | 4 ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib) + 1444  [0x100b73b1c]
+    +   !   : |   + ! : 151 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1648  [0x100b1e660]
+    +   !   : |   + ! : | 106 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3516  [0x100b59938]
+    +   !   : |   + ! : | + 49 DYLD-STUB$$vDSP_vmul  (in libvDSP.dylib) + 0,8  [0x1adc1c474,0x1adc1c47c]
+    +   !   : |   + ! : | + 32 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0xf8130  [0x1adbd8130]
+    +   !   : |   + ! : | + 14 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x51150  [0x1adb31150]
+    +   !   : |   + ! : | + 11 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517a0  [0x1adb317a0]
+    +   !   : |   + ! : | 31 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517f4  [0x1adb317f4]
+    +   !   : |   + ! : | 14 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3512,2804  [0x100b59934,0x100b59670]
+    +   !   : |   + ! : 65 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1200  [0x100b1e4a0]
+    +   !   : |   + ! : | 65 ggml_compute_forward_argsort  (in libggml-cpu.0.29.0.dylib) + 836  [0x100b9dd40]
+    +   !   : |   + ! : |   48 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100bb2d9c]
+    +   !   : |   + ! : |   + 33 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100bb2d9c]
+    +   !   : |   + ! : |   + ! 17 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100bb2d9c]
+    +   !   : |   + ! : |   + ! : 8 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100bb2d9c]
+    +   !   : |   + ! : |   + ! : | 5 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100bb2d9c]
+    +   !   : |   + ! : |   + ! : | + 3 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1952,116  [0x100bb30cc,0x100bb29a0]
+    +   !   : |   + ! : |   + ! : | + 2 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100bb2d9c]
+    +   !   : |   + ! : |   + ! : | +   2 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1888,1952  [0x100bb308c,0x100bb30cc]
+    +   !   : |   + ! : |   + ! : | 3 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1668,1936,...  [0x100bb2fb0,0x100bb30bc,...]
+    +   !   : |   + ! : |   + ! : 8 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 992,1936,...  [0x100bb2d0c,0x100bb30bc,...]
+    +   !   : |   + ! : |   + ! : 1 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1080  [0x100bb2d64]
+    +   !   : |   + ! : |   + ! :   1 std::__insertion_sort_incomplete[abi:nqe220106]<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*>(int*, int*, cmp_argsort<(ggml_sort_order)1>&)  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bb337c]
+    +   !   : |   + ! : |   + ! 16 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 992,1016,...  [0x100bb2d0c,0x100bb2d24,...]
+    +   !   : |   + ! : |   + 15 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1008,992,...  [0x100bb2d1c,0x100bb2d0c,...]
+    +   !   : |   + ! : |   17 std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 992,976,...  [0x100bb2d0c,0x100bb2cfc,...]
+    +   !   : |   + ! : 49 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1408  [0x100b1e570]
+    +   !   : |   + ! : | 25 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 544  [0x100b9e698]
+    +   !   : |   + ! : | + 16 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+    +   !   : |   + ! : | + ! 13 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3072,3084,...  [0x100bb4638,0x100bb4644,...]
+    +   !   : |   + ! : | + ! 2 expf  (in libsystem_m.dylib) + 100  [0x1aeadbb64]
+    +   !   : |   + ! : | + ! 1 DYLD-STUB$$expf  (in libggml-cpu.0.29.0.dylib) + 8  [0x100bd5db4]
+    +   !   : |   + ! : | + 8 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+    +   !   : |   + ! : | + ! 5 ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib) + 64,756  [0x100b71b38,0x100b71dec]
+    +   !   : |   + ! : | + ! 3 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888,2308  [0x100bb4198,0x100bb433c]
+    +   !   : |   + ! : | + 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 540  [0x100bb3c54]
+    +   !   : |   + ! : | +   1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1216  [0x100bb3ef8]
+    +   !   : |   + ! : | 23 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 808  [0x100b9e7a0]
+    +   !   : |   + ! : | + 16 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+    +   !   : |   + ! : | + ! 12 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3084,3076,...  [0x100bb4644,0x100bb463c,...]
+    +   !   : |   + ! : | + ! 2 DYLD-STUB$$expf  (in libggml-cpu.0.29.0.dylib) + 8  [0x100bd5db4]
+    +   !   : |   + ! : | + ! 2 expf  (in libsystem_m.dylib) + 100  [0x1aeadbb64]
+    +   !   : |   + ! : | + 6 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+    +   !   : |   + ! : | + ! 3 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888,1956  [0x100bb4198,0x100bb41dc]
+    +   !   : |   + ! : | + ! 3 ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib) + 64  [0x100b71b38]
+    +   !   : |   + ! : | + 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1964  [0x100bb41e4]
+    +   !   : |   + ! : | +   1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3084  [0x100bb4644]
+    +   !   : |   + ! : | 1 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 660  [0x100b9e70c]
+    +   !   : |   + ! : |   1 ggml_barrier  (in libggml-cpu.0.29.0.dylib) + 56  [0x100b19c0c]
+    +   !   : |   + ! : 43 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 784  [0x100b1e300]
+    +   !   : |   + ! : | 43 ggml_compute_forward_dsv4_hc_post  (in libggml-cpu.0.29.0.dylib) + 644,624,...  [0x100badfec,0x100badfd8,...]
+    +   !   : |   + ! : 38 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1296  [0x100b1e500]
+    +   !   : |   + ! : | 16 ggml_compute_forward_unary  (in libggml-cpu.0.29.0.dylib) + 1860  [0x100ba48dc]
+    +   !   : |   + ! : | + 16 ggml_vec_silu_f32  (in libggml-cpu.0.29.0.dylib) + 360,316,...  [0x100b71f5c,0x100b71f30,...]
+    +   !   : |   + ! : | 5 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+    +   !   : |   + ! : | 4 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 240,432,...  [0x100b63e00,0x100b63ec0,...]
+    +   !   : |   + ! : | 3 ggml_compute_forward_softplus  (in libggml-cpu.0.29.0.dylib) + 368  [0x100b6d234]
+    +   !   : |   + ! : | 2 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 616  [0x100b63f78]
+    +   !   : |   + ! : | + 2 expf  (in libsystem_m.dylib) + 44  [0x1aeadbb2c]
+    +   !   : |   + ! : | 2 ggml_compute_forward_softplus  (in libggml-cpu.0.29.0.dylib) + 396  [0x100b6d250]
+    +   !   : |   + ! : | + 2 log1pf  (in libsystem_m.dylib) + 0,124  [0x1aeae21c8,0x1aeae2244]
+    +   !   : |   + ! : | 1 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 104  [0x100b63d78]
+    +   !   : |   + ! : | + 1 ggml_is_contiguous_rows  (in libggml-base.0.29.0.dylib) + 0  [0x100812888]
+    +   !   : |   + ! : | 1 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 516  [0x100b63f14]
+    +   !   : |   + ! : | + 1 expf  (in libsystem_m.dylib) + 68  [0x1aeadbb44]
+    +   !   : |   + ! : | 1 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 604  [0x100b63f6c]
+    +   !   : |   + ! : | + 1 expf  (in libsystem_m.dylib) + 12  [0x1aeadbb0c]
+    +   !   : |   + ! : | 1 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 664  [0x100b63fa8]
+    +   !   : |   + ! : | + 1 expf  (in libsystem_m.dylib) + 68  [0x1aeadbb44]
+    +   !   : |   + ! : | 1 ggml_compute_forward_unary  (in libggml-cpu.0.29.0.dylib) + 60  [0x100ba41d4]
+    +   !   : |   + ! : | + 1 ggml_compute_forward_unary  (in libggml-cpu.0.29.0.dylib) + 1600  [0x100ba47d8]
+    +   !   : |   + ! : | 1 ggml_compute_forward_unary  (in libggml-cpu.0.29.0.dylib) + 1696  [0x100ba4838]
+    +   !   : |   + ! : |   1 ggml_compute_forward_unary  (in libggml-cpu.0.29.0.dylib) + 1732  [0x100ba485c]
+    +   !   : |   + ! : 31 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100b1e460]
+    +   !   : |   + ! : | 24 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 744  [0x100b85a74]
+    +   !   : |   + ! : | + 21 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 112  [0x100b85ba4]
+    +   !   : |   + ! : | + ! 16 _platform_memmove  (in libsystem_platform.dylib) + 452,0,...  [0x19df73f24,0x19df73d60,...]
+    +   !   : |   + ! : | + ! 5 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+    +   !   : |   + ! : | + 2 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 128  [0x100b85bb4]
+    +   !   : |   + ! : | + 1 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 60  [0x100b85b70]
+    +   !   : |   + ! : | +   1 ggml_type_size  (in libggml-base.0.29.0.dylib) + 16  [0x1008120ac]
+    +   !   : |   + ! : | 5 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 516  [0x100b85990]
+    +   !   : |   + ! : | + 3 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 16,756,...  [0x100b85b44,0x100b85e28,...]
+    +   !   : |   + ! : | + 2 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 60  [0x100b85b70]
+    +   !   : |   + ! : | +   2 DYLD-STUB$$ggml_type_size  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd5ffc]
+    +   !   : |   + ! : | 2 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 444,744  [0x100b85948,0x100b85a74]
+    +   !   : |   + ! : 28 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1040  [0x100b1e400]
+    +   !   : |   + ! : | 22 ggml_compute_forward_dsv4_hc_pre  (in libggml-cpu.0.29.0.dylib) + 388  [0x100badaa4]
+    +   !   : |   + ! : | + 9 expf  (in libsystem_m.dylib) + 56,84,...  [0x1aeadbb38,0x1aeadbb54,...]
+    +   !   : |   + ! : | + 7 ggml_compute_forward_dsv4_hc_pre  (in libggml-cpu.0.29.0.dylib) + 388,376,...  [0x100badaa4,0x100bada98,...]
+    +   !   : |   + ! : | + 6 DYLD-STUB$$expf  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd5db0]
+    +   !   : |   + ! : | 6 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+    +   !   : |   + ! : 20 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 648  [0x100b1e278]
+    +   !   : |   + ! : | 20 ggml_compute_forward_rms_norm_mul_fused  (in libggml-cpu.0.29.0.dylib) + 864,1328,...  [0x100b87f44,0x100b88114,...]
+    +   !   : |   + ! : 16 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 2032  [0x100b1e7e0]
+    +   !   : |   + ! : | 16 ggml_compute_forward_get_rows  (in libggml-cpu.0.29.0.dylib) + 1036,1552,...  [0x100b8e338,0x100b8e53c,...]
+    +   !   : |   + ! : 13 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1744  [0x100b1e6c0]
+    +   !   : |   + ! : | 7 ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib) + 3672  [0x100b743d0]
+    +   !   : |   + ! : | + 4 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+    +   !   : |   + ! : | + 3 _platform_memmove  (in libsystem_platform.dylib) + 452,428  [0x19df73f24,0x19df73f0c]
+    +   !   : |   + ! : | 4 ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib) + 1168  [0x100b73a08]
+    +   !   : |   + ! : | + 4 _platform_memmove  (in libsystem_platform.dylib) + 428,452,...  [0x19df73f0c,0x19df73f24,...]
+    +   !   : |   + ! : | 2 ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib) + 3672  [0x100b743d0]
+    +   !   : |   + ! : 9 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1712  [0x100b1e6a0]
+    +   !   : |   + ! : | 7 ggml_compute_forward_add_non_quantized  (in libggml-cpu.0.29.0.dylib) + 3532  [0x100b545c8]
+    +   !   : |   + ! : | + 3 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x5066c  [0x1adb3066c]
+    +   !   : |   + ! : | + 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x50608  [0x1adb30608]
+    +   !   : |   + ! : | + 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x5062c  [0x1adb3062c]
+    +   !   : |   + ! : | + 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x5064c  [0x1adb3064c]
+    +   !   : |   + ! : | + 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x50658  [0x1adb30658]
+    +   !   : |   + ! : | 2 ggml_compute_forward_add_non_quantized  (in libggml-cpu.0.29.0.dylib) + 2816,2944  [0x100b542fc,0x100b5437c]
+    +   !   : |   + ! : 7 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 2000  [0x100b1e7c0]
+    +   !   : |   + ! : | 5 ggml_compute_forward_top_k  (in libggml-cpu.0.29.0.dylib) + 456  [0x100b9dfdc]
+    +   !   : |   + ! : | + 5 <deduplicated_symbol>  (in libggml-cpu.0.29.0.dylib) + 560,516,...  [0x100bb38d0,0x100bb38a4,...]
+    +   !   : |   + ! : | 2 ggml_compute_forward_top_k  (in libggml-cpu.0.29.0.dylib) + 248,428  [0x100b9df0c,0x100b9dfc0]
+    +   !   : |   + ! : 6 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1920  [0x100b1e770]
+    +   !   : |   + ! : | 6 ggml_compute_forward_ssm_conv  (in libggml-cpu.0.29.0.dylib) + 908,668,...  [0x100ba209c,0x100ba1fac,...]
+    +   !   : |   + ! : 6 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 2228  [0x100b1e8a4]
+    +   !   : |   + ! : | 6 ggml_compute_forward_glu  (in libggml-cpu.0.29.0.dylib) + 11808  [0x100ba8cc8]
+    +   !   : |   + ! : |   6 ggml_vec_swiglu_f32  (in libggml-cpu.0.29.0.dylib) + 276,372,...  [0x100b721b8,0x100b72218,...]
+    +   !   : |   + ! : 5 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 236  [0x100b1e0dc]
+    +   !   : |   + ! : | 3 ggml_cpu_extra_compute_forward  (in libggml-cpu.0.29.0.dylib) + 80  [0x100b50bc4]
+    +   !   : |   + ! : | + 3 ggml::cpu::repack::extra_buffer_type::get_tensor_traits(ggml_tensor const*)  (in libggml-cpu.0.29.0.dylib) + 0,16  [0x100b4a64c,0x100b4a65c]
+    +   !   : |   + ! : | 2 ggml_cpu_extra_compute_forward  (in libggml-cpu.0.29.0.dylib) + 28  [0x100b50b90]
+    +   !   : |   + ! : |   2 ggml_backend_cpu_get_extra_buffer_types()  (in libggml-cpu.0.29.0.dylib) + 0,28  [0x100b1fdd0,0x100b1fdec]
+    +   !   : |   + ! : 4 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1568  [0x100b1e610]
+    +   !   : |   + ! : | 4 ggml_compute_forward_set_rows  (in libggml-cpu.0.29.0.dylib) + 456  [0x100b8e8a0]
+    +   !   : |   + ! : |   4 ggml_cpu_fp32_to_fp16  (in libggml-cpu.0.29.0.dylib) + 104  [0x100b1ec04]
+    +   !   : |   + ! : 2 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1360  [0x100b1e540]
+    +   !   : |   + ! : | 2 ggml_compute_forward_scale  (in libggml-cpu.0.29.0.dylib) + 288  [0x100b8d194]
+    +   !   : |   + ! : |   1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a74  [0x1adb41a74]
+    +   !   : |   + ! : |   1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aac  [0x1adb41aac]
+    +   !   : |   + ! : 2 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1424  [0x100b1e580]
+    +   !   : |   + ! : | 2 ggml_compute_forward_rms_norm  (in libggml-cpu.0.29.0.dylib) + 1124  [0x100b879e4]
+    +   !   : |   + ! : |   1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a80  [0x1adb41a80]
+    +   !   : |   + ! : |   1 ggml_compute_forward_rms_norm  (in libggml-cpu.0.29.0.dylib) + 1264  [0x100b87a70]
+    +   !   : |   + ! : 2 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 2128  [0x100b1e840]
+    +   !   : |   + ! : | 1 ???  (in <unknown binary>)  [0x20]
+    +   !   : |   + ! : | + 1 void ggml_compute_forward_rope_flt<float>(ggml_compute_params const*, ggml_tensor*, bool)  (in libggml-cpu.0.29.0.dylib) + 1736  [0x100b928a0]
+    +   !   : |   + ! : | 1 void ggml_compute_forward_rope_flt<float>(ggml_compute_params const*, ggml_tensor*, bool)  (in libggml-cpu.0.29.0.dylib) + 2720  [0x100b92c78]
+    +   !   : |   + ! : |   1 void ggml_compute_forward_rope_flt<float>(ggml_compute_params const*, ggml_tensor*, bool)  (in libggml-cpu.0.29.0.dylib) + 2760  [0x100b92ca0]
+    +   !   : |   + ! : 2 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 2160  [0x100b1e860]
+    +   !   : |   + ! : | 1 ggml_compute_forward_top_k_mask  (in libggml-cpu.0.29.0.dylib) + 520  [0x100bae434]
+    +   !   : |   + ! : | + 1 _platform_memset_pattern16  (in libsystem_platform.dylib) + 0  [0x19df71800]
+    +   !   : |   + ! : | 1 ggml_compute_forward_top_k_mask  (in libggml-cpu.0.29.0.dylib) + 356  [0x100bae390]
+    +   !   : |   + ! : 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 220  [0x100b1e0cc]
+    +   !   : |   + ! : | 1 ggml_is_empty  (in libggml-base.0.29.0.dylib) + 0  [0x1008128d0]
+    +   !   : |   + ! : 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1440  [0x100b1e590]
+    +   !   : |   + ! : | 1 ggml_compute_forward_soft_max  (in libggml-cpu.0.29.0.dylib) + 1100  [0x100b90088]
+    +   !   : |   + ! : |   1 ggml_vec_soft_max_f32  (in libggml-cpu.0.29.0.dylib) + 0  [0x100b72bb4]
+    +   !   : |   + ! : 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1472  [0x100b1e5b0]
+    +   !   : |   + ! :   1 ggml_compute_forward_sum_rows  (in libggml-cpu.0.29.0.dylib) + 316  [0x100b839ec]
+    +   !   : |   + ! :     1 vDSP_sve  (in libvDSP.dylib) + 12  [0x1adae0b0c]
+    +   !   : |   + ! 7 ggml_graph_compute  (in libggml-cpu.0.29.0.dylib) + 52  [0x100b1d54c]
+    +   !   : |   + !   6 ggml_cpu_init  (in libggml-cpu.0.29.0.dylib) + 48  [0x100b1d7b4]
+    +   !   : |   + !   | 6 ggml_init  (in libggml-base.0.29.0.dylib) + 148  [0x100812adc]
+    +   !   : |   + !   |   6 vm_allocate  (in libsystem_kernel.dylib) + 40  [0x19df26fe8]
+    +   !   : |   + !   |     6 mach_vm_allocate  (in libsystem_kernel.dylib) + 44  [0x19df2702c]
+    +   !   : |   + !   |       6 _kernelrpc_mach_vm_allocate_trap  (in libsystem_kernel.dylib) + 8,4  [0x19df24a7c,0x19df24a78]
+    +   !   : |   + !   1 ggml_cpu_init  (in libggml-cpu.0.29.0.dylib) + 52  [0x100b1d7b8]
+    +   !   : |   + !     1 ggml_free  (in libggml-base.0.29.0.dylib) + 64  [0x100812bfc]
+    +   !   : |   + !       1 mach_vm_deallocate  (in libsystem_kernel.dylib) + 60  [0x19df267e0]
+    +   !   : |   + !         1 _kernelrpc_mach_vm_deallocate_trap  (in libsystem_kernel.dylib) + 8  [0x19df24a94]
+    +   !   : |   + 10 ggml_backend_cpu_graph_compute(ggml_backend*, ggml_cgraph*)  (in libggml-cpu.0.29.0.dylib) + 48  [0x100b2078c]
+    +   !   : |   +   6 ggml_graph_plan  (in libggml-cpu.0.29.0.dylib) + 276  [0x100b1c9dc]
+    +   !   : |   +   : 2 ggml_cpu_extra_work_size  (in libggml-cpu.0.29.0.dylib) + 88  [0x100b50c60]
+    +   !   : |   +   : | 2 ggml_backend_cpu_repack_buffer_type()  (in libggml-cpu.0.29.0.dylib) + 40  [0x100b345e4]
+    +   !   : |   +   : 2 ggml_cpu_extra_work_size  (in libggml-cpu.0.29.0.dylib) + 44,84  [0x100b50c34,0x100b50c5c]
+    +   !   : |   +   : 1 ggml_backend_cpu_get_extra_buffer_types()  (in libggml-cpu.0.29.0.dylib) + 40  [0x100b1fdf8]
+    +   !   : |   +   : 1 ggml_cpu_extra_work_size  (in libggml-cpu.0.29.0.dylib) + 36  [0x100b50c2c]
+    +   !   : |   +   :   1 ggml_backend_cpu_get_extra_buffer_types()  (in libggml-cpu.0.29.0.dylib) + 24  [0x100b1fde8]
+    +   !   : |   +   4 ggml_graph_plan  (in libggml-cpu.0.29.0.dylib) + 224,248,...  [0x100b1c9a8,0x100b1c9c0,...]
+    +   !   : |   40 ggml_backend_sched_graph_compute_async  (in libggml-base.0.29.0.dylib) + 696  [0x10082fe1c]
+    +   !   : |   + 36 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 64  [0x10070631c]
+    +   !   : |   + ! 13 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 200,212,...  [0x10070c250,0x10070c25c,...]
+    +   !   : |   + ! 7 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 52  [0x10070c1bc]
+    +   !   : |   + ! : 7 _platform_strlen  (in libsystem_platform.dylib) + 64,0,...  [0x19df70b80,0x19df70b40,...]
+    +   !   : |   + ! 6 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 836  [0x10070c4cc]
+    +   !   : |   + ! : 4 std::stoi(std::basic_string<char> const&, unsigned long*, int)  (in libc++.1.dylib) + 116  [0x19de7b9a4]
+    +   !   : |   + ! : | 3 strtol_l  (in libsystem_c.dylib) + 140,132  [0x19ddf75e8,0x19ddf75e0]
+    +   !   : |   + ! : | 1 strtol  (in libsystem_c.dylib) + 0  [0x19ddfa5a0]
+    +   !   : |   + ! : 2 std::stoi(std::basic_string<char> const&, unsigned long*, int)  (in libc++.1.dylib) + 0,192  [0x19de7b930,0x19de7b9f0]
+    +   !   : |   + ! 3 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 144  [0x10070c218]
+    +   !   : |   + ! : 3 _platform_memmove  (in libsystem_platform.dylib) + 444,428  [0x19df73f1c,0x19df73f0c]
+    +   !   : |   + ! 3 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 476  [0x10070c364]
+    +   !   : |   + ! : 2 std::basic_string<char>::operator=(std::basic_string<char> const&)  (in libc++.1.dylib) + 24  [0x19de784ec]
+    +   !   : |   + ! : 1 DYLD-STUB$$std::basic_string<char>::operator=(std::basic_string<char> const&)  (in stream_bench) + 4  [0x100711e6c]
+    +   !   : |   + ! 2 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 816  [0x10070c4b8]
+    +   !   : |   + ! : 2 _platform_memmove  (in libsystem_platform.dylib) + 12,436  [0x19df73d6c,0x19df73f14]
+    +   !   : |   + ! 1 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 112  [0x10070c1f8]
+    +   !   : |   + ! : 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x19df203c0]
+    +   !   : |   + ! :   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 28  [0x19dd84a68]
+    +   !   : |   + ! 1 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 636  [0x10070c404]
+    +   !   : |   + !   1 _platform_memmove  (in libsystem_platform.dylib) + 428  [0x19df73f0c]
+    +   !   : |   + 2 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 5412  [0x100707800]
+    +   !   : |   + ! 2 _xzm_free_tc  (in libsystem_malloc.dylib) + 4,200  [0x19dd8d87c,0x19dd8d940]
+    +   !   : |   + 2 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 432  [0x10070648c]
+    +   !   : |   23 ggml_backend_sched_graph_compute_async  (in libggml-base.0.29.0.dylib) + 808  [0x10082fe8c]
+    +   !   : |   + 13 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 64  [0x10070631c]
+    +   !   : |   + ! 11 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 836  [0x10070c4cc]
+    +   !   : |   + ! : 11 std::stoi(std::basic_string<char> const&, unsigned long*, int)  (in libc++.1.dylib) + 96  [0x19de7b990]
+    +   !   : |   + ! 1 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 52  [0x10070c1bc]
+    +   !   : |   + ! : 1 _platform_strlen  (in libsystem_platform.dylib) + 0  [0x19df70b40]
+    +   !   : |   + ! 1 layer_of(char const*, std::basic_string<char>*)  (in stream_bench) + 156  [0x10070c224]
+    +   !   : |   + 3 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 0,28,...  [0x1007062dc,0x1007062f8,...]
+    +   !   : |   + 2 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 4900  [0x100707600]
+    +   !   : |   + ! 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x19de795d4]
+    +   !   : |   + !   2 clock_gettime  (in libsystem_c.dylib) + 60  [0x19de00100]
+    +   !   : |   + !     1 ???  (in <unknown binary>)  [0x1a57ba088]
+    +   !   : |   + !     1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x19ddf21bc]
+    +   !   : |   + !       1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x19df25070]
+    +   !   : |   + 1 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 1936  [0x100706a6c]
+    +   !   : |   + ! 1 <deduplicated_symbol>  (in stream_bench) + 128  [0x10070cd64]
+    +   !   : |   + !   1 DYLD-STUB$$memcpy  (in stream_bench) + 4  [0x1007123ac]
+    +   !   : |   + 1 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 4660  [0x100707510]
+    +   !   : |   + ! 1 <deduplicated_symbol>  (in stream_bench) + 60  [0x10070cd20]
+    +   !   : |   + !   1 <deduplicated_symbol>  (in stream_bench) + 124  [0x10070804c]
+    +   !   : |   + !     1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x19df203c0]
+    +   !   : |   + !       1 _xzm_malloc_tc  (in libsystem_malloc.dylib) + 308  [0x19dd8bac4]
+    +   !   : |   + 1 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 4780  [0x100707588]
+    +   !   : |   + ! 1 <deduplicated_symbol>  (in stream_bench) + 112  [0x10070ba04]
+    +   !   : |   + !   1 std::__tree_balance_after_insert[abi:nqe220106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in stream_bench) + 36  [0x100708884]
+    +   !   : |   + 1 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 5012  [0x100707670]
+    +   !   : |   + ! 1 fetch(int, std::set<int> const&, bool)  (in stream_bench) + 208  [0x10070c784]
+    +   !   : |   + 1 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 5376  [0x1007077dc]
+    +   !   : |   +   1 <deduplicated_symbol>  (in stream_bench) + 40  [0x100709adc]
+    +   !   : |   +     1 <deduplicated_symbol>  (in stream_bench) + 40  [0x100709adc]
+    +   !   : |   +       1 <deduplicated_symbol>  (in stream_bench) + 52  [0x100709ae8]
+    +   !   : |   +         1 __xzm_xzone_free_to_freelist_chunk  (in libsystem_malloc.dylib) + 80  [0x19dd896d4]
+    +   !   : |   1 ggml_backend_sched_graph_compute_async  (in libggml-base.0.29.0.dylib) + 624  [0x10082fdd4]
+    +   !   : |   + 1 on_tensor(ggml_tensor*, bool, void*)  (in stream_bench) + 288  [0x1007063fc]
+    +   !   : |   1 ggml_backend_sched_graph_compute_async  (in libggml-base.0.29.0.dylib) + 660  [0x10082fdf8]
+    +   !   : 2 llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)  (in libllama.0.9.0.dylib) + 472  [0x100ee2730]
+    +   !   : | 1 ggml_backend_sched_alloc_graph  (in libggml-base.0.29.0.dylib) + 100  [0x10082f7e4]
+    +   !   : | + 1 ggml_backend_sched_split_graph  (in libggml-base.0.29.0.dylib) + 7852  [0x10082db10]
+    +   !   : | 1 ggml_backend_sched_alloc_graph  (in libggml-base.0.29.0.dylib) + 428  [0x10082f92c]
+    +   !   : |   1 ggml_gallocr_reserve_n_impl  (in libggml-base.0.29.0.dylib) + 1004  [0x100824ecc]
+    +   !   : |     1 ggml_gallocr_allocate_node  (in libggml-base.0.29.0.dylib) + 24  [0x10082635c]
+    +   !   : 2 llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)  (in libllama.0.9.0.dylib) + 492  [0x100ee2744]
+    +   !   : | 2 llm_graph_result::set_inputs(llama_ubatch const*)  (in libllama.0.9.0.dylib) + 52  [0x100f0b734]
+    +   !   : |   2 llm_graph_input_qwen4exp_ple::set_input(llama_ubatch const*)  (in libllama.0.9.0.dylib) + 1072  [0x100dec35c]
+    +   !   : |     1 llama_prefetch_rows(ggml_tensor const*, int const*, unsigned long)  (in libllama.0.9.0.dylib) + 96  [0x100f1ab78]
+    +   !   : |     + 1 ggml_row_size  (in libggml-base.0.29.0.dylib) + 24  [0x100812168]
+    +   !   : |     1 llama_prefetch_rows(ggml_tensor const*, int const*, unsigned long)  (in libllama.0.9.0.dylib) + 288  [0x100f1ac38]
+    +   !   : |       1 llama_prefetch(std::vector<llama_memory_range>)  (in libllama.0.9.0.dylib) + 316  [0x100f67968]
+    +   !   : |         1 madvise  (in libsystem_kernel.dylib) + 8  [0x19df279b0]
+    +   !   : 1 llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)  (in libllama.0.9.0.dylib) + 224  [0x100ee2638]
+    +   !   : | 1 llama_context::graph_params(llm_graph_result*, llama_ubatch const&, llama_memory_context_i const*, llm_graph_type) const  (in libllama.0.9.0.dylib) + 88  [0x100ee2a3c]
+    +   !   : |   1 _platform_memmove  (in libsystem_platform.dylib) + 100  [0x19df73dc4]
+    +   !   : 1 llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)  (in libllama.0.9.0.dylib) + 456  [0x100ee2720]
+    +   !   :   1 llama_model::build_graph(llm_graph_params const&) const  (in libllama.0.9.0.dylib) + 40  [0x100f9b520]
+    +   !   :     1 llama_model_qwen4exp::build_arch_graph(llm_graph_params const&) const  (in libllama.0.9.0.dylib) + 96  [0x100de7b3c]
+    +   !   :       1 llama_model_qwen4exp::graph::graph(llama_model const&, llm_graph_params const&)  (in libllama.0.9.0.dylib) + 1156  [0x100de8558]
+    +   !   :         1 llama_model_qwen4exp::graph::build_hc_combine(ggml_tensor*, ggml_tensor*, ggml_tensor*, int)  (in libllama.0.9.0.dylib) + 308  [0x100de80b4]
+    +   !   :           1 llm_graph_context::cb(ggml_tensor*, char const*, int) const  (in libllama.0.9.0.dylib) + 72  [0x100f0c694]
+    +   !   :             1 std::__function::__func<llama_context::graph_get_cb() const::$_0, void (llama_ubatch const&, ggml_tensor*, char const*, int)>::operator()(llama_ubatch const&, ggml_tensor*&&, char const*&&, int&&)  (in libllama.0.9.0.dylib) + 68  [0x100eec7c8]
+    +   !   :               1 ggml_format_name  (in libggml-base.0.29.0.dylib) + 48  [0x1008135f4]
+    +   !   :                 1 _vsnprintf  (in libsystem_c.dylib) + 200  [0x19de1f5b4]
+    +   !   2 llama_context::decode(llama_batch_ext const&)  (in libllama.0.9.0.dylib) + 728  [0x100ee3cd4]
+    +   !   : 2 llama_batch_allocr::init(llama_batch_ext const&, llama_vocab const&, bool)  (in libllama.0.9.0.dylib) + 0  [0x100ecb90c]
+    +   !   2 llama_context::decode(llama_batch_ext const&)  (in libllama.0.9.0.dylib) + 1108  [0x100ee3e50]
+    +   !   : 1 llama_memory_hybrid_idx::init_batch(llama_batch_allocr&, unsigned int, bool)  (in libllama.0.9.0.dylib) + 260  [0x100f5b198]
+    +   !   : | 1 llama_batch_allocr::split_equal(unsigned int, bool, unsigned int)  (in libllama.0.9.0.dylib) + 848  [0x100ecfbc0]
+    +   !   : |   1 std::__hash_table<std::__hash_value_type<std::bitset<256ul>, std::vector<int>>>::__emplace_unique[abi:nqe220106]<std::piecewise_construct_t const&, std::tuple<std::bitset<256ul> const&>, std::tuple<>>(std::piecewise_construct_t const&, std::tuple<std::bitset<256ul> const&>&&, std::tuple<>&&)::'lambda'(std::bitset<256ul> const&, std::piecewise_construct_t const&, std::tuple<std::bitset<256ul> const&>&&, std::tuple<>&&)::operator()(std::bitset<256ul> const&, std::piecewise_construct_t const&, std::tuple<std::bitset<256ul> const&>&&, std::tuple<>&&) const  (in libllama.0.9.0.dylib) + 132  [0x100ed2068]
+    +   !   : 1 llama_memory_hybrid_idx::init_batch(llama_batch_allocr&, unsigned int, bool)  (in libllama.0.9.0.dylib) + 736  [0x100f5b374]
+    +   !   :   1 std::make_unique[abi:nqe220106]<llama_memory_hybrid_idx_context, llama_memory_hybrid_idx*, std::vector<llama_kv_cache::slot_info>, std::vector<llama_kv_cache::slot_info>, std::vector<llama_ubatch>, 0>(llama_memory_hybrid_idx*&&, std::vector<llama_kv_cache::slot_info>&&, std::vector<llama_kv_cache::slot_info>&&, std::vector<llama_ubatch>&&)  (in libllama.0.9.0.dylib) + 148  [0x100f5b7bc]
+    +   !   :     1 llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(llama_memory_hybrid_idx*, std::vector<llama_kv_cache::slot_info>, std::vector<llama_kv_cache::slot_info>, std::vector<llama_ubatch>)  (in libllama.0.9.0.dylib) + 0  [0x100f5e33c]
+    +   !   2 llama_context::decode(llama_batch_ext const&)  (in libllama.0.9.0.dylib) + 3164  [0x100ee4658]
+    +   !     2 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x19df73db8]
+    +   11 main  (in stream_bench) + 14976  [0x100704430]
+    +     6 llama_sampler_sample  (in libllama.0.9.0.dylib) + 840  [0x100fb4448]
+    +     : 6 llama_sampler_chain_apply(llama_sampler*, llama_token_data_array*)  (in libllama.0.9.0.dylib) + 116  [0x100fb7348]
+    +     :   6 llama_sampler_top_k_apply(llama_sampler*, llama_token_data_array*)  (in libllama.0.9.0.dylib) + 64  [0x100fb91a4]
+    +     :     6 llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)  (in libllama.0.9.0.dylib) + 928,944  [0x100fb97a8,0x100fb97b8]
+    +     4 llama_sampler_sample  (in libllama.0.9.0.dylib) + 1148,1200  [0x100fb457c,0x100fb45b0]
+    +     1 llama_sampler_sample  (in libllama.0.9.0.dylib) + 52  [0x100fb4134]
+    +       1 llama_get_sampled_token_ith  (in libllama.0.9.0.dylib) + 24  [0x100ee9330]
+    +         1 llama_context::synchronize()  (in libllama.0.9.0.dylib) + 28  [0x100eddf6c]
+    +           1 ggml_backend_sched_synchronize  (in libggml-base.0.29.0.dylib) + 84  [0x10082f598]
+    +             1 ggml_backend_metal_synchronize(ggml_backend*)  (in libggml-metal.0.29.0.dylib) + 0  [0x1016e3604]
+    10293 Thread_12387434
+    + 10293 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x19df64ce0]
+    +   10293 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x19df65fe8]
+    +     10293 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x19df269ec]
+    10293 Thread_12387439
+    + 10293 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x19df64ce0]
+    +   10293 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x19df65fe8]
+    +     10293 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x19df269ec]
+    10293 Thread_12387445   DispatchQueue_13: com.apple.root.default-qos  (concurrent)
+    + 10293 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x19df64ce0]
+    +   10293 _pthread_wqthread  (in libsystem_pthread.dylib) + 232  [0x19df65f60]
+    +     10293 _dispatch_worker_thread2  (in libdispatch.dylib) + 184  [0x19ddbb248]
+    +       10293 _dispatch_root_queue_drain  (in libdispatch.dylib) + 360  [0x19ddbaaac]
+    +         10293 _dispatch_queue_override_invoke  (in libdispatch.dylib) + 848  [0x19ddace4c]
+    +           10293 _dispatch_queue_override_invoke.cold.3  (in libdispatch.dylib) + 112  [0x19dddf63c]
+    +             10293 _dispatch_client_callout  (in libdispatch.dylib) + 16  [0x19ddc25a0]
+    +               10293 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32  [0x19dda8a34]
+    +                 10285 __ggml_metal_rsets_init_block_invoke  (in libggml-metal.0.29.0.dylib) + 100  [0x1016e6d64]
+    +                 ! 10285 usleep  (in libsystem_c.dylib) + 68  [0x19ddfef6c]
+    +                 !   10285 nanosleep  (in libsystem_c.dylib) + 220  [0x19ddff054]
+    +                 !     10281 __semwait_signal  (in libsystem_kernel.dylib) + 8,16  [0x19df28308,0x19df28310]
+    +                 !     4 __semwait_signal  (in libsystem_kernel.dylib) + 28  [0x19df2831c]
+    +                 !       4 cerror  (in libsystem_kernel.dylib) + 52  [0x19df26600]
+    +                 !         4 cerror_nocancel  (in libsystem_kernel.dylib) + 4  [0x19df255e4]
+    +                 8 __ggml_metal_rsets_init_block_invoke  (in libggml-metal.0.29.0.dylib) + 180  [0x1016e6db4]
+    +                   7 -[IOGPUMetalResidencySet requestResidency]  (in IOGPU) + 60  [0x1c5650d90]
+    +                   : 7 IOGPUResourceSetPurgeable  (in IOGPU) + 60  [0x1c5662a00]
+    +                   :   7 iokit_user_client_trap  (in IOKit) + 8  [0x1a2464cc0]
+    +                   1 -[IOGPUMetalResidencySet requestResidency]  (in IOGPU) + 0  [0x1c5650d54]
+    10293 Thread_12387452
+    + 10293 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x19df64ce0]
+    +   10293 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x19df65fe8]
+    +     10293 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x19df269ec]
+    10293 Thread_12387479
+    + 10293 thread_start  (in libsystem_pthread.dylib) + 8  [0x19df64cec]
+    +   10293 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19df69d00]
+    +     10184 ggml_graph_compute_secondary_thread  (in libggml-cpu.0.29.0.dylib) + 468  [0x100b1f0dc]
+    +     ! 5106 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1248  [0x100b1e4d0]
+    +     ! : 4978 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3052  [0x100b1c2f0]
+    +     ! : | 2461 ggml_vec_dot_q8_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 396,320,...  [0x100bc98f4,0x100bc98a8,...]
+    +     ! : | 1622 ggml_vec_dot_q6_K_q8_K  (in libggml-cpu.0.29.0.dylib) + 1644,1908,...  [0x100bcb5fc,0x100bcb704,...]
+    +     ! : | 690 ggml_vec_dot_bf16  (in libggml-cpu.0.29.0.dylib) + 512,484,...  [0x100b7199c,0x100b71980,...]
+    +     ! : | 205 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,40,...  [0x100b715f0,0x100b715d8,...]
+    +     ! : 122 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 1752,3044,...  [0x100b1bddc,0x100b1c2e8,...]
+    +     ! : 4 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3180  [0x100b1c370]
+    +     ! : | 3 _platform_memmove  (in libsystem_platform.dylib) + 12,36,...  [0x19df73d6c,0x19df73d84,...]
+    +     ! : | 1 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+    +     ! : 1 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 912  [0x100b1ba94]
+    +     ! : | 1 quantize_row_q8_K  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bc8268]
+    +     ! : 1 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 2492  [0x100b1c0c0]
+    +     ! :   1 DYLD-STUB$$ggml_row_size  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd5fcc]
+    +     ! 2876 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1344  [0x100b1e530]
+    +     ! : 2798 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1796  [0x100b1f860]
+    +     ! : | 1104 ggml_vec_dot_iq2_s_q8_K  (in libggml-cpu.0.29.0.dylib) + 476,416,...  [0x100bcbcc0,0x100bcbc84,...]
+    +     ! : | 949 ggml_vec_dot_iq3_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 452,244,...  [0x100bcbed0,0x100bcbe00,...]
+    +     ! : | 329 ggml_vec_dot_iq4_nl_q8_0  (in libggml-cpu.0.29.0.dylib) + 192,164,...  [0x100bcc6e8,0x100bcc6cc,...]
+    +     ! : | 203 ggml_vec_dot_iq2_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 356,172,...  [0x100bcb8a4,0x100bcb7ec,...]
+    +     ! : | 198 ggml_vec_dot_q2_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 216,188,...  [0x100bc8530,0x100bc8514,...]
+    +     ! : | 15 ggml_vec_dot_q5_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 300,8,...  [0x100bc91d8,0x100bc90b4,...]
+    +     ! : 73 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 2576,1816,...  [0x100b1fb6c,0x100b1f874,...]
+    +     ! : 5 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1856  [0x100b1f89c]
+    +     ! :   5 _platform_memmove  (in libsystem_platform.dylib) + 204,0,...  [0x19df73e2c,0x19df73d60,...]
+    +     ! 1751 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 320,332,...  [0x100b1e130,0x100b1e13c,...]
+    +     ! 226 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1088  [0x100b1e430]
+    +     ! : 76 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1272  [0x100bac73c]
+    +     ! : | 76 _platform_memmove  (in libsystem_platform.dylib) + 88,104  [0x19df73db8,0x19df73dc8]
+    +     ! : 50 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1788  [0x100bac940]
+    +     ! : | 18 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aac  [0x1adb41aac]
+    +     ! : | 12 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a8c  [0x1adb41a8c]
+    +     ! : | 11 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aa0  [0x1adb41aa0]
+    +     ! : | 4 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a7c  [0x1adb41a7c]
+    +     ! : | 2 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a80  [0x1adb41a80]
+    +     ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a88  [0x1adb41a88]
+    +     ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a90  [0x1adb41a90]
+    +     ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a98  [0x1adb41a98]
+    +     ! : 45 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2528,2512,...  [0x100bacc24,0x100bacc14,...]
+    +     ! : 29 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2340  [0x100bacb68]
+    +     ! : | 29 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,484,...  [0x100b715f0,0x100b71794,...]
+    +     ! : 26 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2800  [0x100bacd34]
+    +     ! :   26 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,0,...  [0x100b715f0,0x100b715b0,...]
+    +     ! 102 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1184  [0x100b1e490]
+    +     ! : 102 _platform_memmove  (in libsystem_platform.dylib) + 88,104,...  [0x19df73db8,0x19df73dc8,...]
+    +     ! 69 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1648  [0x100b1e660]
+    +     ! : 56 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3516  [0x100b59938]
+    +     ! : | 31 DYLD-STUB$$vDSP_vmul  (in libvDSP.dylib) + 0,8  [0x1adc1c474,0x1adc1c47c]
+    +     ! : | 20 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0xf8130  [0x1adbd8130]
+    +     ! : | 3 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x51150  [0x1adb31150]
+    +     ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517a0  [0x1adb317a0]
+    +     ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517dc  [0x1adb317dc]
+    +     ! : 7 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517f4  [0x1adb317f4]
+    +     ! : 6 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3512,3516  [0x100b59934,0x100b59938]
+    +     ! 40 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1408  [0x100b1e570]
+    +     ! : 24 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 544  [0x100b9e698]
+    +     ! : | 12 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+    +     ! : | + 12 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3084,3072,...  [0x100bb4644,0x100bb4638,...]
+    +     ! : | 8 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+    +     ! : | + 7 ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib) + 64,60  [0x100b71b38,0x100b71b34]
+    +     ! : | + 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1956  [0x100bb41dc]
+    +     ! : | 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 436  [0x100bb3bec]
+    +     ! : | + 1 DYLD-STUB$$log2  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd602c]
+    +     ! : | 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1348  [0x100bb3f7c]
+    +     ! : | + 1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x19df73b1c]
+    +     ! : | 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1508  [0x100bb401c]
+    +     ! : | + 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1852  [0x100bb4174]
+    +     ! : | 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1964  [0x100bb41e4]
+    +     ! : |   1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3084  [0x100bb4644]
+    +     ! : 14 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 808  [0x100b9e7a0]
+    +     ! : | 8 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+    +     ! : | + 8 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3084,3072,...  [0x100bb4644,0x100bb4638,...]
+    +     ! : | 5 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+    +     ! : | + 4 ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib) + 64  [0x100b71b38]
+    +     ! : | + 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1956  [0x100bb41dc]
+    +     ! : | 1 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+    +     ! : 1 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 820  [0x100b9e7ac]
+    +     ! : | 1 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 764  [0x100b9e774]
+    +     ! : 1 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 7152  [0x100ba0068]
+    +     ! :   1 ggml_barrier  (in libggml-cpu.0.29.0.dylib) + 56  [0x100b19c0c]
+    +     ! 5 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100b1e460]
+    +     ! : 3 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 744  [0x100b85a74]
+    +     ! : | 2 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 112  [0x100b85ba4]
+    +     ! : | + 2 _platform_memmove  (in libsystem_platform.dylib) + 428,452  [0x19df73f0c,0x19df73f24]
+    +     ! : | 1 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 112  [0x100b85ba4]
+    +     ! : 1 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 516  [0x100b85990]
+    +     ! : | 1 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 860  [0x100b85e90]
+    +     ! : 1 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 144  [0x100b85bc4]
+    +     ! 3 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1040  [0x100b1e400]
+    +     ! : 2 ggml_compute_forward_dsv4_hc_pre  (in libggml-cpu.0.29.0.dylib) + 388  [0x100badaa4]
+    +     ! : | 1 expf  (in libsystem_m.dylib) + 76  [0x1aeadbb4c]
+    +     ! : | 1 ggml_compute_forward_dsv4_hc_pre  (in libggml-cpu.0.29.0.dylib) + 376  [0x100bada98]
+    +     ! : 1 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+    +     ! 2 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 648  [0x100b1e278]
+    +     ! : 2 ggml_compute_forward_rms_norm_mul_fused  (in libggml-cpu.0.29.0.dylib) + 852,936  [0x100b87f38,0x100b87f8c]
+    +     ! 2 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1296  [0x100b1e500]
+    +     ! : 1 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+    +     ! : 1 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 616  [0x100b63f78]
+    +     ! :   1 expf  (in libsystem_m.dylib) + 28  [0x1aeadbb1c]
+    +     ! 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 236  [0x100b1e0dc]
+    +     ! : 1 ggml_cpu_extra_compute_forward  (in libggml-cpu.0.29.0.dylib) + 28  [0x100b50b90]
+    +     ! :   1 ggml_backend_cpu_get_extra_buffer_types()  (in libggml-cpu.0.29.0.dylib) + 0  [0x100b1fdd0]
+    +     ! 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1424  [0x100b1e580]
+    +     !   1 ggml_compute_forward_rms_norm  (in libggml-cpu.0.29.0.dylib) + 1124  [0x100b879e4]
+    +     !     1 ggml_compute_forward_rms_norm  (in libggml-cpu.0.29.0.dylib) + 1204  [0x100b87a34]
+    +     109 ggml_graph_compute_secondary_thread  (in libggml-cpu.0.29.0.dylib) + 276,256,...  [0x100b1f01c,0x100b1f008,...]
+    10293 Thread_12387480
+    + 10293 thread_start  (in libsystem_pthread.dylib) + 8  [0x19df64cec]
+    +   10293 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19df69d00]
+    +     10186 ggml_graph_compute_secondary_thread  (in libggml-cpu.0.29.0.dylib) + 468  [0x100b1f0dc]
+    +     ! 5095 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1248  [0x100b1e4d0]
+    +     ! : 4940 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3052  [0x100b1c2f0]
+    +     ! : | 2429 ggml_vec_dot_q8_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 396,320,...  [0x100bc98f4,0x100bc98a8,...]
+    +     ! : | 1609 ggml_vec_dot_q6_K_q8_K  (in libggml-cpu.0.29.0.dylib) + 1908,1396,...  [0x100bcb704,0x100bcb504,...]
+    +     ! : | 699 ggml_vec_dot_bf16  (in libggml-cpu.0.29.0.dylib) + 512,484,...  [0x100b7199c,0x100b71980,...]
+    +     ! : | 203 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,40,...  [0x100b715f0,0x100b715d8,...]
+    +     ! : 148 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 1752,3080,...  [0x100b1bddc,0x100b1c30c,...]
+    +     ! : 5 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3180  [0x100b1c370]
+    +     ! : | 5 _platform_memmove  (in libsystem_platform.dylib) + 0,12,...  [0x19df73d60,0x19df73d6c,...]
+    +     ! : 1 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 416  [0x100b1b8a4]
+    +     ! : | 1 ggml_row_size  (in libggml-base.0.29.0.dylib) + 0  [0x100812150]
+    +     ! : 1 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 912  [0x100b1ba94]
+    +     ! :   1 quantize_row_q8_K_ref  (in libggml-base.0.29.0.dylib) + 1796  [0x1008616d4]
+    +     ! 2877 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1344  [0x100b1e530]
+    +     ! : 2804 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1796  [0x100b1f860]
+    +     ! : | 1094 ggml_vec_dot_iq2_s_q8_K  (in libggml-cpu.0.29.0.dylib) + 476,328,...  [0x100bcbcc0,0x100bcbc2c,...]
+    +     ! : | 954 ggml_vec_dot_iq3_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 452,348,...  [0x100bcbed0,0x100bcbe68,...]
+    +     ! : | 331 ggml_vec_dot_iq4_nl_q8_0  (in libggml-cpu.0.29.0.dylib) + 192,164,...  [0x100bcc6e8,0x100bcc6cc,...]
+    +     ! : | 206 ggml_vec_dot_q2_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 216,136,...  [0x100bc8530,0x100bc84e0,...]
+    +     ! : | 204 ggml_vec_dot_iq2_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 172,356,...  [0x100bcb7ec,0x100bcb8a4,...]
+    +     ! : | 15 ggml_vec_dot_q5_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 232,132,...  [0x100bc9194,0x100bc9130,...]
+    +     ! : 65 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 2576,1816,...  [0x100b1fb6c,0x100b1f874,...]
+    +     ! : 8 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1856  [0x100b1f89c]
+    +     ! :   5 _platform_memmove  (in libsystem_platform.dylib) + 204,0,...  [0x19df73e2c,0x19df73d60,...]
+    +     ! :   3 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+    +     ! 1768 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 320,332,...  [0x100b1e130,0x100b1e13c,...]
+    +     ! 232 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1088  [0x100b1e430]
+    +     ! : 81 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1272  [0x100bac73c]
+    +     ! : | 80 _platform_memmove  (in libsystem_platform.dylib) + 88,104,...  [0x19df73db8,0x19df73dc8,...]
+    +     ! : | 1 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+    +     ! : 60 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1788  [0x100bac940]
+    +     ! : | 17 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aac  [0x1adb41aac]
+    +     ! : | 15 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a8c  [0x1adb41a8c]
+    +     ! : | 15 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aa0  [0x1adb41aa0]
+    +     ! : | 10 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a7c  [0x1adb41a7c]
+    +     ! : | 2 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a80  [0x1adb41a80]
+    +     ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a90  [0x1adb41a90]
+    +     ! : 32 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2340  [0x100bacb68]
+    +     ! : | 32 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,0,...  [0x100b715f0,0x100b715b0,...]
+    +     ! : 32 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2512,2528,...  [0x100bacc14,0x100bacc24,...]
+    +     ! : 27 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2800  [0x100bacd34]
+    +     ! :   27 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,60,...  [0x100b715f0,0x100b715ec,...]
+    +     ! 103 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1184  [0x100b1e490]
+    +     ! : 101 _platform_memmove  (in libsystem_platform.dylib) + 88,100  [0x19df73db8,0x19df73dc4]
+    +     ! : 2 ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib) + 1444  [0x100b73b1c]
+    +     ! :   2 _platform_memmove  (in libsystem_platform.dylib) + 428,436  [0x19df73f0c,0x19df73f14]
+    +     ! 56 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1648  [0x100b1e660]
+    +     ! : 51 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3516  [0x100b59938]
+    +     ! : | 18 DYLD-STUB$$vDSP_vmul  (in libvDSP.dylib) + 0,8  [0x1adc1c474,0x1adc1c47c]
+    +     ! : | 17 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0xf8130  [0x1adbd8130]
+    +     ! : | 9 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x51150  [0x1adb31150]
+    +     ! : | 7 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517a0  [0x1adb317a0]
+    +     ! : 3 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517f4  [0x1adb317f4]
+    +     ! : 2 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3512  [0x100b59934]
+    +     ! 40 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1408  [0x100b1e570]
+    +     ! : 23 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 7152  [0x100ba0068]
+    +     ! : | 23 ggml_barrier  (in libggml-cpu.0.29.0.dylib) + 56  [0x100b19c0c]
+    +     ! : 15 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 808  [0x100b9e7a0]
+    +     ! : | 12 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+    +     ! : | + 11 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3084,3048,...  [0x100bb4644,0x100bb4620,...]
+    +     ! : | + 1 expf  (in libsystem_m.dylib) + 100  [0x1aeadbb64]
+    +     ! : | 3 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+    +     ! : |   2 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1936,1956  [0x100bb41c8,0x100bb41dc]
+    +     ! : |   1 ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib) + 64  [0x100b71b38]
+    +     ! : 2 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 544  [0x100b9e698]
+    +     ! :   1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+    +     ! :   + 1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1956  [0x100bb41dc]
+    +     ! :   1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+    +     ! :     1 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3072  [0x100bb4638]
+    +     ! 4 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1040  [0x100b1e400]
+    +     ! : 3 ggml_compute_forward_dsv4_hc_pre  (in libggml-cpu.0.29.0.dylib) + 388  [0x100badaa4]
+    +     ! : | 2 expf  (in libsystem_m.dylib) + 28,100  [0x1aeadbb1c,0x1aeadbb64]
+    +     ! : | 1 DYLD-STUB$$expf  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd5db0]
+    +     ! : 1 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+    +     ! 3 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 648  [0x100b1e278]
+    +     ! : 3 ggml_compute_forward_rms_norm_mul_fused  (in libggml-cpu.0.29.0.dylib) + 836,872,...  [0x100b87f28,0x100b87f4c,...]
+    +     ! 3 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 784  [0x100b1e300]
+    +     ! : 3 ggml_compute_forward_dsv4_hc_post  (in libggml-cpu.0.29.0.dylib) + 592,604,...  [0x100badfb8,0x100badfc4,...]
+    +     ! 3 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100b1e460]
+    +     ! : 2 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 744  [0x100b85a74]
+    +     ! : | 2 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 112  [0x100b85ba4]
+    +     ! : |   1 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+    +     ! : |   1 _platform_memmove  (in libsystem_platform.dylib) + 452  [0x19df73f24]
+    +     ! : 1 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 516  [0x100b85990]
+    +     ! :   1 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 60  [0x100b85b70]
+    +     ! :     1 ggml_type_size  (in libggml-base.0.29.0.dylib) + 16  [0x1008120ac]
+    +     ! 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 220  [0x100b1e0cc]
+    +     ! : 1 ggml_is_empty  (in libggml-base.0.29.0.dylib) + 0  [0x1008128d0]
+    +     ! 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1424  [0x100b1e580]
+    +     !   1 ggml_compute_forward_rms_norm  (in libggml-cpu.0.29.0.dylib) + 68  [0x100b875c4]
+    +     !     1 ggml_compute_forward_rms_norm  (in libggml-cpu.0.29.0.dylib) + 1232  [0x100b87a50]
+    +     107 ggml_graph_compute_secondary_thread  (in libggml-cpu.0.29.0.dylib) + 288,256,...  [0x100b1f028,0x100b1f008,...]
+    10293 Thread_12387481
+      10293 thread_start  (in libsystem_pthread.dylib) + 8  [0x19df64cec]
+        10293 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19df69d00]
+          10184 ggml_graph_compute_secondary_thread  (in libggml-cpu.0.29.0.dylib) + 468  [0x100b1f0dc]
+          ! 5121 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1248  [0x100b1e4d0]
+          ! : 4974 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3052  [0x100b1c2f0]
+          ! : | 2450 ggml_vec_dot_q8_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 396,320,...  [0x100bc98f4,0x100bc98a8,...]
+          ! : | 1613 ggml_vec_dot_q6_K_q8_K  (in libggml-cpu.0.29.0.dylib) + 1396,1644,...  [0x100bcb504,0x100bcb5fc,...]
+          ! : | 707 ggml_vec_dot_bf16  (in libggml-cpu.0.29.0.dylib) + 512,540,...  [0x100b7199c,0x100b719b8,...]
+          ! : | 204 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,40,...  [0x100b715f0,0x100b715d8,...]
+          ! : 136 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 1752,3080,...  [0x100b1bddc,0x100b1c30c,...]
+          ! : 6 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 3180  [0x100b1c370]
+          ! : | 3 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4,0  [0x100bd6044,0x100bd6040]
+          ! : | 3 _platform_memmove  (in libsystem_platform.dylib) + 12,0  [0x19df73d6c,0x19df73d60]
+          ! : 3 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 2492  [0x100b1c0c0]
+          ! : | 3 DYLD-STUB$$ggml_row_size  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bd5fc8]
+          ! : 1 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 912  [0x100b1ba94]
+          ! : | 1 quantize_row_q8_K_ref  (in libggml-base.0.29.0.dylib) + 1784  [0x1008616c8]
+          ! : 1 ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib) + 2396  [0x100b1c060]
+          ! :   1 ggml_is_contiguous  (in libggml-base.0.29.0.dylib) + 60  [0x100812424]
+          ! 2933 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1344  [0x100b1e530]
+          ! : 2852 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1796  [0x100b1f860]
+          ! : | 1126 ggml_vec_dot_iq2_s_q8_K  (in libggml-cpu.0.29.0.dylib) + 476,416,...  [0x100bcbcc0,0x100bcbc84,...]
+          ! : | 971 ggml_vec_dot_iq3_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 184,452,...  [0x100bcbdc4,0x100bcbed0,...]
+          ! : | 332 ggml_vec_dot_iq4_nl_q8_0  (in libggml-cpu.0.29.0.dylib) + 192,164,...  [0x100bcc6e8,0x100bcc6cc,...]
+          ! : | 209 ggml_vec_dot_iq2_xxs_q8_K  (in libggml-cpu.0.29.0.dylib) + 172,212,...  [0x100bcb7ec,0x100bcb814,...]
+          ! : | 201 ggml_vec_dot_q2_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 216,172,...  [0x100bc8530,0x100bc8504,...]
+          ! : | 13 ggml_vec_dot_q5_0_q8_0  (in libggml-cpu.0.29.0.dylib) + 160,188,...  [0x100bc914c,0x100bc9168,...]
+          ! : 74 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 2576,1816,...  [0x100b1fb6c,0x100b1f874,...]
+          ! : 7 ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib) + 1856  [0x100b1f89c]
+          ! :   4 _platform_memmove  (in libsystem_platform.dylib) + 0,168,...  [0x19df73d60,0x19df73e08,...]
+          ! :   3 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+          ! 1708 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 320,332,...  [0x100b1e130,0x100b1e13c,...]
+          ! 235 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1088  [0x100b1e430]
+          ! : 67 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1272  [0x100bac73c]
+          ! : | 67 _platform_memmove  (in libsystem_platform.dylib) + 88,104,...  [0x19df73db8,0x19df73dc8,...]
+          ! : 62 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 1788  [0x100bac940]
+          ! : | 22 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aac  [0x1adb41aac]
+          ! : | 21 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aa0  [0x1adb41aa0]
+          ! : | 11 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a8c  [0x1adb41a8c]
+          ! : | 5 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a7c  [0x1adb41a7c]
+          ! : | 2 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a80  [0x1adb41a80]
+          ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a90  [0x1adb41a90]
+          ! : 37 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2340  [0x100bacb68]
+          ! : | 37 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,56,...  [0x100b715f0,0x100b715e8,...]
+          ! : 35 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2528,2512,...  [0x100bacc24,0x100bacc14,...]
+          ! : 34 ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib) + 2800  [0x100bacd34]
+          ! :   34 ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 64,60,...  [0x100b715f0,0x100b715ec,...]
+          ! 104 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1184  [0x100b1e490]
+          ! : 103 _platform_memmove  (in libsystem_platform.dylib) + 88,100,...  [0x19df73db8,0x19df73dc4,...]
+          ! : 1 ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib) + 1444  [0x100b73b1c]
+          ! :   1 _platform_memmove  (in libsystem_platform.dylib) + 452  [0x19df73f24]
+          ! 41 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1408  [0x100b1e570]
+          ! : 25 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 7152  [0x100ba0068]
+          ! : | 25 ggml_barrier  (in libggml-cpu.0.29.0.dylib) + 56,68  [0x100b19c0c,0x100b19c18]
+          ! : 16 ggml_compute_forward_flash_attn_ext  (in libggml-cpu.0.29.0.dylib) + 808  [0x100b9e7a0]
+          ! :   11 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+          ! :   + 10 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 3084,1804,...  [0x100bb4644,0x100bb4144,...]
+          ! :   + 1 expf  (in libsystem_m.dylib) + 44  [0x1aeadbb2c]
+          ! :   5 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+          ! :     3 ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib) + 64,116  [0x100b71b38,0x100b71b6c]
+          ! :     2 ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888,1956  [0x100bb4198,0x100bb41dc]
+          ! 17 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1648  [0x100b1e660]
+          ! : 16 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3516  [0x100b59938]
+          ! : | 10 DYLD-STUB$$vDSP_vmul  (in libvDSP.dylib) + 0  [0x1adc1c474]
+          ! : | 5 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0xf8130  [0x1adbd8130]
+          ! : | 1 ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x51150  [0x1adb31150]
+          ! : 1 ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib) + 3484  [0x100b59918]
+          ! 7 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1040  [0x100b1e400]
+          ! : 6 ggml_compute_forward_dsv4_hc_pre  (in libggml-cpu.0.29.0.dylib) + 388  [0x100badaa4]
+          ! : | 6 expf  (in libsystem_m.dylib) + 84,28,...  [0x1aeadbb54,0x1aeadbb1c,...]
+          ! : 1 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+          ! 5 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100b1e460]
+          ! : 4 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 744  [0x100b85a74]
+          ! : | 4 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 112  [0x100b85ba4]
+          ! : |   2 DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 4  [0x100bd6044]
+          ! : |   2 _platform_memmove  (in libsystem_platform.dylib) + 444,452  [0x19df73f1c,0x19df73f24]
+          ! : 1 ggml_compute_forward_concat  (in libggml-cpu.0.29.0.dylib) + 516  [0x100b85990]
+          ! :   1 ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 860  [0x100b85e90]
+          ! 4 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 784  [0x100b1e300]
+          ! : 4 ggml_compute_forward_dsv4_hc_post  (in libggml-cpu.0.29.0.dylib) + 604,592,...  [0x100badfc4,0x100badfb8,...]
+          ! 3 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 648  [0x100b1e278]
+          ! : 3 ggml_compute_forward_rms_norm_mul_fused  (in libggml-cpu.0.29.0.dylib) + 836,892,...  [0x100b87f28,0x100b87f60,...]
+          ! 3 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1296  [0x100b1e500]
+          ! : 1 expf  (in libsystem_m.dylib) + 104  [0x1aeadbb68]
+          ! : 1 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 664  [0x100b63fa8]
+          ! : | 1 expf  (in libsystem_m.dylib) + 76  [0x1aeadbb4c]
+          ! : 1 ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib) + 616  [0x100b63f78]
+          ! 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 236  [0x100b1e0dc]
+          ! : 1 ggml_cpu_extra_compute_forward  (in libggml-cpu.0.29.0.dylib) + 80  [0x100b50bc4]
+          ! :   1 ggml::cpu::repack::extra_buffer_type::get_tensor_traits(ggml_tensor const*)  (in libggml-cpu.0.29.0.dylib) + 16  [0x100b4a65c]
+          ! 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1712  [0x100b1e6a0]
+          ! : 1 ggml_compute_forward_add_non_quantized  (in libggml-cpu.0.29.0.dylib) + 0  [0x100b537fc]
+          ! 1 ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib) + 1920  [0x100b1e770]
+          !   1 ggml_compute_forward_ssm_conv  (in libggml-cpu.0.29.0.dylib) + 904  [0x100ba2098]
+          109 ggml_graph_compute_secondary_thread  (in libggml-cpu.0.29.0.dylib) + 268,288,...  [0x100b1f014,0x100b1f028,...]
+
+Total number in stack (recursive counted multiple, when >=5):
+        30       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x19df73d60]
+        23       expf  (in libsystem_m.dylib) + 0  [0x1aeadbb00]
+        18       ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bb3a38]
+        12       ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib) + 0  [0x100b715b0]
+        11       DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bd6040]
+        7       ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 1888  [0x100bb4198]
+        7       ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib) + 2316  [0x100bb4344]
+        7       std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 0  [0x100bb292c]
+        6       ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib) + 0  [0x100b85b34]
+        6       ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib) + 0  [0x100b71af8]
+        6       std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib) + 1136  [0x100bb2d9c]
+        5       ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a80  [0x1adb41a80]
+        5       ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aac  [0x1adb41aac]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __workq_kernreturn  (in libsystem_kernel.dylib)        30879
+        __semwait_signal  (in libsystem_kernel.dylib)        10281
+        ggml_vec_dot_q8_0_q8_0  (in libggml-cpu.0.29.0.dylib)        10122
+        ggml_vec_dot_q6_K_q8_K  (in libggml-cpu.0.29.0.dylib)        6519
+        ggml_graph_compute_thread  (in libggml-cpu.0.29.0.dylib)        5678
+        ggml_vec_dot_iq2_s_q8_K  (in libggml-cpu.0.29.0.dylib)        4456
+        ggml_vec_dot_iq3_xxs_q8_K  (in libggml-cpu.0.29.0.dylib)        3842
+        ggml_vec_dot_bf16  (in libggml-cpu.0.29.0.dylib)        2942
+        ggml_vec_dot_iq4_nl_q8_0  (in libggml-cpu.0.29.0.dylib)        1336
+        ggml_vec_dot_f32  (in libggml-cpu.0.29.0.dylib)        1153
+        _platform_memmove  (in libsystem_platform.dylib)        882
+        ggml_vec_dot_iq2_xxs_q8_K  (in libggml-cpu.0.29.0.dylib)        824
+        ggml_vec_dot_q2_0_q8_0  (in libggml-cpu.0.29.0.dylib)        817
+        ggml_compute_forward_mul_mat  (in libggml-cpu.0.29.0.dylib)        578
+        ggml_graph_compute_secondary_thread  (in libggml-cpu.0.29.0.dylib)        325
+        ggml_compute_forward_mul_mat_id  (in libggml-cpu.0.29.0.dylib)        272
+        ggml_compute_forward_gated_delta_net  (in libggml-cpu.0.29.0.dylib)        162
+        DYLD-STUB$$vDSP_vmul  (in libvDSP.dylib)        108
+        ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long long, long long, float*, long long)  (in libggml-cpu.0.29.0.dylib)        84
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0xf8130  [0x1adbd8130]        74
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aac  [0x1adb41aac]        73
+        std::__introsort<std::_ClassicAlgPolicy, cmp_argsort<(ggml_sort_order)1>&, int*, false>(int*, int*, cmp_argsort<(ggml_sort_order)1>&, std::iterator_traits<int*>::difference_type, bool)  (in libggml-cpu.0.29.0.dylib)        64
+        ggml_vec_dot_q5_0_q8_0  (in libggml-cpu.0.29.0.dylib)        61
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61aa0  [0x1adb41aa0]        54
+        ggml_barrier  (in libggml-cpu.0.29.0.dylib)        50
+        ggml_compute_forward_dsv4_hc_post  (in libggml-cpu.0.29.0.dylib)        50
+        expf  (in libsystem_m.dylib)        49
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a8c  [0x1adb41a8c]        44
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517f4  [0x1adb317f4]        41
+        DYLD-STUB$$memcpy  (in libggml-cpu.0.29.0.dylib)        36
+        ggml_compute_forward_rms_norm_mul_fused  (in libggml-cpu.0.29.0.dylib)        28
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x51150  [0x1adb31150]        27
+        ggml_compute_forward_mul  (in libggml-cpu.0.29.0.dylib)        23
+        ggml_vec_dot_f16  (in libggml-cpu.0.29.0.dylib)        23
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a7c  [0x1adb41a7c]        21
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x517a0  [0x1adb317a0]        19
+        ggml_compute_forward_get_rows  (in libggml-cpu.0.29.0.dylib)        16
+        ggml_vec_silu_f32  (in libggml-cpu.0.29.0.dylib)        16
+        quantize_row_q8_K_ref  (in libggml-base.0.29.0.dylib)        15
+        layer_of(char const*, std::basic_string<char>*)  (in stream_bench)        14
+        std::stoi(std::basic_string<char> const&, unsigned long*, int)  (in libc++.1.dylib)        13
+        ggml_is_contiguous  (in libggml-base.0.29.0.dylib)        12
+        quantize_row_q8_0  (in libggml-cpu.0.29.0.dylib)        12
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a80  [0x1adb41a80]        10
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a88  [0x1adb41a88]        10
+        DYLD-STUB$$expf  (in libggml-cpu.0.29.0.dylib)        10
+        ggml_concat_copy_rows(char*, unsigned long, ggml_tensor const*, char const*, unsigned long, long long, long long)  (in libggml-cpu.0.29.0.dylib)        9
+        _platform_strlen  (in libsystem_platform.dylib)        8
+        ggml_compute_forward_dsv4_hc_pre  (in libggml-cpu.0.29.0.dylib)        8
+        ggml_compute_forward_ssm_conv  (in libggml-cpu.0.29.0.dylib)        7
+        iokit_user_client_trap  (in IOKit)        7
+        _kernelrpc_mach_vm_allocate_trap  (in libsystem_kernel.dylib)        6
+        ggml_compute_forward_dup  (in libggml-cpu.0.29.0.dylib)        6
+        ggml_row_size  (in libggml-base.0.29.0.dylib)        6
+        ggml_vec_swiglu_f32  (in libggml-cpu.0.29.0.dylib)        6
+        llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)  (in libllama.0.9.0.dylib)        6
+        on_tensor(ggml_tensor*, bool, void*)  (in stream_bench)        6
+        <deduplicated_symbol>  (in libggml-cpu.0.29.0.dylib)        5
+        ???  (in libvDSP.dylib)  load address 0x1adae0000 + 0x61a50  [0x1adb41a50]        5
+        DYLD-STUB$$ggml_row_size  (in libggml-cpu.0.29.0.dylib)        5
+        ggml_backend_cpu_get_extra_buffer_types()  (in libggml-cpu.0.29.0.dylib)        5
+        ggml_compute_forward_sigmoid  (in libggml-cpu.0.29.0.dylib)        5
+        ggml_cpu_fp32_to_bf16  (in libggml-cpu.0.29.0.dylib)        5
+
+Binary Images:
+       0x100700000 -        0x10071408b +stream_bench (0) <6A3B7A4F-C5DD-394A-8694-309FD2C092F9> /Users/*/stream_bench
+       0x10073c000 -        0x100742733 +libggml.0.29.0.dylib (0) <1674C200-53D8-36D4-917E-2CF7134332A0> /Users/*/libggml.0.29.0.dylib
+       0x100750000 -        0x100753903 +libggml-blas.0.29.0.dylib (0) <08391D2E-7BA7-3A9B-A198-758659BEC3A1> /Users/*/libggml-blas.0.29.0.dylib
+       0x100810000 -        0x1008a08c7 +libggml-base.0.29.0.dylib (0) <E1987548-6853-3471-9173-85DB1AF96408> /Users/*/libggml-base.0.29.0.dylib
+       0x100b18000 -        0x100bece77 +libggml-cpu.0.29.0.dylib (0) <4BC13AE6-6136-3FC7-A23E-AD29BE9BB7BA> /Users/*/libggml-cpu.0.29.0.dylib
+       0x100dcc000 -        0x10106bc17 +libllama.0.9.0.dylib (0) <73E4D565-C088-3D56-B1E4-E646607B0C87> /Users/*/libllama.0.9.0.dylib
+       0x1016e0000 -        0x101715ae3 +libggml-metal.0.29.0.dylib (0) <19547D18-8B51-339E-9C2B-91DA1801380B> /Users/*/libggml-metal.0.29.0.dylib
+       0x19dae0000 -        0x19db2f5f7  libobjc.A.dylib (973.1) <C0680DF6-9900-3C29-A071-95A031686EF8> /usr/lib/libobjc.A.dylib
+       0x19db30000 -        0x19db3a23f  libsharedcache.dylib (0) <BBF95357-BEBF-3D89-8900-2BBB14A667C5> /usr/lib/libsharedcache.dylib
+       0x19db3b000 -        0x19db61d3b  libdyld.dylib (27062) <62863BCA-DD60-3D32-A9DB-89099BA6F3D7> /usr/lib/system/libdyld.dylib
+       0x19db62000 -        0x19dc216e3  dyld (1.0.0 - 27062) <D341DDCB-7969-3A9C-8E03-0CF4751398A9> /usr/lib/dyld
+       0x19dc22000 -        0x19dc2501f  libsystem_blocks.dylib (98.1) <6F304731-D95D-3501-B4AD-F2934F7F2446> /usr/lib/system/libsystem_blocks.dylib
+       0x19dc26000 -        0x19dc7b0df  libxpc.dylib (3298.1.1) <0791121F-B5FC-3F84-BF04-115E86D2D882> /usr/lib/system/libxpc.dylib
+       0x19dc7c000 -        0x19dc9bc13  libsystem_trace.dylib (1966.1.1) <B48A8E3E-A12A-3342-8321-428B555E965E> /usr/lib/system/libsystem_trace.dylib
+       0x19dc9c000 -        0x19dd50f27  libcorecrypto.dylib (2109.0.22) <807AA6C9-5D8A-3CA5-B4CE-FACE5296EF6A> /usr/lib/system/libcorecrypto.dylib
+       0x19dd51000 -        0x19dda6c5f  libsystem_malloc.dylib (886.0.8) <2339CB57-FE5A-3154-A206-A76059C749EB> /usr/lib/system/libsystem_malloc.dylib
+       0x19dda7000 -        0x19dded19f  libdispatch.dylib (1605.0.2) <022BF08F-0B3A-3225-9E65-16D1553CE90D> /usr/lib/system/libdispatch.dylib
+       0x19ddee000 -        0x19ddf0d2b  libsystem_featureflags.dylib (108) <20C1CAB2-1F13-3426-8146-9CAE9FF2A33D> /usr/lib/system/libsystem_featureflags.dylib
+       0x19ddf1000 -        0x19de73ca3  libsystem_c.dylib (1786.0.3) <FBA7B23E-AA60-3A90-9AA4-A7A2E0AD63EE> /usr/lib/system/libsystem_c.dylib
+       0x19de74000 -        0x19df09033  libc++.1.dylib (2200.27) <1E9BA4AA-B5DA-3CF3-80AC-4B880049573F> /usr/lib/libc++.1.dylib
+       0x19df0a000 -        0x19df23eff  libc++abi.dylib (2200.27) <A21743EE-6E1C-3E74-97EA-7AF793DE4BDF> /usr/lib/libc++abi.dylib
+       0x19df24000 -        0x19df629ab  libsystem_kernel.dylib (13432.1.9) <F63BF418-8F75-34A4-AAF1-8CAF2B9B6A05> /usr/lib/system/libsystem_kernel.dylib
+       0x19df63000 -        0x19df6f91b  libsystem_pthread.dylib (553.0.1) <5A1828C3-CBC2-3B85-BD07-C8ED10021A41> /usr/lib/system/libsystem_pthread.dylib
+       0x19df70000 -        0x19df794f3  libsystem_platform.dylib (402.0.1.0.1) <080E4444-A0FB-3913-9756-4E470015F32F> /usr/lib/system/libsystem_platform.dylib
+       0x19df7a000 -        0x19dfa8903  libsystem_info.dylib (603) <BC387AEB-1CEF-3513-92D7-D7F913596711> /usr/lib/system/libsystem_info.dylib
+       0x19dfa9000 -        0x19e439e9f  com.apple.CoreFoundation (6.9 - 5027.0.69) <727E905E-F344-3823-8E13-E7A096388321> /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+       0x19e43a000 -        0x19e739ae7  com.apple.LaunchServices (1141.1 - 1141.1) <00ED6A89-5E67-37AA-9342-51EB93F68EE5> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
+       0x19e73a000 -        0x19e8e84f3  com.apple.gpusw.MetalTools (1.0 - 1) <8317EBC9-11A1-3C21-B224-FF97B6275A67> /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
+       0x19e8e9000 -        0x19f0bc7df  libBLAS.dylib (1617.1.1) <31104D4F-4A7E-3FA7-9E18-55937B2011F2> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+       0x19f0bd000 -        0x19f1ce3db  com.apple.Lexicon-framework (1.0 - 216) <15A671C9-C620-33E0-9813-D5746EC5ECEF> /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
+       0x19f1cf000 -        0x19f33b107  libSparse.dylib (196.0.1) <5375A133-2487-3429-B891-9917A51A23B9> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
+       0x19f33c000 -        0x19f3cd193  com.apple.SystemConfiguration (1.21 - 1.21) <10869E21-4B5A-3D06-9A03-F0BA544A6DC8> /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
+       0x19f3ce000 -        0x19f40252f  libCRFSuite.dylib (55) <2D2C2F35-AB83-332B-88F0-F3BC4A3D8463> /usr/lib/libCRFSuite.dylib
+       0x19f6d3000 -        0x1a0990287  com.apple.Foundation (6.9 - 5027.0.69) <4317F7C6-73D2-3BE9-B010-F318F1198A1B> /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+       0x1a0b3f000 -        0x1a0c56afb  com.apple.CoreDisplay (291.4 - 291.4) <D83242DE-F9D7-35F7-BDB1-2D0741AAB3B4> /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+       0x1a0c57000 -        0x1a101c6e3  com.apple.audio.AudioToolboxCore (1.0 - 1638.104.3) <49229A03-C7B7-38DE-99D1-C8A923169FAB> /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
+       0x1a101d000 -        0x1a12405ff  com.apple.CoreText (904 - 904) <D53BFD8D-65E8-389D-B9A5-1223E1EE9ACC> /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+       0x1a1241000 -        0x1a19de633  com.apple.audio.CoreAudio (5.0 - 5.0) <3AB8F076-7437-38AA-9F5B-B083CF020ADA> /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+       0x1a19df000 -        0x1a1dee5cf  com.apple.security (7.0 - 62460.1.3) <7B094BB2-DD4D-3A81-8C29-5879451255F5> /System/Library/Frameworks/Security.framework/Versions/A/Security
+       0x1a1def000 -        0x1a20d17e5  libicucore.A.dylib (78132) <7C675D41-84B1-395F-80CA-4FF1837F0DA0> /usr/lib/libicucore.A.dylib
+       0x1a20d2000 -        0x1a20dbb13  libsystem_darwin.dylib (1786.0.3) <4E66C888-993C-3E6A-A8DA-A949C01C5B67> /usr/lib/system/libsystem_darwin.dylib
+       0x1a20dc000 -        0x1a23ccf23  com.apple.CoreServices.CarbonCore (1333 - 1333) <A2180BAC-D51D-3E70-ACCE-E33F35587CB7> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
+       0x1a23cd000 -        0x1a240b3a3  com.apple.CoreServicesInternal (505 - 505) <6F8147E6-5C1E-3606-94D8-E74383900808> /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
+       0x1a240c000 -        0x1a2445507  com.apple.CSStore (1141.1 - 1141.1) <AAC9E652-2F49-3855-BD1B-5973CCA58C5D> /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
+       0x1a2446000 -        0x1a252b707  com.apple.framework.IOKit (2.0.2 - 100288.0.9) <0E4CF3E4-B0C2-312A-B147-0BD4978EF0B7> /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+       0x1a252c000 -        0x1a253db8b  libsystem_notify.dylib (368) <58FD36D8-37A7-311C-80F2-8E64DD8710CF> /usr/lib/system/libsystem_notify.dylib
+       0x1a25a7000 -        0x1a3be950b  com.apple.AppKit (6.9 - 2775.10.103.1) <2688AFBC-5C39-3132-BCF5-8D00D32D7615> /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+       0x1a3bea000 -        0x1a3d5f0b7  com.apple.UIFoundation (1.0 - 1056) <4BC0E1C7-F192-387E-A05D-DB35F4C46F09> /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/UIFoundation
+       0x1a3d60000 -        0x1a3d731df  com.apple.UniformTypeIdentifiers (709 - 709) <7EEC2F07-8F37-3EAB-94C9-9625F7AF5532> /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
+       0x1a4237000 -        0x1a430ccff  libboringssl.dylib (583) <A958707F-4E4B-3E4E-BACE-DCD225F57C58> /usr/lib/libboringssl.dylib
+       0x1a430d000 -        0x1a46880f7  com.apple.CFNetwork (1.0 - 3896.100.1.1.1) <F78B7942-C45B-3520-92C8-DD66E11C46FE> /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+       0x1a4689000 -        0x1a46a3d93  libsystem_networkextension.dylib (2340.1.2) <22E1D190-486F-324F-ABA4-F36AB841BFE9> /usr/lib/system/libsystem_networkextension.dylib
+       0x1a46a4000 -        0x1a46a4ee7  libenergytrace.dylib (23) <09E921A2-6FB1-33A4-8DB0-2BB45A8DBBE2> /usr/lib/libenergytrace.dylib
+       0x1a46a5000 -        0x1a4730277  libMobileGestalt.dylib (1622.0.5) <EA99C094-01F2-3A79-8AFE-368392B35226> /usr/lib/libMobileGestalt.dylib
+       0x1a4731000 -        0x1a4748247  libsystem_asl.dylib (409) <B4D449B7-A821-3A9A-8019-E917B291F10A> /usr/lib/system/libsystem_asl.dylib
+       0x1a4749000 -        0x1a476ef0f  com.apple.TCC (1.0 - 1) <6EB227C1-E59C-35DD-B07F-888EABAFD85F> /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+       0x1a476f000 -        0x1a4daa77f  com.apple.SkyLight (1.600.0 - 953.5.5) <8A3B348E-4637-3685-92D0-6CBC2F36A234> /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+       0x1a4dab000 -        0x1a555f357  com.apple.CoreGraphics (2.0 - 2050) <B0FB9AC2-E3CC-31C2-A90E-0D38A776BAE2> /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+       0x1a5560000 -        0x1a55c833b  com.apple.HIServices (1.22 - 834) <185A502D-7E89-344D-9718-11FFB39205FF> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices
+       0x1a567e000 -        0x1a569457f  com.apple.ProtocolBuffer (1 - 325.20.6.4.1) <02B6311A-FAEA-3D68-BCEA-466709877974> /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
+       0x1a5695000 -        0x1a56a6877  libdns_services.dylib (3111.0.5.0.1) <FA5EA1EF-D140-32BB-86DE-8ABECF70EB95> /usr/lib/libdns_services.dylib
+       0x1a56dc000 -        0x1a56dcf2f  libobjcMsgSend.dylib (973.1) <41179EDE-DC97-3BBE-8848-6400D12C1436> /usr/lib/objc/libobjcMsgSend.dylib
+       0x1a5ae0000 -        0x1a5c9375f  com.apple.ColorSync (4.13.0 - 3929) <2EAFBBEE-E9E2-33FA-BDF4-1A4F3C60334E> /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+       0x1a5fae000 -        0x1a63ecc7f  com.apple.CoreData (120 - 1629.1) <0D53CA68-008E-3228-8AE7-8738FA67143C> /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+       0x1a63ed000 -        0x1a65e7057  libsqlite3.dylib (406) <73D616F2-7B6C-3046-8DE6-656F74793D5F> /usr/lib/libsqlite3.dylib
+       0x1a6687000 -        0x1a675bd13  com.apple.BaseBoard (827 - 827) <56EC64E5-6042-3349-B16D-BD9331FE2EE2> /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
+       0x1a675c000 -        0x1a67b4d83  com.apple.RunningBoardServices (1.0 - 1080) <EACC9165-43B0-302D-B4BA-44BDE05DEBE4> /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
+       0x1a67b5000 -        0x1a68271d7  com.apple.AE (944 - 944) <75E434BB-9CD3-39A5-9BB9-87BBD3A2BC3B> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
+       0x1a6828000 -        0x1a682fedf  libsystem_symptoms.dylib (2394.0.4) <60EE7884-9F4E-3184-A6AC-FA40A7A0297D> /usr/lib/system/libsystem_symptoms.dylib
+       0x1a6830000 -        0x1a811c187  com.apple.Network (1.0 - 6681.1.1) <174B455B-2DE6-3364-BFF6-3802CFA599CE> /System/Library/Frameworks/Network.framework/Versions/A/Network
+       0x1a811d000 -        0x1a8153a1f  com.apple.analyticsd (1.0 - 1) <BD3F050B-5131-3206-A468-4B4F18965F11> /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
+       0x1a8154000 -        0x1a8155643  libDiagnosticMessagesClient.dylib (113) <B97372C5-7A87-378A-9EE0-77B6DD4825D0> /usr/lib/libDiagnosticMessagesClient.dylib
+       0x1a8156000 -        0x1a81dcc73  com.apple.spotlight.metadata.utilities (1.0 - 2459.405) <86E8A8A2-12CC-3F59-8EFD-074A26A19E5A> /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
+       0x1a81dd000 -        0x1a825d427  com.apple.Metadata (27.0 - 2459.405) <DB51BB9F-F63F-30C7-88B8-0F23756F2571> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
+       0x1a825e000 -        0x1a8267513  com.apple.DiskArbitration (2.7 - 2.7) <BCE1A22D-CE13-3F92-B7D5-C21E22BD8B19> /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
+       0x1a8268000 -        0x1a86ac38b  com.apple.vImage (8.1 - 650.0.1) <54CF15B0-6AB6-360D-A4BE-F3130D8EEEDB> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+       0x1a86ad000 -        0x1a8b1db47  com.apple.QuartzCore (1223.2.3 - 1223.2.3) <216F70F6-AEF9-3D60-942B-F64C636DEF69> /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+       0x1a8b1e000 -        0x1a8b6e683  libFontRegistry.dylib (424) <6744349A-6836-3ED2-A2A2-9BCD309D768F> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib
+       0x1a8b6f000 -        0x1a8ce49bf  com.apple.coreui (2.1 - 1010) <86E1E918-372A-3A5C-80D9-B9802DD10193> /System/Library/PrivateFrameworks/CoreUI.framework/Versions/A/CoreUI
+       0x1a8de5000 -        0x1a8dec1e7  com.apple.PerformanceAnalysis (1.439 - 439) <2B3A3DB6-8711-3E7B-9DF8-3BF2634B0F73> /System/Library/PrivateFrameworks/PerformanceAnalysis.framework/Versions/A/PerformanceAnalysis
+       0x1a8ded000 -        0x1a8df670b  com.apple.OpenDirectory (27.0 - 737) <ED898655-1F26-371A-B87A-E00B455DA537> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory
+       0x1a8df7000 -        0x1a8e5b357  com.apple.CFOpenDirectory (27.0 - 737) <537D9D7D-9092-3692-BE4D-447AFB0465F7> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory
+       0x1a8e5c000 -        0x1a8e67bdb  com.apple.CoreServices.FSEvents (1433 - 1433) <43D6AFA4-5794-3DC0-AC1F-6EB406B5E1DE> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents
+       0x1a8e68000 -        0x1a8e893c3  com.apple.coreservices.SharedFileList (225 - 225) <81C1A25D-B0A6-39F3-9872-8472670F05FD> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList
+       0x1a8e8a000 -        0x1a8e8ce47  libapp_launch_measurement.dylib (17) <7815B21D-226C-3E90-83AE-77E0623B1737> /usr/lib/libapp_launch_measurement.dylib
+       0x1a8e8d000 -        0x1a8ecb4e7  com.apple.CoreAutoLayout (1.0 - 35) <759521BC-E562-3BE6-8AA2-3248573B8E1E> /System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout
+       0x1a8ecc000 -        0x1a8fb25bb  libxml2.2.dylib (40.1) <BB183DA3-EF8E-3F22-8150-E158BF761C0B> /usr/lib/libxml2.2.dylib
+       0x1a8fb3000 -        0x1a9057bc3  com.apple.CoreVideo (1.8 - 758.27) <2DD9BDAC-2339-34E3-B1D4-3C6680F85485> /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+       0x1a9058000 -        0x1a905aba3  com.apple.loginsupport (3.0 - 273) <AD64998C-2323-3410-AD8E-E2871B210CA4> /System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport
+       0x1a9090000 -        0x1a90b6e9f  com.apple.UserManagement (1.0 - 1) <ED7940B6-BF1D-3B80-9DF4-0DB10F9BFF52> /System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement
+       0x1aabc0000 -        0x1aabfaaeb  libsystem_containermanager.dylib (833.0.8.0.1) <08A57205-555D-3792-8931-9D5B585AF326> /usr/lib/system/libsystem_containermanager.dylib
+       0x1aabfb000 -        0x1aac136af  com.apple.IOSurface (402.5 - 402.5) <B7A5EC30-BFB0-3E94-8055-507FD98DB913> /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+       0x1aac14000 -        0x1aac1d5c3  com.apple.IOAccelerator (491 - 491) <A1E30BDD-E8D3-3159-A93E-F601837B956B> /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+       0x1aac1e000 -        0x1aaea3d77  com.apple.Metal (382.5.3 - 382.5.3) <B0BC74FE-7080-347D-92EE-38195058CCCE> /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+       0x1aaea4000 -        0x1aaece053  com.apple.audio.caulk (1.0 - 247) <C7BA2B3E-B175-30E9-ABF6-4D568D9DAA51> /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+       0x1aaecf000 -        0x1ab1006d7  com.apple.CoreMedia (1.0 - 3350.77.5.6) <976829D2-C1F5-35E4-9FDE-3CCCAF19ED9C> /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+       0x1ab101000 -        0x1ab3a0e87  libFontParser.dylib (459) <6B07DF95-1102-3971-A1B0-F92CD10792EF> /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+       0x1ab3a1000 -        0x1ab6854ff  com.apple.HIToolbox (2.1.1 - 1272) <5D739A34-36B7-39B9-BA3B-7608B59C07A8> /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+       0x1ab686000 -        0x1ab697db3  com.apple.framework.DFRFoundation (1.0 - 298.0.2) <8BAA0CE6-0BAB-30FC-A106-43A630A83F4F> /System/Library/PrivateFrameworks/DFRFoundation.framework/Versions/A/DFRFoundation
+       0x1ab698000 -        0x1ab69bcaf  com.apple.dt.XCTTargetBootstrap (27.0 - 25207.2) <518DECA1-3F65-35DF-AC95-93C33656559E> /System/Library/PrivateFrameworks/XCTTargetBootstrap.framework/Versions/A/XCTTargetBootstrap
+       0x1ab69c000 -        0x1ab6d973f  com.apple.CoreSVG (1.0 - 362) <E17C2174-ED60-3457-B240-9B9C366F5192> /System/Library/PrivateFrameworks/CoreSVG.framework/Versions/A/CoreSVG
+       0x1ab6da000 -        0x1abba1b8b  com.apple.ImageIO (3.3.0 - 2851) <9F466BFF-CD36-33EB-9240-A9DC03202193> /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+       0x1abba2000 -        0x1ac160027  com.apple.CoreImage (27.0.0 - 1667.21.2) <374BB926-BF7C-3439-843C-D6E5F0D518F6> /System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage
+       0x1ac161000 -        0x1ac2122c7  com.apple.MetalPerformanceShaders.MPSCore (1.0 - 130.0.19) <95E809A5-CD68-36B9-8C22-5B11055368D4> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore
+       0x1ac213000 -        0x1ac217317  libsystem_configuration.dylib (1446) <F3EB66A7-7A24-3AE5-B6E8-9A37BB00F119> /usr/lib/system/libsystem_configuration.dylib
+       0x1ac218000 -        0x1ac21ee03  libsystem_sandbox.dylib (3051.0.52) <1E892B56-092E-3832-BDE3-DCE356D7A4FA> /usr/lib/system/libsystem_sandbox.dylib
+       0x1ac21f000 -        0x1ac220043  com.apple.AggregateDictionary (1.0 - 1) <CDCFA5A2-D392-384C-A334-2D3873F61CF8> /System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary
+       0x1ac221000 -        0x1ac224f8b  com.apple.AppleSystemInfo (3.1.5 - 3.1.5) <0C53A195-E323-368E-9A0A-88AABFB4AF66> /System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo
+       0x1ac225000 -        0x1ac22635b  liblangid.dylib (140) <AE74F74F-21E6-3FA5-AA06-6BBD2D3E3626> /usr/lib/liblangid.dylib
+       0x1ac227000 -        0x1ac3425c3  com.apple.CoreNLP (1.0 - 313) <A8A964E1-9979-3E3C-AC50-DD9C02DE142F> /System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP
+       0x1ac343000 -        0x1ac348d6b  com.apple.LinguisticData (1.0 - 483.10) <35CC48A6-0E31-368D-944C-2248C8B34CB7> /System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData
+       0x1ac349000 -        0x1ad57e8f7  libBNNS.dylib (2212.1.1) <21ACE428-0EFB-3080-AFE4-A86EF66D84C6> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib
+       0x1ad57f000 -        0x1ad5b1a6b  com.apple.CoreEmoji (1.0 - 284) <24D1C9CB-32E2-38AA-8669-05804546E666> /System/Library/PrivateFrameworks/CoreEmoji.framework/Versions/A/CoreEmoji
+       0x1ad5b2000 -        0x1ad5f9c13  com.apple.IOMobileFramebuffer (343.0.0 - 343.0.0) <B1C5BB2D-DB25-332B-AD82-CF1EC6170E8B> /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+       0x1ad666000 -        0x1ad67b09f  com.apple.MobileKeyBag (2.0 - 1.0) <3E21D7E4-5C92-3781-940A-F1D90D3E7501> /System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag
+       0x1ad67c000 -        0x1ad68635b  com.apple.AssertionServices (1.0 - 1080) <C57E2645-3386-395F-88D1-82C3944647DD> /System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices
+       0x1ad687000 -        0x1ad6ae5cb  com.apple.coreservices.BackgroundTaskManagement (1.0 - 104) <1A1A491B-B068-3842-B7E6-2DF944B668FA> /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement
+       0x1ad6dc000 -        0x1ad6dcf2f  libobjcMsgSend1.dylib (973.1) <B40D9B2A-E1EE-37ED-8004-711A1F263DE1> /usr/lib/objc/libobjcMsgSend1.dylib
+       0x1adae0000 -        0x1adc1c4eb  libvDSP.dylib (1155) <0826F134-170A-3E0B-A99F-B2CF01A56680> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+       0x1adc1d000 -        0x1add721e3  com.apple.CoreUtils (9.0 - 900.58) <299B6C1F-0D92-3074-8E74-3FA6ACD043EE> /System/Library/PrivateFrameworks/CoreUtils.framework/Versions/A/CoreUtils
+       0x1add73000 -        0x1addf2307  com.apple.securityfoundation (6.0 - 55294.0.2) <B4C1FCB9-3A20-316C-A7BB-160A0C9099AF> /System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation
+       0x1addfc000 -        0x1addfef93  libquarantine.dylib (217.0.4) <7FD4AE22-86EF-382B-83F5-ADF9336C1160> /usr/lib/system/libquarantine.dylib
+       0x1addff000 -        0x1ade0b0a7  libCheckFix.dylib (33) <DAB53395-F433-3E13-A6CC-A028029F379C> /usr/lib/libCheckFix.dylib
+       0x1ade0c000 -        0x1ade2316b  libcoretls.dylib (189) <431C2F12-0081-3638-8B2F-D1F650B40942> /usr/lib/libcoretls.dylib
+       0x1ade24000 -        0x1ade34fb3  libbsm.0.dylib (91.0.1) <E1D17FEE-E5F2-307D-A0A4-A7DA07424E2E> /usr/lib/libbsm.0.dylib
+       0x1ade35000 -        0x1ade952ff  libmecab.dylib (1159) <DCFF867C-64AB-34E3-A2D1-B1BF117C5700> /usr/lib/libmecab.dylib
+       0x1ade96000 -        0x1ade982fb  libgermantok.dylib (31) <66456142-BA99-3D22-9E97-0EAD77D8FE5F> /usr/lib/libgermantok.dylib
+       0x1ade99000 -        0x1adeaca6b  libLinearAlgebra.dylib (1617.1.1) <34C0511A-9A4D-3302-9E1D-0DD4ABD6E9D1> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib
+       0x1adead000 -        0x1ae0c9dbf  com.apple.MetalPerformanceShaders.MPSNeuralNetwork (1.0 - 130.0.19) <532F2FFA-8383-3586-973A-910FF82F7F40> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork
+       0x1ae0ca000 -        0x1ae11d53f  com.apple.MetalPerformanceShaders.MPSRayIntersector (1.0 - 130.0.19) <C91F6D93-6F2C-37FD-9CDF-90063BEFCC3C> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector
+       0x1ae265000 -        0x1ae293167  com.apple.MetalPerformanceShaders.MPSMatrix (1.0 - 130.0.19) <D0C6726A-1AF1-3C81-9050-C3ED0E7EBC5E> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix
+       0x1ae294000 -        0x1ae466757  com.apple.MetalPerformanceShaders.MPSNDArray (1.0 - 130.0.19) <556369D5-2B69-3CD5-8383-54A36A42ED24> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray
+       0x1ae467000 -        0x1ae4f54df  com.apple.MetalPerformanceShaders.MPSImage (1.0 - 130.0.19) <D09927CC-5C30-3542-AC58-DAC8507B7E10> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage
+       0x1ae4f6000 -        0x1ae500d63  com.apple.AppleFSCompression (182 - 1.0) <3B5065D1-5D8A-3443-B4B8-293DA9FE47C3> /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+       0x1ae501000 -        0x1ae50d48b  libbz2.1.0.dylib (49) <C53E464D-6E83-37EE-8454-ACC2C20EF446> /usr/lib/libbz2.1.0.dylib
+       0x1ae50e000 -        0x1ae5141e7  libsystem_coreservices.dylib (203) <57248E07-11A5-3857-918E-4A3A63B69FE8> /usr/lib/system/libsystem_coreservices.dylib
+       0x1ae515000 -        0x1ae545db7  com.apple.CoreServices.OSServices (1141.1 - 1141.1) <EFDD75A9-C053-36E5-AC5A-E61CE1312712> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices
+       0x1aeac7000 -        0x1aead5b87  libz.1.dylib (105) <09881E57-159D-3E5F-B9EB-B708249AC31E> /usr/lib/libz.1.dylib
+       0x1aead6000 -        0x1aeb13b27  libsystem_m.dylib (3326.0.1) <A3FB340F-3ED5-30F4-8B64-9D5860F64D35> /usr/lib/system/libsystem_m.dylib
+       0x1aeb14000 -        0x1aeb14b47  libcharset.1.dylib (121) <3C9B584E-740A-3664-A1B0-52E561EA4B0B> /usr/lib/libcharset.1.dylib
+       0x1aeb15000 -        0x1aeb184f7  libmacho.dylib (27062) <50DEADEC-3E99-3519-AFC3-4A3FEB3F14C3> /usr/lib/system/libmacho.dylib
+       0x1aeb19000 -        0x1aeb31c4f  libkxld.dylib (13432.1.9) <E83FDCCE-F143-360F-A06A-9BC9993989B0> /usr/lib/system/libkxld.dylib
+       0x1aeb32000 -        0x1aeb3e707  libcommonCrypto.dylib (600041) <41C99F45-C5E6-39DB-B1F2-A1BEA9D242A4> /usr/lib/system/libcommonCrypto.dylib
+       0x1aeb3f000 -        0x1aeb48c87  libunwind.dylib (2200.5) <3070AB81-B082-39E8-8A00-EF88DDE9AC47> /usr/lib/system/libunwind.dylib
+       0x1aeb49000 -        0x1aeb4ffe5  liboah.dylib (385) <E359944B-D230-33F9-A04E-0C3B17C3326E> /usr/lib/liboah.dylib
+       0x1aeb50000 -        0x1aeb5a7eb  libcopyfile.dylib (260.0.3) <72D95AF9-BF5E-3A84-81A6-BCC5BDB99857> /usr/lib/system/libcopyfile.dylib
+       0x1aeb5b000 -        0x1aeb5e8bf  libcompiler_rt.dylib (103.4) <DFB5CE7F-A36E-36AA-BECE-1392D3D43607> /usr/lib/system/libcompiler_rt.dylib
+       0x1aeb5f000 -        0x1aeb64077  libsystem_collections.dylib (1786.0.3) <1E8022D4-5A37-3A7A-8936-603E6FA88358> /usr/lib/system/libsystem_collections.dylib
+       0x1aeb65000 -        0x1aeb67f1f  libsystem_secinit.dylib (182) <DE037464-4C5D-3E96-A33F-2A4557CC6A20> /usr/lib/system/libsystem_secinit.dylib
+       0x1aeb68000 -        0x1aeb6a97f  libremovefile.dylib (96) <E6E6DFCF-6B2C-3F30-A59D-816CAB1190CE> /usr/lib/system/libremovefile.dylib
+       0x1aeb6b000 -        0x1aeb6be27  libkeymgr.dylib (31) <5EC997EF-3ADA-360B-9FCD-5F940C83FA4E> /usr/lib/system/libkeymgr.dylib
+       0x1aeb6c000 -        0x1aeb74af7  libsystem_dnssd.dylib (3111.0.5.0.1) <DE22096F-1E5B-3D6E-8164-771582DD6391> /usr/lib/system/libsystem_dnssd.dylib
+       0x1aeb75000 -        0x1aeb79f1b  libcache.dylib (95) <80BAE197-E285-3F6E-A1EE-B77FE37D7E5D> /usr/lib/system/libcache.dylib
+       0x1aeb7a000 -        0x1aeb7b8f3  libSystem.B.dylib (1359) <4FDC9AA6-B344-37FE-B8C6-A4C94A038F57> /usr/lib/libSystem.B.dylib
+       0x1aeb7c000 -        0x1aeb7ddf7  libfakelink.dylib (5) <76412133-41DC-3EE8-9AC1-12441AB8EE4E> /usr/lib/libfakelink.dylib
+       0x1aeb7e000 -        0x1aeb7e963  com.apple.SoftLinking (1.0 - 72) <467A5BB5-639E-31D1-8582-D5B0AB28D1F5> /System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking
+       0x1aebb4000 -        0x1aebbb0a3  libiconv.2.dylib (121) <C343D6F7-6932-30E8-8E8F-F756946D8413> /usr/lib/libiconv.2.dylib
+       0x1aebcf000 -        0x1aecc68c7  libarchive.2.dylib (182.0.1) <2869F71C-09C9-3037-B209-F5EE4ED7B73E> /usr/lib/libarchive.2.dylib
+       0x1aecc7000 -        0x1aed2bca7  com.apple.SearchKit (1.4.2 - 1.4.2) <E10E4CC4-CD23-36BC-B33C-BD33A3793509> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit
+       0x1aed2c000 -        0x1aed33ed7  libThaiTokenizer.dylib (28) <DDAFA8FA-194E-315B-8B0C-D1A801F6BCF9> /usr/lib/libThaiTokenizer.dylib
+       0x1aed34000 -        0x1aed5752f  com.apple.applesauce (1.0 - 17.7) <FD3F8924-2D39-325A-A2A2-E15CB08C42F2> /System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce
+       0x1aed58000 -        0x1aed70803  libapple_nghttp2.dylib (42) <6486CF8F-DC50-35BF-A36C-080D6E27965D> /usr/lib/libapple_nghttp2.dylib
+       0x1aed71000 -        0x1aee1a0b7  libSparseBLAS.dylib (196.0.1) <C182284A-6122-3E5D-B910-5AAB4C981B00> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib
+       0x1aee1b000 -        0x1aee1c3d3  com.apple.MetalPerformanceShaders.MetalPerformanceShaders (1.0 - 130.0.19) <CAC089E6-4489-3D36-B155-1BB2AF360A22> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders
+       0x1aee1d000 -        0x1aee22d0f  libpam.2.dylib (35) <B9C75402-03F2-3D7A-ACDE-A67D9859B499> /usr/lib/libpam.2.dylib
+       0x1aee23000 -        0x1aef0085f  libcompression.dylib (212.0.1) <C25CA2C2-8DE6-3DBB-A03F-B81A9A0DAF50> /usr/lib/libcompression.dylib
+       0x1aef01000 -        0x1aef05437  libQuadrature.dylib (10) <6BA9713A-AEBB-3AFF-84F9-7E1F25BA9563> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib
+       0x1aef06000 -        0x1b01c776f  libLAPACK.dylib (1617.1.1) <8A02E4DB-01CA-32D3-9384-DC2AF9FAE7C0> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+       0x1b01c8000 -        0x1b021d85f  com.apple.DictionaryServices (1.2 - 383.7) <769713A5-4C54-3A47-A3A2-042FE798DD5D> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices
+       0x1b021e000 -        0x1b023c617  liblzma.5.dylib (21) <2B34F3EF-C505-3D29-9656-E7CEE143585C> /usr/lib/liblzma.5.dylib
+       0x1b023d000 -        0x1b023e53f  libcoretls_cfhelpers.dylib (189) <290FBB06-5D27-3C11-96B7-21D9770E7D8A> /usr/lib/libcoretls_cfhelpers.dylib
+       0x1b023f000 -        0x1b02afc4f  com.apple.APFS (3288.1.3 - 3288.1.3) <207380E2-6E65-3463-89A3-52B3A82FFD24> /System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS
+       0x1b02b0000 -        0x1b02be0eb  libxar.1.dylib (514.0.1) <E5A8C033-10F5-305C-883B-3433D8EC6871> /usr/lib/libxar.1.dylib
+       0x1b02bf000 -        0x1b02c22bb  libutil.dylib (76) <38245F99-D78C-38F1-94EE-22DF75E72ADE> /usr/lib/libutil.dylib
+       0x1b02c3000 -        0x1b02ed0b7  libxslt.1.dylib (22) <993E7F4A-90F1-35C1-BD90-84203244D58A> /usr/lib/libxslt.1.dylib
+       0x1b02f5000 -        0x1b036ed07  libvMisc.dylib (1155) <8E6D9B3D-641B-3BB7-ABA2-1A5F55E21535> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+       0x1b036f000 -        0x1b03ff3a7  libate.dylib (3.0.11) <693A742F-B963-3654-B3E7-F7BAA5B9582F> /usr/lib/libate.dylib
+       0x1b0400000 -        0x1b0408533  libIOReport.dylib (113) <61C3D867-2D88-38FF-8FFF-E93E71C41054> /usr/lib/libIOReport.dylib
+       0x1b0409000 -        0x1b041a0a7  com.apple.CrashReporterSupport (10.13 - 15146) <94F81559-B4AD-3BDD-A37B-75E023A5C9B9> /System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport
+       0x1b0541000 -        0x1b0573193  com.apple.pluginkit.framework (1.0 - 1) <AF2A6019-5213-368B-A1E3-03269B5E8993> /System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit
+       0x1b05ea000 -        0x1b06330cf  com.apple.AppleVAFramework (6.2.10 - 6.2.10) <77418C1A-1CB1-3C54-A10D-B2B87798ACA7> /System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA
+       0x1b0634000 -        0x1b064eeb7  libexpat.1.dylib (47) <1A30E0DE-A426-3209-A3B4-2675027F2CF9> /usr/lib/libexpat.1.dylib
+       0x1b064f000 -        0x1b0658bb3  libheimdal-asn1.dylib (725.0.12) <3AB630AA-8755-33C3-B955-A3CECEBBFA4B> /usr/lib/libheimdal-asn1.dylib
+       0x1b0659000 -        0x1b06ac857  com.apple.IconFoundation (494 - 494) <15CB518A-02A2-3EE8-8F40-D015BFEA03A7> /System/Library/PrivateFrameworks/IconFoundation.framework/Versions/A/IconFoundation
+       0x1b06ad000 -        0x1b074d97f  com.apple.IconServices (494 - 494) <CAF28932-1A01-345F-808D-76B9F524C1EF> /System/Library/PrivateFrameworks/IconServices.framework/Versions/A/IconServices
+       0x1b074e000 -        0x1b080eb4f  com.apple.MediaExperience (1.0 - 1) <DFF7F55D-6EF0-39C4-886C-2A7DD31A81F5> /System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience
+       0x1b0831000 -        0x1b0847c87  com.apple.GraphVisualizer (1.0 - 310) <3ED4C650-0272-38D7-9EAC-BEFE69696E71> /System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer
+       0x1b0848000 -        0x1b0880e73  com.apple.OTSVG (1.0 - 904) <4E0C0BF7-EA1C-3CBA-B7B1-7E0AC107A174> /System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG
+       0x1b0881000 -        0x1b088c05f  com.apple.xpc.AppServerSupport (1.0 - 3298.1.1) <0EA6AF48-F033-31DB-AE1B-4729F37CF2E5> /System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport
+       0x1b088d000 -        0x1b089348b  libspindump.dylib (448) <B59289A5-B57F-3D61-8C87-7D74456047A9> /usr/lib/libspindump.dylib
+       0x1b0894000 -        0x1b0953343  com.apple.Heimdal (4.0 - 2.0) <61DDDEF4-D205-362E-B7C2-63DC75F3AFF5> /System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal
+       0x1b0c45000 -        0x1b0c8a04f  com.apple.AppleJPEG (1.0 - 1) <453D6AE3-2DBA-3BD6-9CD7-82B023C2556E> /System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG
+       0x1b0c8b000 -        0x1b0d91347  libJP2.dylib (2851) <8C641091-4DF4-3BE2-BCE5-E38F88B81FC7> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib
+       0x1b0d92000 -        0x1b0d93c67  com.apple.WatchdogClient.framework (1.0 - 334.0.4) <02171A1C-6E1D-3348-B7DB-CA81F61BD3AB> /System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient
+       0x1b0d94000 -        0x1b0dd76b7  com.apple.MultitouchSupport.framework (10400.44 - 10400.44) <DA05747A-43DB-39DD-82DA-C9D6C2EDE68E> /System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport
+       0x1b0dd8000 -        0x1b136176f  com.apple.VideoToolbox (1.0 - 3350.77.5.6) <6EDC2F05-B68B-3810-9103-16B2DCE770B4> /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+       0x1b1362000 -        0x1b138c09f  libPng.dylib (2851) <2D9734E3-0991-3823-875A-A7A1ABDC63B4> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib
+       0x1b138d000 -        0x1b13ee34f  libTIFF.dylib (2851) <2FF49954-B5F5-3CD4-A4C7-39948EB833A7> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib
+       0x1b13ef000 -        0x1b140d56f  com.apple.IOPresentment (67 - 67) <E2F60270-A88B-34B2-A6AB-6BE37B001B75> /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+       0x1b140e000 -        0x1b14123a7  com.apple.GPUWrangler (8.1.12 - 8.1.12) <DD1A8136-0B38-32C0-A23D-794B162AF26A> /System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler
+       0x1b1413000 -        0x1b14152bf  libRadiance.dylib (2851) <447C6D93-DA95-3A0A-975B-F9BE9095CC28> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib
+       0x1b1416000 -        0x1b141ab13  com.apple.DSExternalDisplay (3.1 - 380) <A566E2B1-A7CC-3AE3-96A4-4E2994F8C1D0> /System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay
+       0x1b141b000 -        0x1b1445f47  libJPEG.dylib (2851) <D27A6E08-328D-3560-A211-A182B505DAB8> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib
+       0x1b1446000 -        0x1b1472ba7  com.apple.ATSUI (1.0 - 1) <B60BD8DC-5EAE-3DC4-AA2A-60508749BD34> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATSUI.framework/Versions/A/ATSUI
+       0x1b1473000 -        0x1b1478c27  libGIF.dylib (2851) <6830CD73-C87E-3B59-AD95-FEE4ECC0B759> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib
+       0x1b1479000 -        0x1b148acd3  com.apple.CMCaptureCore (1.0 - 764.21.3) <E5B093A6-E1AF-3ABD-8A1D-E1DCA943156C> /System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore
+       0x1b148b000 -        0x1b14f61e3  com.apple.print.framework.PrintCore (19 - 610) <9EE4B139-63A2-395A-B9C4-06DAF55945BE> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/PrintCore.framework/Versions/A/PrintCore
+       0x1b14f7000 -        0x1b1593c53  com.apple.TextureIO (3.10.12 - 3.10.12) <021EDA4B-FDF3-38FE-AE61-B8D51F12070C> /System/Library/PrivateFrameworks/TextureIO.framework/Versions/A/TextureIO
+       0x1b1594000 -        0x1b189ab5f  com.apple.InternationalSupport (1.0 - 74) <036DCF29-EAC2-351E-A3DA-D62C54F9B73E> /System/Library/PrivateFrameworks/InternationalSupport.framework/Versions/A/InternationalSupport
+       0x1b189b000 -        0x1b18e407b  com.apple.datadetectorscore (8.0 - 847.1) <48726429-92A5-37B6-842E-0D2ADD8E11C3> /System/Library/PrivateFrameworks/DataDetectorsCore.framework/Versions/A/DataDetectorsCore
+       0x1b18e5000 -        0x1b1940457  com.apple.UserActivity (551 - 551) <E54450AA-ADE5-39DC-945C-FF26FED3BBAC> /System/Library/PrivateFrameworks/UserActivity.framework/Versions/A/UserActivity
+       0x1b2466000 -        0x1b24d30d7  libusrtcp.dylib (6681.1.1) <DD6DE768-C695-31DA-A1B8-B089AD8721FC> /usr/lib/libusrtcp.dylib
+       0x1b24d4000 -        0x1b2a6ce2f  libswiftCore.dylib (6.4.0 - 6.4.0.31.5) <C9B36DA7-BB34-35AF-BC5D-91ECBCAA9ED0> /usr/lib/swift/libswiftCore.dylib
+       0x1b2afd000 -        0x1b2b4f9eb  libSessionUtility.dylib (449.108) <2D305F72-8E2A-3B72-8617-4278A3D605A4> /System/Library/PrivateFrameworks/AudioSession.framework/libSessionUtility.dylib
+       0x1b2b50000 -        0x1b2d29fb3  com.apple.audio.toolbox.AudioToolbox (1.14 - 1.14) <C5FDDD2A-A45C-39E0-AF9C-64755A6BD394> /System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox
+       0x1b2d2a000 -        0x1b2d94fe3  com.apple.audio.AudioSession (1.0 - 449.108) <51EBB45A-C823-3BCA-8A5B-5321EA1D636A> /System/Library/PrivateFrameworks/AudioSession.framework/Versions/A/AudioSession
+       0x1b2d95000 -        0x1b2d9723b  libAudioStatistics.dylib (300) <E5F218A4-4EC6-3334-9EE3-F63E737AB26C> /usr/lib/libAudioStatistics.dylib
+       0x1b2d98000 -        0x1b2da25e7  com.apple.speech.synthesis.framework (9.2.22 - 9.2.22) <653D5947-0B73-30E7-87E1-CF04D1394AD0> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/SpeechSynthesis.framework/Versions/A/SpeechSynthesis
+       0x1b2da3000 -        0x1b2dc275b  com.apple.ApplicationServices.ATS (377 - 601) <E0B7F022-3AFD-3A6E-A870-BFD8642347A5> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/ATS
+       0x1b2dc3000 -        0x1b2ddec23  libresolv.9.dylib (96) <7D890D7A-3C34-3E74-BBB6-83FA14A6BE0A> /usr/lib/libresolv.9.dylib
+       0x1b2ddf000 -        0x1b2df157f  libsasl2.2.dylib (219) <ED27922C-C85D-3FE9-B7B6-41B5B7B4084E> /usr/lib/libsasl2.2.dylib
+       0x1b2fa7000 -        0x1b3086eaf  libSMC.dylib (40) <EAF84B62-8A69-395A-9E31-DAE0F74E6A14> /usr/lib/libSMC.dylib
+       0x1b3087000 -        0x1b30e4e3b  libcups.2.dylib (532) <FC0427DB-AA04-347B-AEAF-4D8696D4D11E> /usr/lib/libcups.2.dylib
+       0x1b30e5000 -        0x1b30f1db7  com.apple.NetAuth (6.2 - 6.2) <6C13E8AF-2D7F-33FF-9BCB-D23227F8ADD8> /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/NetAuth
+       0x1b30f2000 -        0x1b30f6beb  com.apple.ColorSyncLegacy (4.13.0 - 1) <DE19C3BC-6CFA-3558-830F-006D342F2D38> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ColorSyncLegacy.framework/Versions/A/ColorSyncLegacy
+       0x1b30f7000 -        0x1b30ff857  com.apple.QD (4.0 - 451) <DC9A36CF-0FEC-3EA5-BC23-AC8BEB704C77> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/QD.framework/Versions/A/QD
+       0x1b3100000 -        0x1b310a6f3  com.apple.perfdata (1.0 - 135.0.1) <5F510E06-26BE-33D3-8072-B516312A9FE4> /System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata
+       0x1b310b000 -        0x1b3117977  libperfcheck.dylib (46) <BE4BD34C-951A-3CB4-A9E8-C46E38E62E02> /usr/lib/libperfcheck.dylib
+       0x1b3118000 -        0x1b31283f7  com.apple.Kerberos (3.0 - 1) <B9E15097-7F2A-33AA-B86A-8942EB8F69BD> /System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos
+       0x1b3129000 -        0x1b3178b6f  com.apple.GSS (4.0 - 2.0) <E935474F-DCEA-30FF-92C2-C3722F95E8ED> /System/Library/Frameworks/GSS.framework/Versions/A/GSS
+       0x1b3179000 -        0x1b3189a1f  com.apple.CommonAuth (4.0 - 2.0) <08F95713-D604-382B-B59F-0BD5D92E72E6> /System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth
+       0x1b318a000 -        0x1b324caa7  com.apple.MobileAssets (1.0 - 2215.0.20) <242D2797-AA04-34DF-9308-70C298E0778A> /System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset
+       0x1b32cc000 -        0x1b32daef7  com.apple.CorePhoneNumbers (1.0 - 1) <696A225A-F3BC-383E-A1DB-F8B793B1AA9A> /System/Library/PrivateFrameworks/CorePhoneNumbers.framework/Versions/A/CorePhoneNumbers
+       0x1b4a9c000 -        0x1b4b2802f  com.apple.Bluetooth (1.0 - 1) <644E0897-5ADA-3071-80EC-C93F1774D35F> /System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth
+       0x1b4c23000 -        0x1b4c39fdb  com.apple.MetalKit (174.4 - 174.4) <1E9231AD-A917-3856-8933-0FBB54861A2C> /System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit
+       0x1b4d00000 -        0x1b4dec367  com.apple.combine (1.0 - 3023) <1D189755-83EB-3FC1-A86A-23A60CDAB34A> /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+       0x1b4e1d000 -        0x1b4e206b7  com.apple.speech.recognition.framework (6.0.5 - 6.0.5) <A8747ECE-C657-3A8B-BC90-D78402337DF0> /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/SpeechRecognition.framework/Versions/A/SpeechRecognition
+       0x1b514b000 -        0x1b516ab7f  com.apple.Accessibility (1.0 - 1) <00F17327-FD22-3C60-B8EC-01AA8B4685EB> /System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility
+       0x1b51a5000 -        0x1b51a586f  com.apple.Accelerate.vecLib (3.11 - vecLib 3.11) <A85314AD-5F04-353C-B6FD-9CBDB885CF75> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/vecLib
+       0x1b51c2000 -        0x1b51c298f  com.apple.CoreServices (1226 - 1226) <92E25F67-1006-322C-B4B8-9F3840F8D9B3> /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+       0x1b53cf000 -        0x1b53cf417  com.apple.Accelerate (1.11 - Accelerate 1.11) <A697E7B9-8FF4-356C-A507-64B38AF1CCAA> /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate
+       0x1b53d0000 -        0x1b53f010f  com.apple.PrototypeTools (1.0 - 1) <1F3CA409-5524-388E-A79C-F1BF7807373E> /System/Library/PrivateFrameworks/PrototypeTools.framework/Versions/A/PrototypeTools
+       0x1b540f000 -        0x1b5421fbf  com.apple.MediaAccessibility (1.0 - 153) <760E69B5-7CB3-3B87-A605-A171BA4A84B9> /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility
+       0x1b5459000 -        0x1b54593ef  libswiftFoundation.dylib (2000) <D3CBC7BC-9ED1-36F4-B721-D8F3A022A170> /usr/lib/swift/libswiftFoundation.dylib
+       0x1b56dc000 -        0x1b56dcf2f  libobjcMsgSend2.dylib (973.1) <BD27A84B-C9AE-3282-BBEA-3B6119837B5A> /usr/lib/objc/libobjcMsgSend2.dylib
+       0x1b9853000 -        0x1b99688e7  com.apple.CoreBluetooth (2700.51) <70635A3A-C674-335C-B557-31566CF46C32> /System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth
+       0x1b9969000 -        0x1b9975afb  com.apple.SymptomDiagnosticReporter (1.0 - 469) <049798AF-EDA0-3108-9CF8-373B605AB558> /System/Library/PrivateFrameworks/SymptomDiagnosticReporter.framework/Versions/A/SymptomDiagnosticReporter
+       0x1b9976000 -        0x1b999b443  com.apple.PowerLog (1.0 - 1) <5AE600A4-1463-3080-A50C-33517AA61B91> /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/PowerLog
+       0x1b99a7000 -        0x1b9a508b3  com.apple.DiscRecording (9.0.3 - 9030.4.5) <B1B79268-6DC3-3611-9323-C0A14FDF44B3> /System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording
+       0x1b9a51000 -        0x1b9a81687  com.apple.MediaKit (16 - 944) <B378DAE0-A2AF-3F1C-8AB3-E1EAB5B26E7A> /System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit
+       0x1ba472000 -        0x1ba48821f  libswiftDispatch.dylib (1605.0.2) <C01F5E48-7D6C-3663-A336-0F66AC49B65D> /usr/lib/swift/libswiftDispatch.dylib
+       0x1ba6ab000 -        0x1ba75eb9b  com.apple.FrontBoardServices (1153 - 1153) <713D92C1-A507-38C9-A5E2-FF4FAC847C5B> /System/Library/PrivateFrameworks/FrontBoardServices.framework/Versions/A/FrontBoardServices
+       0x1ba75f000 -        0x1ba80764f  com.apple.BoardServices (1.0 - 827) <C248C55D-D69D-3D61-A345-443BA92B3F36> /System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices
+       0x1ba837000 -        0x1ba843c0f  com.apple.GraphicsServices (1.0 - 1.0) <B54AC2CC-7FBD-3302-91EA-6048A79CBA5B> /System/Library/PrivateFrameworks/GraphicsServices.framework/Versions/A/GraphicsServices
+       0x1baae4000 -        0x1bab046a7  com.apple.DebugSymbols (219 - 219) <AE8A54B1-9840-3582-8480-45B38C2F4C30> /System/Library/PrivateFrameworks/DebugSymbols.framework/Versions/A/DebugSymbols
+       0x1bab05000 -        0x1bac6ce0b  com.apple.CoreSymbolication (16.0 - 64578.82.2) <D4672F79-1DDE-3AAE-95AC-C199B84B9355> /System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication
+       0x1bac6d000 -        0x1bac76a73  com.apple.CoreTime (340.0.14 - 340.0.14) <090BF232-5377-30C2-A128-C72DC9152EBB> /System/Library/PrivateFrameworks/CoreTime.framework/Versions/A/CoreTime
+       0x1bc51a000 -        0x1bc58c76f  com.apple.BackBoardServices (1.0 - 1.0) <A4C4201B-02FD-3B1B-B58A-A60BB4023B8C> /System/Library/PrivateFrameworks/BackBoardServices.framework/Versions/A/BackBoardServices
+       0x1bc58d000 -        0x1bc5c7a4f  com.apple.LDAPFramework (2.4.28 - 194.5) <DF9EF86F-9E46-3DC5-8C25-31697C7AC19E> /System/Library/Frameworks/LDAP.framework/Versions/A/LDAP
+       0x1bc5c8000 -        0x1bc5c9637  com.apple.TrustEvaluationAgent (2.0 - 38) <8CB2434F-FFBE-3D9F-ABB0-24FA33527AB6> /System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Versions/A/TrustEvaluationAgent
+       0x1bc6f6000 -        0x1bc7abf87  com.apple.DiskImagesFramework (704 - 704) <6FC7DD54-CE06-30B3-9231-123022BF8CF8> /System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages
+       0x1bc7e9000 -        0x1bc7fe093  com.apple.RemoteServiceDiscovery (1.0 - 245.0.7) <BCC760CB-6667-3798-8E4C-EEFC5F9130CD> /System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery
+       0x1bc7ff000 -        0x1bc812807  com.apple.xpc.RemoteXPC (1.0 - 3298.1.1) <1C3FDABA-4DCB-3557-8126-5B437D640F24> /System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC
+       0x1bc897000 -        0x1bc91696b  libcurl.4.dylib (168.0.2) <C067B2C6-DD0E-3BEA-BCC0-F048B2A17545> /usr/lib/libcurl.4.dylib
+       0x1bc91d000 -        0x1bc9571f3  com.apple.AppSupport (1.0.0 - 29) <10780E13-654E-39C1-879A-B994F5B2990F> /System/Library/PrivateFrameworks/AppSupport.framework/Versions/A/AppSupport
+       0x1bcbc8000 -        0x1bcbc8927  com.apple.ApplicationServices (48 - 66) <7073810C-FF13-37A5-8E5F-28D176B6CD8B> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices
+       0x1bcbc9000 -        0x1bcbcb943  com.apple.InternationalTextSearch (1.0 - 1) <5B798ABD-BB61-3D16-BB42-0167B3C55A0A> /System/Library/PrivateFrameworks/InternationalTextSearch.framework/Versions/A/InternationalTextSearch
+       0x1bd215000 -        0x1bd2153f7  libHeimdalProxy.dylib (88) <6341E9AF-9CD5-3A7A-ACD4-829EE3E79A6D> /System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries/libHeimdalProxy.dylib
+       0x1bd216000 -        0x1bd216512  com.apple.audio.units.AudioUnit (1.14 - 1.14) <1142E58E-DD44-30D1-85A3-AFDDB5FDC8C9> /System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit
+       0x1bd238000 -        0x1bd254973  com.apple.StreamingZip (1.0 - 1) <5651DFE8-5C8C-3921-8CC7-A62F564577C9> /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/StreamingZip
+       0x1bd2a4000 -        0x1bd2a7397  libswiftObjectiveC.dylib (973.1) <3143A5EB-68CA-37E3-B414-98792711FF44> /usr/lib/swift/libswiftObjectiveC.dylib
+       0x1bd2a8000 -        0x1bd2c4257  libswiftos.dylib (1090) <010A7F00-D6F4-3E94-918D-39EF4E33EF95> /usr/lib/swift/libswiftos.dylib
+       0x1bd3ad000 -        0x1bd423f2f  com.apple.proactive.support.ProactiveSupport (1.0 - 423.0.1) <620CAB1D-5B4C-3449-AF3B-5D18989B8D76> /System/Library/PrivateFrameworks/ProactiveSupport.framework/Versions/A/ProactiveSupport
+       0x1bd4ef000 -        0x1bd516e6f  com.apple.ASEProcessing (1.59.0 - 1.59.0) <6A028F2D-5B7E-324E-BE22-B589F34B1925> /System/Library/PrivateFrameworks/ASEProcessing.framework/Versions/A/ASEProcessing
+       0x1bd6dc000 -        0x1bd6dcf2f  libobjcMsgSend3.dylib (973.1) <C0860D68-DDFC-3BD7-8B06-DB0645CBBED4> /usr/lib/objc/libobjcMsgSend3.dylib
+       0x1bf8fe000 -        0x1bf9c4353  com.apple.audio.midi.CoreMIDI (2.0 - 88) <DA3E2CF1-D70C-3055-BF59-0F604DA694A9> /System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI
+       0x1c0578000 -        0x1c057c59f  com.apple.IOSurfaceAccelerator (1.0.0 - 1.0.0) <0499772A-AB15-393F-B655-6DB5E6D24755> /System/Library/PrivateFrameworks/IOSurfaceAccelerator.framework/Versions/A/IOSurfaceAccelerator
+       0x1c4fcf000 -        0x1c515ef2b  com.apple.RenderBox (8.0.84 - 8.0.84) <0D5B08AA-ABE9-3CFA-BC98-C22FC18A2233> /System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox
+       0x1c5629000 -        0x1c56431ef  com.apple.HID (1.0 - 1) <EDB0E5D5-3547-3681-8291-DC8129EF0E41> /System/Library/PrivateFrameworks/HID.framework/Versions/A/HID
+       0x1c5644000 -        0x1c567f137  com.apple.IOGPU (162.11 - 162.11) <3959324F-D63D-3387-8E97-238F27A76B74> /System/Library/PrivateFrameworks/IOGPU.framework/Versions/A/IOGPU
+       0x1c56dc000 -        0x1c56dcf2f  libobjcMsgSend4.dylib (973.1) <A6153BF5-622B-3B01-81B6-F64A365EF613> /usr/lib/objc/libobjcMsgSend4.dylib
+       0x1c6d95000 -        0x1c6ef15a7  com.apple.accessibility.AXCoreUtilities (1.0 - 1) <60B96640-268A-35A0-9E72-0DC0E21A630E> /System/Library/PrivateFrameworks/AXCoreUtilities.framework/Versions/A/AXCoreUtilities
+       0x1c6ef2000 -        0x1c6f2ba87  libAccessibility.dylib (3240.0.1.2) <1ACCEEE7-A2C3-39D2-A7D6-9B6775EB26AF> /usr/lib/libAccessibility.dylib
+       0x1cada3000 -        0x1cadb0d1b  com.apple.NetFS (6.0 - 4.0) <E3E650E1-6780-3A10-980D-3A7FACCB7288> /System/Library/Frameworks/NetFS.framework/Versions/A/NetFS
+       0x1cb262000 -        0x1cb262357  libswiftCoreGraphics.dylib (17) <0E76D908-1138-3625-A8BA-5B62822D96FD> /usr/lib/swift/libswiftCoreGraphics.dylib
+       0x1cb263000 -        0x1cb265807  libswiftDarwin.dylib (428.0.10) <B4F37828-524C-32F7-94FD-63CB8177AEEC> /usr/lib/swift/libswiftDarwin.dylib
+       0x1cd525000 -        0x1cd6129e3  libquic.dylib (6681.1.1) <E55B3940-F54E-35A0-9C42-345155D8E76F> /usr/lib/libquic.dylib
+       0x1cd61c000 -        0x1cd63b953  com.apple.private.SystemPolicy (1.0 - 1) <DF086382-D2C6-3905-B921-2196A77E9180> /System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy
+       0x1cd6dc000 -        0x1cd6dcf2f  libobjcMsgSend5.dylib (973.1) <3913A71C-B29A-3AEA-820B-BEC40AC1861A> /usr/lib/objc/libobjcMsgSend5.dylib
+       0x1ce9e6000 -        0x1cea5f39b  com.apple.LoggingSupport (1.0 - 1966.1.1) <1F7476AA-2F22-3C20-8FCA-C8B0E47ABB21> /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+       0x1cea60000 -        0x1cea6c437  com.apple.MallocStackLogging (1.0 - 65000) <FF92B432-827A-36CD-A3CB-7BAAA6581179> /System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging
+       0x1cea88000 -        0x1ceae9ea3  libmis.dylib (487.0.2) <4A873AE2-BD1A-38D5-B98E-AAF4039D4133> /usr/lib/libmis.dylib
+       0x1ceaea000 -        0x1ceaec88f  com.apple.gpusw.GPURawCounter (35 - 35) <2383C07B-9F0E-3CAC-9C5A-5272664B255C> /System/Library/PrivateFrameworks/GPURawCounter.framework/Versions/A/GPURawCounter
+       0x1ceaed000 -        0x1ceb0bc13  libswiftCoreAudio.dylib (482.102.10) <2F5D4013-D077-34C3-821E-9A376638588D> /usr/lib/swift/libswiftCoreAudio.dylib
+       0x1ceb0c000 -        0x1ceb11caf  libswiftCoreFoundation.dylib (2412) <45079B74-1B3F-3EE0-8331-5A36B71C3530> /usr/lib/swift/libswiftCoreFoundation.dylib
+       0x1ceb1b000 -        0x1ceb64a9f  libswiftXPC.dylib (167.0.2) <A4ABDA3A-3856-3607-AC51-9229FA1D5777> /usr/lib/swift/libswiftXPC.dylib
+       0x1ceb65000 -        0x1ceb657f7  libswiftCoreImage.dylib (3) <1524539F-9544-3DBC-9EAB-EB37B5EDA806> /usr/lib/swift/libswiftCoreImage.dylib
+       0x1ceb66000 -        0x1ceb668a3  libswiftIOKit.dylib (1) <125C8CC5-3CFC-3F43-9C25-5DD08C2E4BBD> /usr/lib/swift/libswiftIOKit.dylib
+       0x1d08be000 -        0x1d09052cf  libbootpolicy.dylib (304) <528B381C-8756-328F-BE20-8B9573A7EC3A> /usr/lib/libbootpolicy.dylib
+       0x1d2280000 -        0x1d22974a3  libswiftsimd.dylib (25) <BE72A6EC-6A5C-30D2-BBA0-44111D3F604C> /usr/lib/swift/libswiftsimd.dylib
+       0x1d24e8000 -        0x1d268e9b3  com.apple.TextInput (1.0 - 1.0) <1BE8DEC0-4812-3610-94C5-5E359CCD5151> /System/Library/PrivateFrameworks/TextInput.framework/Versions/A/TextInput
+       0x1d3783000 -        0x1d37bf77b  libncurses.5.4.dylib (81) <0DF50E07-5220-3B89-BBC1-967D9225A75F> /usr/lib/libncurses.5.4.dylib
+       0x1d37c0000 -        0x1d37c79fb  com.apple.IOAccelMemoryInfo (1.0 - 1) <3E60AA32-713B-3346-B95D-E97E10193F0F> /System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo
+       0x1d4fd0000 -        0x1d4fd8dc7  libswiftCoreMIDI.dylib (6) <BB0B90A6-1AAF-3A9C-998C-D4822F79B050> /usr/lib/swift/libswiftCoreMIDI.dylib
+       0x1d56dc000 -        0x1d56dcf2f  libobjcMsgSend6.dylib (973.1) <9BC523A3-E167-3F6C-8CAE-0F3EBA671791> /usr/lib/objc/libobjcMsgSend6.dylib
+       0x1d5bd7000 -        0x1d5bdc71b  com.apple.MSUDataAccessor (1.0 - 1) <B575CE52-8A1C-35C6-B1EC-281FBF18E16E> /System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor
+       0x1d6082000 -        0x1d60cdbcb  com.apple.SoftwareUpdateCoreSupport (1.0 - 1) <ED2DBB36-9A42-3A54-958C-93F2B1D34546> /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport
+       0x1d7d38000 -        0x1d7d7b657  com.apple.AttributeGraph (8.0.76 - 8.0.76) <6B3E4A3F-D05C-3A1B-B187-18075DC4DCC0> /System/Library/PrivateFrameworks/AttributeGraph.framework/Versions/A/AttributeGraph
+       0x1d9a77000 -        0x1d9abea7b  com.apple.biome.BiomeFoundation (1.0 - 250.0.0.3) <85B9EA77-DAE9-3AAD-BD96-D90DE71BE680> /System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation
+       0x1dc35b000 -        0x1dc362f5f  libswiftMetal.dylib (382.5.3) <FAE1B768-4D95-3EB2-BEF3-6D845C38988C> /usr/lib/swift/libswiftMetal.dylib
+       0x1dc363000 -        0x1dc3696df  libswiftCompression.dylib (18) <A3677B2C-332E-3E7E-ACFF-F6DD4E6613F8> /usr/lib/swift/libswiftCompression.dylib
+       0x1dd193000 -        0x1dd245bf3  libFDR.dylib (1636.0.17) <921820A7-BFA7-3D97-A82D-4276C08554C0> /usr/lib/libFDR.dylib
+       0x1dd246000 -        0x1dd2ba8ef  com.apple.TimeSync (1.0 - 1501.7) <04424CE0-D831-3898-81A1-1E7E4FF2FE92> /System/Library/PrivateFrameworks/TimeSync.framework/Versions/A/TimeSync
+       0x1dd6dc000 -        0x1dd6dcf2f  libobjcMsgSend7.dylib (973.1) <248B7BCE-5B4C-34C7-A340-43D5228628C5> /usr/lib/objc/libobjcMsgSend7.dylib
+       0x1ddae0000 -        0x1de02be37  com.apple.biome.BiomeStreams (1.0 - 250.0.0.3) <C751108F-893C-3D25-A648-222D9E14F46A> /System/Library/PrivateFrameworks/BiomeStreams.framework/Versions/A/BiomeStreams
+       0x1de1fc000 -        0x1de20c05b  com.apple.SoftwareUpdateCoreConnect (1.0 - 1) <DF7BE13C-A22A-3EBB-9E5A-85DEB5C3E193> /System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect
+       0x1df51d000 -        0x1df5242bb  com.apple.audio.IOKitten (300.1 - 300.1) <6B3DA7ED-00EF-31BB-894E-48B53F7C4593> /System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten
+       0x1e0d7d000 -        0x1e0ddad7f  com.apple.osanalytics.OSAnalytics (1.0 - 1) <FC435AAF-0915-3FEE-A21E-D5F8465C7605> /System/Library/PrivateFrameworks/OSAnalytics.framework/Versions/A/OSAnalytics
+       0x1e2164000 -        0x1e2165deb  libswiftQuartzCore.dylib (5) <303BA471-C8BD-3A89-B8AD-A54C26D39328> /usr/lib/swift/libswiftQuartzCore.dylib
+       0x1e24ac000 -        0x1e24b166f  com.apple.kperf (1.0 - 1) <D72F399E-388F-3C1E-8270-7208346C0088> /System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf
+       0x1e25be000 -        0x1e25c1ebf  com.apple.MobileSystemServices (1.0 - 1) <A415AF41-E605-36EA-AD1B-01200B7E1FCE> /System/Library/PrivateFrameworks/MobileSystemServices.framework/Versions/A/MobileSystemServices
+       0x1e3ac4000 -        0x1e3ae96bb  libamsupport.dylib (475.0.9) <53C7DA2C-3ACC-36FE-863A-2FC6D5902000> /usr/lib/libamsupport.dylib
+       0x1e3ea2000 -        0x1e3ef28c7  com.apple.biome.BiomePubSub (1.0 - 250.0.0.3) <3A1E7EDF-3D89-362E-876E-53D841BCB6BC> /System/Library/PrivateFrameworks/BiomePubSub.framework/Versions/A/BiomePubSub
+       0x1e3ef3000 -        0x1e3f28d97  com.apple.biome.BiomeStorage (1.0 - 250.0.0.3) <34109228-69B3-359F-A58D-2930545A9651> /System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage
+       0x1e56dc000 -        0x1e56dcf2f  libobjcMsgSend8.dylib (973.1) <3E041BAD-A8E8-3069-B741-78CD1A45B176> /usr/lib/objc/libobjcMsgSend8.dylib
+       0x1e694c000 -        0x1e69594f7  libswiftUniformTypeIdentifiers.dylib (917.0.1.403) <9C27643C-CAC9-3687-A19B-0F3F40F9CAB1> /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+       0x1e695a000 -        0x1e6a1a0bb  libswiftAccelerate.dylib (82) <A57EBF98-4C09-3A2A-8266-6336537116C1> /usr/lib/swift/libswiftAccelerate.dylib
+       0x1e6b5a000 -        0x1e6b68f03  libpartition2_dynamic.dylib (3696.0.12.0.3) <25AEE4A8-7C62-3A7F-A279-A3BB6F14E569> /usr/lib/libpartition2_dynamic.dylib
+       0x1e700f000 -        0x1e701894f  com.apple.AFKUser (1) <43A2F367-7736-3AE3-AA92-118D27D4DACF> /System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser
+       0x1ec6eb000 -        0x1ec6ec8e7  libswiftOSLog.dylib (10) <2243B3A2-A831-3F96-8D1B-29ACF2FD7FDE> /usr/lib/swift/libswiftOSLog.dylib
+       0x1ed095000 -        0x1ed1809bf  com.apple.Symbolication (16.0 - 64578.100.1) <8797C0C4-4EB6-3BA7-BA93-4F41FFAC09F7> /System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication
+       0x1ed2b3000 -        0x1ed2cf2c7  com.apple.CoreMaterial (1.0 - 1) <7E0E46FD-F64B-3FB7-AEDA-37381E49C935> /System/Library/PrivateFrameworks/CoreMaterial.framework/Versions/A/CoreMaterial
+       0x1ed6dc000 -        0x1ed6dcf2f  libobjcMsgSend9.dylib (973.1) <34A67969-21A0-39D6-BB81-8FDA5A2409DB> /usr/lib/objc/libobjcMsgSend9.dylib
+       0x1f546d000 -        0x1f547ab8f  com.apple.OSLog (1.0 - 1966.1.1) <21AB9089-83D7-3BAC-8191-B2694336154A> /System/Library/Frameworks/OSLog.framework/Versions/A/OSLog
+       0x1f553d000 -        0x1f564476f  com.apple.InternalSwiftProtobuf (1.0 - 1.26.0) <48D97BB1-9659-3732-94E3-AE6A574300CC> /System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf
+       0x1f5646000 -        0x1f564f15f  com.apple.HIDDisplay (1.0 - 1) <3494AB7C-6C5A-3B1A-AA34-E93D7EF29852> /System/Library/PrivateFrameworks/HIDDisplay.framework/Versions/A/HIDDisplay
+       0x1f56dc000 -        0x1f56dcf2f  libobjcMsgSend10.dylib (973.1) <678186C0-8EAD-3B35-8CBB-00285B41E4A0> /usr/lib/objc/libobjcMsgSend10.dylib
+       0x1fc1f9000 -        0x1fc216987  libedit.3.dylib (65) <9FB32838-0CCE-3870-97EE-B704D6CD28DD> /usr/lib/libedit.3.dylib
+       0x1fd6dc000 -        0x1fd6dcf2f  libobjcMsgSend11.dylib (973.1) <E05CB08C-E956-36FA-8967-AE8E346A8D2C> /usr/lib/objc/libobjcMsgSend11.dylib
+       0x21e3ed000 -        0x21e3edae3  com.apple.FeatureFlags (1.0 - 108) <6A89074E-FDB5-3D09-8E6B-349D0EC61D9D> /System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags
+       0x2256dc000 -        0x2256dcf2f  libobjcMsgSend12.dylib (973.1) <10AB03AA-FF1F-3FDC-9DFB-BFC40042C501> /usr/lib/objc/libobjcMsgSend12.dylib
+       0x227457000 -        0x227478fa7  libswiftSwiftOnoneSupport.dylib (6.4.0 - 6.4.0.31.5) <AE367279-7929-3D51-A9F0-242ABD17B214> /usr/lib/swift/libswiftSwiftOnoneSupport.dylib
+       0x2279e4000 -        0x2279e6067  com.apple.ConfigProfileHelper (18.0 - 1800) <EDEA7AD5-09E2-3FF0-8DAA-6603FA706017> /System/Library/PrivateFrameworks/ConfigProfileHelper.framework/Versions/A/ConfigProfileHelper
+       0x22bce9000 -        0x22bcefc43  libCoreFSCache.dylib (404) <DFF19406-D7F3-3D45-937A-042FA0AA5BA8> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreFSCache.dylib
+       0x22bcf0000 -        0x22bcf5627  libCoreVMClient.dylib (404) <C262ADF6-0E9A-3D9D-B18D-8525CB90B0DC> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreVMClient.dylib
+       0x22bcf6000 -        0x22bd05857  com.apple.opengl (24.0.2 - 24.0.2) <1DD82D16-39F7-3822-998C-F8DE41F9BD6A> /System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL
+       0x22bd06000 -        0x22bd0869f  libCVMSPluginSupport.dylib (24.0.2) <A84E529F-47DE-35EE-8222-64A7EE00A1F3> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCVMSPluginSupport.dylib
+       0x22bd09000 -        0x22bd1117f  libGFXShared.dylib (24.0.2) <B475FA8D-63EF-369E-ADAC-37EEA94CF2BE> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGFXShared.dylib
+       0x22bd12000 -        0x22bd4578b  libGLImage.dylib (24.0.2) <3D0C3F87-6ECC-390D-B26B-5BB17F8EE6C0> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib
+       0x22bd46000 -        0x22bd7f26f  libGLU.dylib (24.0.2) <4B9B9DFD-36B5-3E59-A0F7-9711B7FF0961> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+       0x22bed5000 -        0x22bedebc7  libGL.dylib (24.0.2) <DC2FA229-1380-385E-AECD-C2881AD085A5> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+       0x22d6dc000 -        0x22d6dcf2f  libobjcMsgSend13.dylib (973.1) <ABF53427-FA6F-3D0D-8F9D-7AD795CA5C92> /usr/lib/objc/libobjcMsgSend13.dylib
+       0x231c09000 -        0x23275bdc3  com.apple.AGXMetalG16G-B0 (360.34.5 - 360.34.5) <7E8DDB57-AB66-3756-AD94-7CE02D245D3A> /System/Library/Extensions/AGXMetalG16G_B0.bundle/Contents/MacOS/AGXMetalG16G_B0
+       0x2356dc000 -        0x2356dcf2f  libobjcMsgSend14.dylib (973.1) <9A844C46-A6DA-34D4-8EBF-2AD775C30684> /usr/lib/objc/libobjcMsgSend14.dylib
+       0x2390a0000 -        0x2391ceddf  com.apple.audio.AVFAudio (1.0 - 794.106) <72811002-C95F-3F3D-B4A6-5A2AA781EBB0> /System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio
+       0x239a49000 -        0x239a89ef7  com.apple.CoreTransferable (1.0.1 - 1) <A407DFBF-1BF8-38F5-8DF2-CB14EC1E0F48> /System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable
+       0x239e50000 -        0x239e7f1ff  com.apple.DataDetection (8.0 - 847.1) <5C00894F-D77E-30EC-8E92-298716287700> /System/Library/Frameworks/DataDetection.framework/Versions/A/DataDetection
+       0x239e8a000 -        0x239ea0677  com.apple.dt.DeveloperToolsSupport (24.0.24 - 24.0.24) <1BB087AE-BDD1-345D-824C-446083B85D0D> /System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport
+       0x23a13e000 -        0x23a28e2f7  com.apple.ExtensionFoundation (97 - 97) <231850D6-9680-3AED-890A-484D2BBEFC28> /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation
+       0x23bf9d000 -        0x23bfdd387  com.apple.LightweightCodeRequirements (1.0 - 1) <C90102A4-551F-3EFC-9F72-2CE1D702E358> /System/Library/Frameworks/LightweightCodeRequirements.framework/Versions/A/LightweightCodeRequirements
+       0x23ceb2000 -        0x23cec3207  com.apple.MPSBenchmarkLoop (1.0 - 130.0.19) <00087510-13F7-342F-B967-49761B4306C8> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework/Versions/A/MPSBenchmarkLoop
+       0x23cec4000 -        0x23ced66bf  com.apple.MPSFunctions (1.0 - 130.0.19) <18D723C8-6584-3F46-AD20-843C1FD0CCB9> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework/Versions/A/MPSFunctions
+       0x23ced7000 -        0x23cedb813  com.apple.MPSHost (1.0 - 130.0.19) <EEB725E7-28BB-3F1A-A100-203078BB7B88> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework/Versions/A/MPSHost
+       0x23d6dc000 -        0x23d6dcf2f  libobjcMsgSend15.dylib (973.1) <7C995666-2B2D-3284-AA0A-EBF7C922838E> /usr/lib/objc/libobjcMsgSend15.dylib
+       0x241917000 -        0x241ac197b  com.apple.SwiftData (1.0 - 180) <80467BD4-1405-3400-9475-B5BFCE896E12> /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData
+       0x241ac2000 -        0x242bf600b  com.apple.SwiftUICore (8.0.84.1.406 - 8.0.84.1.406) <641D6FF5-405D-3C0B-9F98-2D8524FC484B> /System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore
+       0x242bf7000 -        0x242c089b7  com.apple.Symbols (1.0 - 204) <47648921-ACD3-3391-9CD7-439F935A548E> /System/Library/Frameworks/Symbols.framework/Versions/A/Symbols
+       0x242c09000 -        0x242d301d7  com.apple.DataFrame (1.0 - 55) <5770A749-7BC4-35C8-9CF4-CD00B503B868> /System/Library/Frameworks/TabularData.framework/Versions/A/TabularData
+       0x2456dc000 -        0x2456dcf2f  libobjcMsgSend16.dylib (973.1) <B6C0E14B-53AE-3E22-9ED5-1729C49F46F2> /usr/lib/objc/libobjcMsgSend16.dylib
+       0x24818a000 -        0x24825ac0f  com.apple.UIKit.AnimationKit (9127.0.84.1.406) <81F64511-48E9-3194-9337-399651996F94> /System/Library/PrivateFrameworks/AnimationKit.framework/Versions/A/AnimationKit
+       0x2493da000 -        0x2493ec8f7  com.apple.AppleDeviceQuerySupport (1.0 - 459.0.15) <5E705AD8-327F-3FE0-9A83-173570CE79AC> /System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/AppleDeviceQuerySupport
+       0x249c02000 -        0x249c8f83f  com.apple.AppleKeyStore (1.0 - 1.0) <7965DCDE-5074-391F-A878-324D84651857> /System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore
+       0x24a743000 -        0x24a757be3  com.apple.private.AppleMobileFileIntegrity-fmk (1.0 - 1) <76DA48C4-9F86-3D4B-BAE4-82B436938ABD> /System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity
+       0x24a758000 -        0x24a771633  com.apple.AppleMSG (1.0 - 1) <41BF3334-137D-3619-B482-1FB98C162FDA> /System/Library/PrivateFrameworks/AppleMSG.framework/Versions/A/AppleMSG
+       0x24ba9d000 -        0x24bb15c0f  com.apple.ArgumentParserInternal (1.0 - 1.20.2) <21AFBFE5-BF3F-34B3-9CFB-C87D2C3CB63D> /System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal
+       0x24c4aa000 -        0x24c4bbb9f  com.apple.AtomicsInternal (1.1.0 - 5027.0.64) <3B48B13C-EC92-3B98-A685-E7AF32FD42F3> /System/Library/PrivateFrameworks/AtomicsInternal.framework/Versions/A/AtomicsInternal
+       0x24c553000 -        0x24c570fef  com.apple.imgaudio.AudioAnalytics (1.0 - 1) <B01007F1-B7AF-3FFF-BDE2-8DF9913CCC84> /System/Library/PrivateFrameworks/AudioAnalytics.framework/Versions/A/AudioAnalytics
+       0x24ce7c000 -        0x24cecc7a7  com.apple.BackBoardHIDEventFoundation (1.0 - 1) <E43C4333-66A6-3453-84F6-B2EEFCFFEDD2> /System/Library/PrivateFrameworks/BackBoardHIDEventFoundation.framework/Versions/A/BackBoardHIDEventFoundation
+       0x24cecd000 -        0x24cf1878f  com.apple.BackBoardHIDTouchEventProcessor (1.0 - 1) <CAB22CCA-C972-3E18-B0D5-5923BDDC9A55> /System/Library/PrivateFrameworks/BackBoardHIDTouchEventProcessor.framework/Versions/A/BackBoardHIDTouchEventProcessor
+       0x24cfc3000 -        0x24cfd6933  com.apple.biome.BiomeDSL (1.0 - 250.0.0.3) <F8DCC3F9-5846-35F6-BEF1-FBDDBFC389B1> /System/Library/PrivateFrameworks/BiomeDSL.framework/Versions/A/BiomeDSL
+       0x24cfd7000 -        0x24cfdc63b  com.apple.biome.BiomeSync (1.0 - 250.0.0.3) <FE07B092-2187-38FC-A475-D904C6A2A45D> /System/Library/PrivateFrameworks/BiomeSync.framework/Versions/A/BiomeSync
+       0x24d6dc000 -        0x24d6dcf2f  libobjcMsgSend17.dylib (973.1) <07B4CF85-251B-301B-832B-20B315A59E19> /usr/lib/objc/libobjcMsgSend17.dylib
+       0x24dae0000 -        0x24e33862f  com.apple.BiomeLibrary (436.6) <0042911B-273E-30D9-B87D-8F143EF1EBE6> /System/Library/PrivateFrameworks/BiomeLibrary.framework/Versions/A/BiomeLibrary
+       0x24ec60000 -        0x24ecaf877  com.apple.CampoServices (1.0 - 1) <77B24CC0-F1F9-373A-965E-9A6B8A841FF4> /System/Library/PrivateFrameworks/CampoServices.framework/Versions/A/CampoServices
+       0x24f2fb000 -        0x24f3d4957  com.apple.biome.CascadeSets (1.0 - 250.0.0.3) <A0246CBA-8AEE-3A2A-9932-804EE71D5290> /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/CascadeSets
+       0x2513fc000 -        0x25154d2c3  com.apple.CollectionsInternal (1.2.0 - 5027.0.64) <42FFA870-2B08-331F-9B93-8D67E4A9AA1E> /System/Library/PrivateFrameworks/CollectionsInternal.framework/Versions/A/CollectionsInternal
+       0x25154e000 -        0x251569f53  com.apple.CollectionViewCore (1.0 - 1) <9F68669B-3B6D-3245-B298-7E63B89CF15F> /System/Library/PrivateFrameworks/CollectionViewCore.framework/Versions/A/CollectionViewCore
+       0x2518e2000 -        0x2518ef7a7  com.apple.ConnectedMode (1.0 - 1) <D390876B-3179-3BEC-9CF0-C8F57CCB3B76> /System/Library/PrivateFrameworks/ConnectedMode.framework/Versions/A/ConnectedMode
+       0x2537e2000 -        0x25388b4d3  com.apple.audio.coreaudio.Stravinsky (1.0 - 1) <67AD707F-E715-3FDE-9616-ACCA9B9D626D> /System/Library/PrivateFrameworks/CoreAudioOrchestration.framework/Versions/A/CoreAudioOrchestration
+       0x2556dc000 -        0x2556dcf2f  libobjcMsgSend18.dylib (973.1) <43E575B7-04DB-3999-A633-1A3B638BA6E3> /usr/lib/objc/libobjcMsgSend18.dylib
+       0x25bf68000 -        0x25bf8ffbf  com.apple.CoreUtilsExtras (1.0 - 1) <08DEEAD3-26E2-3F5F-AC0E-3B32774D95EA> /System/Library/PrivateFrameworks/CoreUtilsExtras.framework/Versions/A/CoreUtilsExtras
+       0x25cab5000 -        0x25cd1d497  com.apple.DesignLibrary (8.0.84.1.403 - 8.0.84.1.403) <4DCA3BC0-8A31-3E48-A3E1-AF7F6D4C57B6> /System/Library/PrivateFrameworks/DesignLibrary.framework/Versions/A/DesignLibrary
+       0x25d182000 -        0x25d196f4b  com.apple.DeviceRecovery (1.0 - 1) <1A71D6DD-CAEC-393C-A79A-8CB6FB1A7E6E> /System/Library/PrivateFrameworks/DeviceRecovery.framework/Versions/A/DeviceRecovery
+       0x25d6dc000 -        0x25d6dcf2f  libobjcMsgSend19.dylib (973.1) <736F4D85-76F7-3B28-8D87-C07E8F7A0EF4> /usr/lib/objc/libobjcMsgSend19.dylib
+       0x2639b2000 -        0x263ac0a3f  libXTFontStaticRegistryData.dylib (351) <5EB06DF3-EA80-3B1A-9EE4-87170C7D2EC9> /System/Library/PrivateFrameworks/FontServices.framework/libXTFontStaticRegistryData.dylib
+       0x263ac1000 -        0x263ac3baf  com.apple.FontServices (1.0 - 1) <1095A112-9900-3801-AE96-12DDB7CBE5EC> /System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices
+       0x263ac5000 -        0x263b016b7  com.apple.FramePacing (1.0 - 1) <7E7531CC-3812-331E-BC31-4FD430AC45DA> /System/Library/PrivateFrameworks/FramePacing.framework/Versions/A/FramePacing
+       0x263b53000 -        0x263bef433  com.apple.FrontBoard (1153 - 1153) <DF0D2978-301F-3CE9-884E-B18C18C5D241> /System/Library/PrivateFrameworks/FrontBoard.framework/Versions/A/FrontBoard
+       0x2656dc000 -        0x2656dcf2f  libobjcMsgSend20.dylib (973.1) <74E67C8B-6BCA-3184-A18E-A97F370052C6> /usr/lib/objc/libobjcMsgSend20.dylib
+       0x267bbc000 -        0x2680fe7b7  com.apple.Gestures (9127.0.84 - 9127.0.84) <722C0EA0-8210-3433-8D57-B9092BE776E2> /System/Library/PrivateFrameworks/Gestures.framework/Versions/A/Gestures
+       0x268f86000 -        0x268f8bfb7  libGPUCompilerUtils.dylib (32023.921.5) <FFFE6EBE-FB56-3144-9F59-E6ECCA97D0C2> /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib
+       0x268f8c000 -        0x268fcc6ff  libllvm-flatbuffers.dylib (32023.921.5) <613BEB0E-CB65-30BB-AF95-50F06C817D39> /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib
+       0x26d6dc000 -        0x26d6dcf2f  libobjcMsgSend21.dylib (973.1) <CC0D732F-98E7-3888-9E15-70984DA2FB04> /usr/lib/objc/libobjcMsgSend21.dylib
+       0x275578000 -        0x27562c5af  com.apple.cocoa.IconRendering (1.0 - 120) <6221375F-F35E-347F-8DEE-E55161CFD553> /System/Library/PrivateFrameworks/IconRendering.framework/Versions/A/IconRendering
+       0x2756dc000 -        0x2756dcf2f  libobjcMsgSend22.dylib (973.1) <85A60286-5DE3-32BA-B18C-2A498B065C88> /usr/lib/objc/libobjcMsgSend22.dylib
+       0x276b67000 -        0x276c5a00f  com.apple.InstalledContentLibrary (1.0 - 1.0) <271E80B3-4E8C-3652-9B73-EF9CBEF8D7F7> /System/Library/PrivateFrameworks/InstalledContentLibrary.framework/Versions/A/InstalledContentLibrary
+       0x27b9c2000 -        0x27c2554bf  com.apple.IntelligencePlatformLibrary (436.6) <9431DC2E-DC4F-3A48-BEE1-4BACF5B13FEE> /System/Library/PrivateFrameworks/IntelligencePlatformLibrary.framework/Versions/A/IntelligencePlatformLibrary
+       0x27c3fb000 -        0x27c45d59f  com.apple.IO80211 (1.0 - 1) <3EB85A15-3E58-3885-9475-F59C6EBDC465> /System/Library/PrivateFrameworks/IO80211.framework/Versions/A/IO80211
+       0x27c4e0000 -        0x27c512c53  com.apple.audio.CoreAudio.IsolatedCoreAudioClient (1.0 - 1) <B7AEA59A-FFE9-31EE-9CD6-9608F8F469A1> /System/Library/PrivateFrameworks/IsolatedCoreAudioClient.framework/Versions/A/IsolatedCoreAudioClient
+       0x27d6dc000 -        0x27d6dcf2f  libobjcMsgSend23.dylib (973.1) <5452A0D2-6B19-39BE-ADDD-80B7BCDE3A98> /usr/lib/objc/libobjcMsgSend23.dylib
+       0x282122000 -        0x28217ebb7  com.apple.MessageSecurity (1.0 - 341.0.17) <030ECE37-158D-3E06-89F2-9D3CC3A18D39> /System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity
+       0x28283d000 -        0x282efa107  com.apple.MIL (3600.16 - 3600.16.1) <C53AA54F-53DF-30A7-A411-1D4EB634EA5D> /System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL
+       0x285482000 -        0x28548d32b  com.apple.gpusw.MTL3On4 (1.0 - 1) <5738514A-41DE-3AEB-A3FE-767D60C8B457> /System/Library/PrivateFrameworks/MTL3On4.framework/Versions/A/MTL3On4
+       0x2856dc000 -        0x2856dcf2f  libobjcMsgSend24.dylib (973.1) <94BBF2D6-722B-350D-8557-4D25A8E8D53A> /usr/lib/objc/libobjcMsgSend24.dylib
+       0x28c2b1000 -        0x28c2baf6b  com.apple.sear.NSPredicateSecurityPolicy (1.0 - 1) <031A156F-8BB6-36B2-96D2-4CCFF1D3174C> /System/Library/PrivateFrameworks/NSPredicateSecurityPolicy.framework/Versions/A/NSPredicateSecurityPolicy
+       0x28d662000 -        0x28d68d067  com.apple.OSEligibility (446.1.3) <B05AB25F-83C0-3574-B5F3-A4E373624E77> /System/Library/PrivateFrameworks/OSEligibility.framework/Versions/A/OSEligibility
+       0x28d6dc000 -        0x28d6dcf2f  libobjcMsgSend25.dylib (973.1) <35481387-5A8E-3AE4-86A6-94CEB3CC8726> /usr/lib/objc/libobjcMsgSend25.dylib
+       0x29e632000 -        0x29e68a357  com.apple.ParsingInternal (0.0.1 - 5027.0.64) <408A4BEF-67E6-3328-8017-54F85C8B6C74> /System/Library/PrivateFrameworks/ParsingInternal.framework/Versions/A/ParsingInternal
+       0x2a11a6000 -        0x2a11b93af  com.apple.accessibility.PhotosensitivityProcessing (1.0 - 1) <5378D4F0-1832-3522-8FE3-25D775DF12BA> /System/Library/PrivateFrameworks/PhotosensitivityProcessing.framework/Versions/A/PhotosensitivityProcessing
+       0x2a2880000 -        0x2a28ff00f  com.apple.PoirotSchematizer (1.0 - 1) <8F63B1C9-E53A-3D4F-8B12-665FCF11937E> /System/Library/PrivateFrameworks/PoirotSchematizer.framework/Versions/A/PoirotSchematizer
+       0x2a2900000 -        0x2a293cabf  com.apple.PoirotSQLite (1.0 - 1) <C14FEE63-4DFB-3C71-BB15-892F2BFEEF7B> /System/Library/PrivateFrameworks/PoirotSQLite.framework/Versions/A/PoirotSQLite
+       0x2a293d000 -        0x2a29706e7  com.apple.PoirotUDFs (1.0 - 1) <B0AA646F-EDC3-3B2E-B85E-56C9BCFB77D2> /System/Library/PrivateFrameworks/PoirotUDFs.framework/Versions/A/PoirotUDFs
+       0x2a431f000 -        0x2a447d29b  com.apple.ProDisplayLibrary (11.0.21 - 11.0.21) <A1059C52-147F-3275-BE00-CA7CA60D4980> /System/Library/PrivateFrameworks/ProDisplayLibrary.framework/Versions/A/ProDisplayLibrary
+       0x2a4fed000 -        0x2a4ff5023  com.apple.ReflectionInternal (1.0.0 - 5027.0.64) <84A8F5C2-03F0-378B-BDA5-7670124DCA98> /System/Library/PrivateFrameworks/ReflectionInternal.framework/Versions/A/ReflectionInternal
+       0x2a56dc000 -        0x2a56dcf2f  libobjcMsgSend26.dylib (973.1) <9E0C8664-E7F4-39D1-AAFC-BD92B255E4E8> /usr/lib/objc/libobjcMsgSend26.dylib
+       0x2a65c9000 -        0x2a65dc3c7  com.apple.RuntimeInternal (1.0.0 - 5027.0.64) <4E29AB5B-73BC-35D0-942E-066A3B19ABC6> /System/Library/PrivateFrameworks/RuntimeInternal.framework/Versions/A/RuntimeInternal
+       0x2a680e000 -        0x2a683fb0f  com.apple.SceneHosting (1.0 - 38) <552482D3-6A87-36D9-825B-E21BB74B7C12> /System/Library/PrivateFrameworks/SceneHosting.framework/Versions/A/SceneHosting
+       0x2a92fa000 -        0x2a937f82f  com.apple.SFSymbolsFramework (1 - 204) <DAA58AE8-75E4-3325-9A85-483834C26FD0> /System/Library/PrivateFrameworks/SFSymbols.framework/Versions/A/SFSymbols
+       0x2a9a5e000 -        0x2a9ad221f  com.apple.SILManager (67.13 - 67.13) <42D7A7C9-BB41-3A05-BD71-72D9809D1002> /System/Library/PrivateFrameworks/SILManager.framework/Versions/A/SILManager
+       0x2ad6dc000 -        0x2ad6dcf2f  libobjcMsgSend27.dylib (973.1) <FD424935-55A9-3650-955A-EED3441A1D19> /usr/lib/objc/libobjcMsgSend27.dylib
+       0x2b56dc000 -        0x2b56dcf2f  libobjcMsgSend28.dylib (973.1) <09BA7B97-7DF7-3C7F-932A-B6847662FC49> /usr/lib/objc/libobjcMsgSend28.dylib
+       0x2b673e000 -        0x2b676dcbf  com.apple.security.SwiftASN1Internal (1.0 - 1) <D96B3E7B-6235-3989-ACCF-1B77C7BD3295> /System/Library/PrivateFrameworks/SwiftASN1Internal.framework/Versions/A/SwiftASN1Internal
+       0x2b9fe7000 -        0x2ba03776f  com.apple.tightbeam (1.0 - 631.0.5) <1B7DA405-96F3-3EFA-9653-3DE645E0E097> /System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam
+       0x2bc7cc000 -        0x2bc91de07  com.apple.UIIntelligenceSupport (1.0 - 1) <A77662A1-2C1A-390F-87A0-6773EBE93B4D> /System/Library/PrivateFrameworks/UIIntelligenceSupport.framework/Versions/A/UIIntelligenceSupport
+       0x2bd499000 -        0x2bd49ae95  com.apple.UpdateCycle (1 - 1) <EA84C9B9-D270-3FBC-A530-8B1CAA54C793> /System/Library/PrivateFrameworks/UpdateCycle.framework/Versions/A/UpdateCycle
+       0x2bd6dc000 -        0x2bd6dcf2f  libobjcMsgSend29.dylib (973.1) <36D5BA3F-2139-30B0-8558-556764BE9813> /usr/lib/objc/libobjcMsgSend29.dylib
+       0x2c0165000 -        0x2c01660ff  com.apple.VideoToolboxParavirtualizationSupport (71.0.14 - 71.0.14) <310A3A22-A78C-3557-8CCE-A975490C1D02> /System/Library/PrivateFrameworks/VideoToolboxParavirtualizationSupport.framework/Versions/A/VideoToolboxParavirtualizationSupport
+       0x2c2371000 -        0x2c237dcc7  com.apple.wallpaper.services (1.0 - 313.0.4.401) <B80A351E-71D4-3CAF-A77C-C6B7184955C3> /System/Library/PrivateFrameworks/WallpaperServices.framework/Versions/A/WallpaperServices
+       0x2c34b9000 -        0x2c34d2b63  com.apple.WindowManagement (1.0 - 462.0.8.402) <CAD7E669-DFF8-3CA2-BCA4-8EB1BFC0BEBA> /System/Library/PrivateFrameworks/WindowManagement.framework/Versions/A/WindowManagement
+       0x2c48c4000 -        0x2c48cd0af  com.apple.WritingTools (1.0 - 1) <B5F889EA-17A5-3178-9A6D-36A49D375670> /System/Library/PrivateFrameworks/WritingTools.framework/Versions/A/WritingTools
+       0x2c56dc000 -        0x2c56dcf2f  libobjcMsgSend30.dylib (973.1) <9F05564A-9D12-372C-98FC-E9F0E6BE4F04> /usr/lib/objc/libobjcMsgSend30.dylib
+       0x2c878f000 -        0x2c87cee13  com.apple.UIKit.FocusEngine (9127.0.84.1.406) <27F5B0B6-70D5-37C2-8E80-DCD1AE7521A3> /System/Library/SubFrameworks/FocusEngine.framework/Versions/A/FocusEngine
+       0x2c8b45000 -        0x2c8b47a93  com.apple.UIUtilities (9127.0.84.1.406) <02039315-C8E7-30A8-88F0-7CFC8061EF1C> /System/Library/SubFrameworks/UIUtilities.framework/Versions/A/UIUtilities
+       0x2c8c3d000 -        0x2c8cd7033  libAppleArchive.dylib (469) <D62616FF-0C2C-343D-AD67-0FDEEFCF52B9> /usr/lib/libAppleArchive.dylib
+       0x2c937b000 -        0x2c937d3df  libAXSafeCategoryBundle.dylib (3240.0.1.2) <A81F7552-FA1C-3482-8855-99541AE06FB4> /usr/lib/libAXSafeCategoryBundle.dylib
+       0x2c93c7000 -        0x2c93d100b  libCoreEntitlements.dylib (94) <8F204F37-23D4-3AAB-AD38-57B3D8CB73EC> /usr/lib/libCoreEntitlements.dylib
+       0x2c952a000 -        0x2c963c26f  libcrypto.46.dylib (111.0.5) <E2D5A8B9-C4E6-38A5-91F5-450D4A4152FD> /usr/lib/libcrypto.46.dylib
+       0x2c98d6000 -        0x2c98f0aff  libhvf.dylib (14) <EB152559-8134-3C36-AB2F-446A5A909BD1> /usr/lib/libhvf.dylib
+       0x2ca3ef000 -        0x2ca3f52bb  libReverseProxyDevice.dylib (114) <9227B01D-28CA-380B-B95A-8C1B10AEAC73> /usr/lib/libReverseProxyDevice.dylib
+       0x2ca3f6000 -        0x2ca3fcfe5  libRosetta.dylib (385) <E359944B-D230-33F9-A04E-0C3B17C3326E> /usr/lib/libRosetta.dylib
+       0x2ca484000 -        0x2ca48435f  libSpatial.dylib (113) <45A9B39D-7744-358C-9C56-6197615D7C9C> /usr/lib/libSpatial.dylib
+       0x2ca4e1000 -        0x2ca51800f  libssl.48.dylib (111.0.5) <563A2AF9-97E5-3D1E-80B8-954B9DC97E59> /usr/lib/libssl.48.dylib
+       0x2ca552000 -        0x2ca58a007  libswiftPrespecialized.dylib (0) <6B5CC7BC-073A-3B54-B913-1C7857DD14EE> /usr/lib/libswiftPrespecialized.dylib
+       0x2ca5d7000 -        0x2ca5dfad3  libTLE.dylib (94) <6968082F-CBF6-356D-9B29-82B9FEC2FC2D> /usr/lib/libTLE.dylib
+       0x2ca858000 -        0x2ca858669  libswift_Builtin_float.dylib (6.4.0.31.5) <9CB6F7D2-F14F-3C51-9E30-EDCB674B970E> /usr/lib/swift/libswift_Builtin_float.dylib
+       0x2ca859000 -        0x2ca8e59c7  libswift_Concurrency.dylib (6.4.0 - 6.4.0.31.5) <F2F652DD-14B0-35E2-BC9D-47FE153D579E> /usr/lib/swift/libswift_Concurrency.dylib
+       0x2ca8e6000 -        0x2ca8e8ab3  libswift_DarwinFoundation1.dylib (428.0.10) <8C802776-95AE-3ED7-BF1C-D9EB9A7DB358> /usr/lib/swift/libswift_DarwinFoundation1.dylib
+       0x2ca8e9000 -        0x2ca8e9d2b  libswift_DarwinFoundation2.dylib (428.0.10) <A659D9FC-0554-33A6-9F7A-479B268F8993> /usr/lib/swift/libswift_DarwinFoundation2.dylib
+       0x2ca8ea000 -        0x2ca8ea79f  libswift_DarwinFoundation3.dylib (428.0.10) <48A04494-256B-3CE1-88A6-79E4B8E9E7B8> /usr/lib/swift/libswift_DarwinFoundation3.dylib
+       0x2ca8ed000 -        0x2ca9858b7  libswift_RegexParser.dylib (6.4.0 - 6.4.0.31.5) <1E7009E2-B2B6-3A40-99BC-4C2D9DF18C76> /usr/lib/swift/libswift_RegexParser.dylib
+       0x2ca988000 -        0x2caa164ef  libswift_StringProcessing.dylib (6.4.0 - 6.4.0.31.5) <DA701840-2499-3238-AF4F-4AD3C96C6C55> /usr/lib/swift/libswift_StringProcessing.dylib
+       0x2caa79000 -        0x2caa8a837  libswiftDistributed.dylib (6.4.0 - 6.4.0.31.5) <E5CE2297-9720-3FC8-BD0E-647F8C4F6AF0> /usr/lib/swift/libswiftDistributed.dylib
+       0x2caa9f000 -        0x2caab812f  libswiftObservation.dylib (6.4.0 - 6.4.0.31.5) <01EDB949-A7D9-361F-812D-4C21E3F6537E> /usr/lib/swift/libswiftObservation.dylib
+       0x2caac4000 -        0x2caace427  libswiftRegexBuilder.dylib (6.4.0 - 6.4.0.31.5) <C15CF9E4-1D44-3567-A47E-07340F9F95A7> /usr/lib/swift/libswiftRegexBuilder.dylib
+       0x2cabcc000 -        0x2cac443cf  libswiftSpatial.dylib (113) <FC98D4C5-82DF-358D-AB9B-4F2E817E18A6> /usr/lib/swift/libswiftSpatial.dylib
+       0x2cac48000 -        0x2cac5af0f  libswiftSynchronization.dylib (6.4.0 - 6.4.0.31.5) <523DD911-05CA-39CE-A98A-27EAB3BA63A4> /usr/lib/swift/libswiftSynchronization.dylib
+       0x2cac5b000 -        0x2cac5b3d3  libswiftsys_time.dylib (428.0.10) <2DB1546A-7CBD-3728-9681-9E475889350E> /usr/lib/swift/libswiftsys_time.dylib
+       0x2cac5c000 -        0x2cac79ea7  libswiftSystem.dylib (5027.0.67) <8131BBA8-DF06-3EA3-97AE-E7A0646F18BB> /usr/lib/swift/libswiftSystem.dylib
+       0x2cade5000 -        0x2cade875b  libsystem_darwindirectory.dylib (129.0.1) <61264923-2AA5-3658-B8C4-550C71E9D4B3> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x2cade9000 -        0x2cadf3d9b  libsystem_eligibility.dylib (446.1.3) <EDDE8E9C-A2CF-3931-BBB3-321CB852EB30> /usr/lib/system/libsystem_eligibility.dylib
+       0x2cadf4000 -        0x2cadfd42b  libsystem_sanitizers.dylib (32) <7138ED99-7AA0-34EA-B35B-20EF6ADB1EED> /usr/lib/system/libsystem_sanitizers.dylib
+       0x2cadfe000 -        0x2cadfea13  libsystem_trial.dylib (511) <6AE48824-EC44-3A8C-B501-BE57DBE892E7> /usr/lib/system/libsystem_trial.dylib
+       0x2cd6dc000 -        0x2cd6dcf2f  libobjcMsgSend31.dylib (973.1) <0985E20F-78C3-3466-A2B2-DBB95F7104A3> /usr/lib/objc/libobjcMsgSend31.dylib
+       0x2d56dc000 -        0x2d56dcf2f  libobjcMsgSend32.dylib (973.1) <0D309D58-D576-3E5D-AD4B-6D55AB491702> /usr/lib/objc/libobjcMsgSend32.dylib
+       0x2dd6dc000 -        0x2dd6dcf2f  libobjcMsgSend33.dylib (973.1) <346E0484-48FA-369B-8A64-93B5F5341CFE> /usr/lib/objc/libobjcMsgSend33.dylib
+       0x2e56dc000 -        0x2e56dcf2f  libobjcMsgSend34.dylib (973.1) <6A31F809-BCBE-3E01-A367-E91FDACCE324> /usr/lib/objc/libobjcMsgSend34.dylib

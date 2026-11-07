@@ -1,0 +1,6 @@
+bf16test.cpp (mul_mat 2560 x 512 bf16 on the ggml CPU backend, 4 threads; vs a double reference):
+  GGML_BF16_NEON=0  max |diff| 2.38e-07  292 / 252 us per mul_mat
+  GGML_BF16_NEON=1  max |diff| 9.30e-07  68 / 49 us
+  GGML_BF16_NEON=2  max |diff| 3.18e-07  74 us
+barrier.cpp (chain of 4000 tiny ADD nodes, persistent threadpool; ran while a model run held the CPU - indicative):
+  ne 2560: 0.30 us/node 1 thread, 0.45 us/node 4 threads

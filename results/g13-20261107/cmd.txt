@@ -1,0 +1,1 @@
+build: cc -std=c11 -O2 -mcpu=native -ffp-contract=off iqbench.c -Illama.cpp/ggml/include -Iresearch/repos/colibri/c -Lllama.cpp/build/bin -lggml -lggml-base -lggml-cpu -Wl,-rpath,$PWD/llama.cpp/build/bin; run under ./heavy.sh (twice)
