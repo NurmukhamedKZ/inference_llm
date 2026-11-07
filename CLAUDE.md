@@ -71,6 +71,7 @@ MTP-голова скачана (2026-11-06): `models/MTP/mtp-Qwen3.8-Flash-Next
 | `gguf_layout.py` | раскладка тензоров по заголовкам GGUF, работает и на обрезанных файлах |
 | `heavy.sh` | общая блокировка тяжёлых запусков для параллельных кодеров: `./heavy.sh <команда…>`; `bench_*.sh` берут её сами; `--selftest` |
 | `worktree.sh` | worktree кодера с симлинками на модель и большие данные: `./worktree.sh task/<…> [--fork]`, `./worktree.sh --rm task/<…>` |
+| `wingit.sh` | обмен ветками с Windows-кодером: `./wingit.sh push|pull task/<…>` (`docs/agents/workflow.md`, «Windows-кодер») |
 | `results/` | логи замеров (создаётся скриптами) |
 | `sources/` | чужое решение хакатона (стриминг NF4-весов на T4 для QLoRA) — только читать, не править; разбор идей в `IMPROVEMENTS.md`, раздел S |
 
