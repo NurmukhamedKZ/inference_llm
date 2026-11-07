@@ -1,0 +1,1 @@
+STOPPED 12:55:47: main asked for other modes (without --rs-view --tpool 50); numbers invalid

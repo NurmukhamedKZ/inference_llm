@@ -1,0 +1,39 @@
+date: 2026-11-07 11:14:03 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 --ecores-no-mmid hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 --ecores-no-mmid
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork c68618a25 1 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 11:14:04
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.1 620M   WindowServer    
+  48166  6.8  353M-  2.1.319         
+  80240  6.2  4192K+ top             
+  31550  6.2  15M    NeptuneOneWallpa
+  0      5.5  20M    kernel_task     
+  34491  3.5  231M   VTDecoderXPCServ
+  668    2.9  106M   Finder          
+  99896  1.1  407M   2.1.319         
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 20% of a core (2.1.319 7, NeptuneOneWallpa 6, VTDecoderXPCServ 4, Finder 3, 2.1.319 1)
+background after: 11:18:36
+  gpu util: 13%
+  memory: System-wide memory free percentage: 71%
+  swap: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.5  620M   WindowServer    
+  87056  6.1  4192K+ top             
+  31550  6.0  15M-   NeptuneOneWallpa
+  0      5.1  20M    kernel_task     
+  34491  3.6  230M+  VTDecoderXPCServ
+  99691  1.9  344M   cmux            
+  64217  1.2  99M+   Activity Monitor
+  724    1.1  27M    sharingd        
+  system (not in the sum): WindowServer 10, kernel_task 5
+  foreign CPU: 14% of a core (NeptuneOneWallpa 6, VTDecoderXPCServ 4, cmux 2, Activity Monitor 1, sharingd 1)

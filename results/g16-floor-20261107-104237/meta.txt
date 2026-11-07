@@ -1,0 +1,34 @@
+lock: waited 0 s
+fork: c68618a25 + working tree
+background before: 10:42:38
+  gpu util: 0%
+  memory: System-wide memory free percentage: 77%
+  swap: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.8 569M   WindowServer    
+  2016   6.9  110M-  caveman-proxy   
+  504    6.8  44M    syspolicyd      
+  70729  5.9  4176K+ top             
+  48166  5.0  365M-  2.1.319         
+  0      3.7  20M-   kernel_task     
+  99691  2.5  433M-  cmux            
+  64217  2.2  99M-   Activity Monitor
+  system (not in the sum): WindowServer 11, kernel_task 4
+  foreign CPU: 23% of a core (caveman-proxy 7, syspolicyd 7, 2.1.319 5, cmux 2, Activity Monitor 2)
+swap before: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+background after: 11:10:14
+  gpu util: 13%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.2  620M   WindowServer    
+  31550  6.9  14M    NeptuneOneWallpa
+  75260  6.6  4176K+ top             
+  0      4.8  20M    kernel_task     
+  34491  3.3  231M   VTDecoderXPCServ
+  706    2.7  39M+   corespotlightd  
+  64217  2.3  99M-   Activity Monitor
+  99896  1.0  407M   2.1.319         
+  system (not in the sum): WindowServer 9, kernel_task 5
+  foreign CPU: 16% of a core (NeptuneOneWallpa 7, VTDecoderXPCServ 3, corespotlightd 3, Activity Monitor 2, 2.1.319 1)
+swap after: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)

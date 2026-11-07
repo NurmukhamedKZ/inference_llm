@@ -1,0 +1,39 @@
+date: 2026-11-07 12:59:35 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch
+lock: waited 213 s, held by: pid 62927, since 2026-11-07 12:55:44, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch --offload-core hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --offload-core --prefill-ctx --gen-ubatch 512
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork f06de55d2 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2552.81M  free = 1543.19M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 12:59:37
+  gpu util: 1%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 4096.00M  used = 2552.81M  free = 1543.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  14.4 445M+  cmux            
+  70285  6.2  4160K+ top             
+  418    4.6  570M+  WindowServer    
+  0      2.6  21M    kernel_task     
+  99896  1.2  527M   2.1.319         
+  2871   1.2  356M-  2.1.319         
+  64217  0.8  85M+   Activity Monitor
+  668    0.8  106M   Finder          
+  system (not in the sum): WindowServer 5, kernel_task 3
+  foreign CPU: 18% of a core (cmux 14, 2.1.319 1, 2.1.319 1, Activity Monitor 1, Finder 1)
+background after: 13:04:21
+  gpu util: 0%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 4096.00M  used = 2552.81M  free = 1543.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  53451  7.9  3200K- sysmond         
+  2871   7.1  338M+  2.1.319         
+  77804  6.2  4160K+ top             
+  64217  5.3  84M+   Activity Monitor
+  0      2.8  21M    kernel_task     
+  418    2.3  524M   WindowServer    
+  99691  2.1  439M   cmux            
+  485    2.1  19M+   airportd        
+  system (not in the sum): kernel_task 3, WindowServer 2
+  foreign CPU: 25% of a core (sysmond 8, 2.1.319 7, Activity Monitor 5, cmux 2, airportd 2)

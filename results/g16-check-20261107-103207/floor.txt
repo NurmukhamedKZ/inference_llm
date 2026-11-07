@@ -1,0 +1,4 @@
+floor-base-103551 median 113.5 p10 112.1 p90 115.3
+floor-ec2-103721 median 100.8 p10 99.8 p90 105.7
+floor-base-103849 median 112.9 p10 112.2 p90 114.9
+floor-ec2-104018 median 100.6 p10 99.8 p90 101.8

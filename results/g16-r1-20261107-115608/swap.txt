@@ -1,0 +1,4 @@
+base start 11:56:09 swap 1920.06M swapouts 12829840.
+ec4 start 11:57:47 swap 2734.81M swapouts 12881984.
+ec4m start 12:00:23 swap 2832.81M swapouts 12891328.
+end 12:03:01 swap 2792.81M swapouts 12891328.

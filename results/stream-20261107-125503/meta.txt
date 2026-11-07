@@ -1,0 +1,24 @@
+date: 2026-11-07 12:55:03 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork f06de55d2 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2592.81M  free = 1503.19M  (encrypted)
+memory: System-wide memory free percentage: 80%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 12:55:04
+  gpu util: 7%
+  memory: System-wide memory free percentage: 80%
+  swap: total = 4096.00M  used = 2592.81M  free = 1503.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    20.4 570M   WindowServer    
+  2871   7.6  424M+  2.1.319         
+  99896  7.1  463M-  2.1.319         
+  61534  6.9  4160K+ top             
+  99691  5.9  450M-  cmux            
+  0      5.8  21M    kernel_task     
+  48166  4.4  436M-  2.1.319         
+  668    2.7  106M   Finder          
+  system (not in the sum): WindowServer 20, kernel_task 6
+  foreign CPU: 28% of a core (2.1.319 8, 2.1.319 7, cmux 6, 2.1.319 4, Finder 3)

@@ -1,0 +1,35 @@
+lock: waited 0 s
+fork: c68618a25 + working tree
+background before: 11:19:11
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  14.9 344M   cmux            
+  418    10.6 620M   WindowServer    
+  48166  9.0  361M-  2.1.319         
+  87267  6.8  4208K+ top             
+  31550  6.7  15M-   NeptuneOneWallpa
+  0      5.8  20M+   kernel_task     
+  2016   4.9  113M+  caveman-proxy   
+  34491  3.6  231M+  VTDecoderXPCServ
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 39% of a core (cmux 15, 2.1.319 9, NeptuneOneWallpa 7, caveman-proxy 5, VTDecoderXPCServ 4)
+dirty: before: foreign CPU 39% of a core > 30% (cmux 15, 2.1.319 9, NeptuneOneWallpa 7, caveman-proxy 5, VTDecoderXPCServ 4)
+swap before: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+background after: 11:37:25
+  gpu util: 1%
+  memory: System-wide memory free percentage: 77%
+  swap: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  90721  6.3  4208K+ top             
+  0      2.2  20M    kernel_task     
+  99691  2.0  427M   cmux            
+  418    1.7  538M   WindowServer    
+  553    1.0  35M    com.apple.Driver
+  64217  0.9  100M   Activity Monitor
+  485    0.8  19M+   airportd        
+  48166  0.7  333M   2.1.319         
+  system (not in the sum): kernel_task 2, WindowServer 2
+  foreign CPU: 5% of a core (cmux 2, com.apple.Driver 1, Activity Monitor 1, airportd 1, 2.1.319 1)
+swap after: total = 3072.00M  used = 1767.06M  free = 1304.94M  (encrypted)

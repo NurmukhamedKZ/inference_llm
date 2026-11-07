@@ -1,0 +1,36 @@
+date: 2026-11-07 09:46:01 +0500
+lock: waited 0 s
+binary: build/pe_bench (d33d1936ec03), libggml-cpu from llama.cpp/build/bin (c68618a25)
+power: Now drawing from 'AC Power'
+swap: total = 3072.00M  used = 1764.88M  free = 1307.12M  (encrypted)
+background before: 09:46:03
+  gpu util: 4%
+  memory: System-wide memory free percentage: 81%
+  swap: total = 3072.00M  used = 1764.88M  free = 1307.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.4  574M   WindowServer    
+  54737  5.5  4176K+ top             
+  48166  5.0  368M+  2.1.319         
+  0      3.9  20M-   kernel_task     
+  2016   2.9  112M+  caveman-proxy   
+  99691  2.9  439M-  cmux            
+  668    2.3  106M   Finder          
+  553    1.3  35M+   com.apple.Driver
+  system (not in the sum): WindowServer 9, kernel_task 4
+  foreign CPU: 14% of a core (2.1.319 5, caveman-proxy 3, cmux 3, Finder 2, com.apple.Driver 1)
+swap after: total = 3072.00M  used = 1756.88M  free = 1315.12M  (encrypted)
+background after: 10:26:47
+  gpu util: 0%
+  memory: System-wide memory free percentage: 83%
+  swap: total = 3072.00M  used = 1756.88M  free = 1315.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  61528  6.9  4160K+ top             
+  0      2.7  20M    kernel_task     
+  418    1.8  561M   WindowServer    
+  99691  1.0  430M   cmux            
+  64217  1.0  99M-   Activity Monitor
+  48166  0.7  250M   2.1.319         
+  99896  0.5  400M   2.1.319         
+  468    0.2  2992K  clocksyncd      
+  system (not in the sum): kernel_task 3, WindowServer 2
+  foreign CPU: 3% of a core (cmux 1, Activity Monitor 1, 2.1.319 1, 2.1.319 0, clocksyncd 0)

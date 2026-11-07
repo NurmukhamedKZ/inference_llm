@@ -1,0 +1,39 @@
+date: 2026-11-07 11:45:24 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 6 --ecores-mmid hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 6 --ecores-mmid
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork c68618a25 1 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1976.06M  free = 1095.94M  (encrypted)
+memory: System-wide memory free percentage: 75%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 11:45:25
+  gpu util: 4%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1976.06M  free = 1095.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.2  584M   WindowServer    
+  93313  6.6  4224K+ top             
+  0      3.3  20M-   kernel_task     
+  48166  3.1  364M   2.1.319         
+  99691  2.7  442M-  cmux            
+  553    1.4  35M    com.apple.Driver
+  64217  0.7  86M    Activity Monitor
+  99896  0.5  409M   2.1.319         
+  system (not in the sum): WindowServer 9, kernel_task 3
+  foreign CPU: 8% of a core (2.1.319 3, cmux 3, com.apple.Driver 1, Activity Monitor 1, 2.1.319 0)
+background after: 11:50:07
+  gpu util: 13%
+  memory: System-wide memory free percentage: 71%
+  swap: total = 3072.00M  used = 1976.06M  free = 1095.94M  (encrypted)
+  PID    %CPU  MEM    COMMAND         
+  49061  100.4 25M-   duetexpertd     
+  418    11.8  637M+  WindowServer    
+  82058  9.8   16M+   spotlightknowled
+  0      8.1   20M-   kernel_task     
+  53451  6.9   3216K  sysmond         
+  712    6.6   4224K+ top             
+  6889   6.5   6432K+ AppPredictionInt
+  31550  6.0   15M-   NeptuneOneWallpa
+  system (not in the sum): WindowServer 12, kernel_task 8
+  foreign CPU: 130% of a core (duetexpertd 100, spotlightknowled 10, sysmond 7, AppPredictionInt 6, NeptuneOneWallpa 6)

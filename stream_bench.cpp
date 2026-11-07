@@ -66,6 +66,10 @@
 // --bf16-neon (G9, fork): GGML_BF16_NEON=1 - NEON ggml_vec_dot_bf16 instead of the scalar loop.
 // --rs-view (G10, fork): LLAMA_RS_VIEW=1 - a single sequence's DeltaNet state is read in place (a
 //   view of its cache row) instead of a get_rows copy.
+// --ecores N (G16, fork): GGML_ECORES=N - N extra QOS_CLASS_UTILITY threads (E-cores) take row chunks
+//   of the shared-chunk MUL_MAT nodes; outside the graph barriers, results bit-exact.
+//   --ecores-mmid: GGML_ECORES_MMID=1 - also of the one-token MUL_MAT_ID (experts): floor -22% with 6,
+//   but slower in hybrid, where experts come in through page faults (G16 report).
 //
 // Build: clang++ -std=c++17 -O2 -DACCELERATE_NEW_LAPACK stream_bench.cpp -framework Accelerate -Illama.cpp/include -Illama.cpp/ggml/include \
 //   -Lllama.cpp/build/bin -lllama -lggml -lggml-base -Wl,-rpath,$PWD/llama.cpp/build/bin \
@@ -798,6 +802,8 @@ int main(int argc, char ** argv) {
         else if (a == "--step-logits") step_logits_path = next();
         else if (a == "--force") force_path = next();
         else if (a == "--bf16-neon") setenv("GGML_BF16_NEON", "1", 1);  // G9, fork: ggml-cpu/vec.cpp
+        else if (a == "--ecores") setenv("GGML_ECORES", next().c_str(), 1);  // G16, fork: ggml-cpu.c E-core helpers
+        else if (a == "--ecores-mmid") setenv("GGML_ECORES_MMID", "1", 1);  // G16: helpers on the experts too
         else if (a == "--rs-view") setenv("LLAMA_RS_VIEW", "1", 1);  // G10, fork: qwen4exp DeltaNet state read in place
         else if (a == "--tpool") tpool_poll = std::stoi(next());
         else if (a == "--batch") n_batch = std::stoi(next());
