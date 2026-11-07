@@ -1,0 +1,40 @@
+date: 2026-11-07 06:56:53 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --bf16-neon
+lock: waited 13819 s, held by: pid 35465, since 2026-11-07 03:04:08, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch --greedy hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 2 hybrid --pin --no-expert-prefetch --greedy --mtp mtp-head.gguf --draft 1 --verify-pread
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 664cb6500 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1812.88M  free = 1259.12M  (encrypted)
+memory: System-wide memory free percentage: 70%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 06:56:55
+  gpu util: 0%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 3072.00M  used = 1812.88M  free = 1259.12M  (encrypted)
+  PID    %CPU  MEM    COMMAND         
+  99691  106.3 338M+  cmux            
+  88104  89.9  62M+   XProtectRemediat
+  88187  89.3  160M+  XProtectRemediat
+  2481   16.4  578M+  2.1.319         
+  2016   11.3  121M+  caveman-proxy   
+  0      7.6   21M+   kernel_task     
+  88464  6.8   4160K+ top             
+  668    6.8   106M+  Finder          
+  system (not in the sum): kernel_task 8
+  foreign CPU: 320% of a core (cmux 106, XProtectRemediat 90, XProtectRemediat 89, 2.1.319 16, caveman-proxy 11, Finder 7)
+dirty: before: foreign CPU 320% of a core > 30% (cmux 106, XProtectRemediat 90, XProtectRemediat 89, 2.1.319 16, caveman-proxy 11, Finder 7)
+background after: 09:04:43
+  gpu util: 3%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1788.88M  free = 1283.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    15.5 582M   WindowServer    
+  4994   6.7  4160K+ top             
+  99691  6.2  432M-  cmux            
+  99896  5.0  566M+  2.1.319         
+  0      4.4  20M    kernel_task     
+  64217  2.9  91M-   Activity Monitor
+  395    1.3  12M+   locationd       
+  659    1.2  20M-   AXVisualSupportA
+  system (not in the sum): WindowServer 16, kernel_task 4
+  foreign CPU: 17% of a core (cmux 6, 2.1.319 5, Activity Monitor 3, locationd 1, AXVisualSupportA 1)
