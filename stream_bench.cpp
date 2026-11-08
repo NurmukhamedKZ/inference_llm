@@ -59,6 +59,12 @@
 //   --no-offload: prompt batches compute the experts on the CPU instead of copying them to Metal.
 //   Per prompt the .tsv gets disk GB (this process, proc_pid_rusage), CPU seconds, pool GB, wait s;
 //   per generated step the token id (compare_runs.py checks two runs token by token).
+// --show FILE: every token the model sees in a measured prompt, written to FILE (e.g. /dev/fd/3) as it
+//   comes: the whole chat-templated prompt, then each sampled token, special ones (<|im_end|>) included.
+//   --show-split: each token as [piece], newlines inside a piece as \n.
+// --think: thinking mode - the prompt ends with an open <think>\n (the chat template's default) and
+//   sampling is the card's thinking setting (temp 1.0, top_p 0.95, top_k 20); default: empty think block,
+//   temp 0.7, top_p 0.8.
 // --logits-out FILE: each measured prompt's last-token logits, n_vocab floats (compare_runs.py).
 // --step-logits FILE: the logits of every measured generation step (before its sampling), n_vocab
 //   floats each; with --force REF.tsv the generated ids are taken from a reference run's .tsv, so two
@@ -510,6 +516,20 @@ static std::atomic<long> c_q1_rows{0}, c_q1_kept{0};
 // 0..9 of every layer, so after the first token every expert is in the page cache and a token
 // costs only compute + host (the "compute floor"). The model's output changes: no PPL for it.
 static bool fixed = false;
+static FILE * show = nullptr;  // --show FILE
+static bool show_split = false;
+static bool think = false;  // --think
+static void show_tok(const llama_vocab * vocab, llama_token id) {
+    char buf[256];
+    int m = llama_token_to_piece(vocab, id, buf, sizeof buf, 0, true);
+    std::string p(buf, m > 0 ? m : 0);
+    if (show_split) {
+        std::string e;
+        for (char c : p) e += c == '\n' ? std::string("\\n") : std::string(1, c);
+        p = "[" + e + "]" + (e.size() != p.size() ? "\n" : "");
+    }
+    fwrite(p.data(), 1, p.size(), show);
+}
 // B5, --extra-sync: also request ffn_moe_weights_norm (and do nothing with it) - one more graph
 // split and backend sync per layer; the time difference is the price of the callback's syncs.
 static bool extra_sync = false;
@@ -795,6 +815,13 @@ int main(int argc, char ** argv) {
         else if (a == "--chunks") ppl_chunks = std::stoi(next());
         else if (a == "--by-matrix") by_matrix = true;
         else if (a == "--fixed") fixed = true;
+        else if (a == "--show") {
+            show = fopen(next().c_str(), "w");
+            if (!show) { fprintf(stderr, "cannot write %s\n", argv[i]); return 1; }
+            setvbuf(show, nullptr, _IONBF, 0);
+        }
+        else if (a == "--show-split") show_split = true;
+        else if (a == "--think") think = true;
         else if (a == "--extra-sync") extra_sync = true;
         else if (a == "--op-times") { op_times_path = next(); op_times = true; }
         else if (a == "--moe-cache") moe_cache_mib = std::stoi(next());
@@ -918,8 +945,8 @@ int main(int argc, char ** argv) {
     auto sp = llama_sampler_chain_default_params();
     llama_sampler * smpl = llama_sampler_chain_init(sp);
     llama_sampler_chain_add(smpl, llama_sampler_init_top_k(20));
-    llama_sampler_chain_add(smpl, llama_sampler_init_top_p(0.8f, 1));
-    llama_sampler_chain_add(smpl, llama_sampler_init_temp(0.7f));
+    llama_sampler_chain_add(smpl, llama_sampler_init_top_p(think ? 0.95f : 0.8f, 1));
+    llama_sampler_chain_add(smpl, llama_sampler_init_temp(think ? 1.0f : 0.7f));
     llama_sampler_chain_add(smpl, llama_sampler_init_dist(42));
 
     const double load_s = secs(t_start, clk::now());
@@ -945,10 +972,11 @@ int main(int argc, char ** argv) {
         bool measured = oi >= 0;
         int pi = measured ? oi : (int) prompts.size() + oi;
         llama_memory_clear(llama_get_memory(ctx), true);
-        std::string text = "<|im_start|>user\n" + prompts[pi] + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+        std::string text = "<|im_start|>user\n" + prompts[pi] + "<|im_end|>\n<|im_start|>assistant\n" + (think ? "<think>\n" : "<think>\n\n</think>\n\n");
         std::vector<llama_token> tok(text.size() + 16);
         int n = llama_tokenize(vocab, text.c_str(), (int) text.size(), tok.data(), (int) tok.size(), false, true);
         tok.resize(n);
+        if (show && measured) for (llama_token t : tok) show_tok(vocab, t);
         std::fill(hc_seen.begin(), hc_seen.end(), 0);
         if (n > n_batch) { fprintf(stderr, "prompt %d: %d tokens > --batch %d\n", pi, n, n_batch); return 1; }
         auto u0 = use();
@@ -974,6 +1002,7 @@ int main(int argc, char ** argv) {
                 if (k >= (int) forced[pi].size()) break;
                 id = forced[pi][k];
             }
+            if (show && measured) show_tok(vocab, id);
             if (llama_vocab_is_eog(vocab, id) && !fixed) break;  // --fixed: garbage text, keep the length
             std::fill(hc_seen.begin(), hc_seen.end(), 0);
             tok_seq++;
@@ -988,6 +1017,7 @@ int main(int argc, char ** argv) {
             if (measured) { tg_s += ds; tg_n++; flt_maj_tg += f1.first - f0.first; flt_min_tg += f1.second - f0.second; }
             if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\t\t\t\t\t%d\n", pi, k, ds, id);
         }
+        if (show && measured) fputs("\n\n", show);
         fprintf(stderr, "prompt %d done (%s)\n", pi, measured ? "measured" : "warmup");
     }
     if (tsv) fclose(tsv);
