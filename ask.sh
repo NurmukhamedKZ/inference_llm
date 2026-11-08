@@ -1,16 +1,21 @@
 #!/bin/zsh
 # Ask the model one question in the best mode and stream every token it sees, as it comes:
 # the whole chat-templated prompt (<|im_start|>, <think>…), then each generated token, <|im_end|> included.
-#   ./ask.sh [-t] [-r] "вопрос" [max tokens, default 400, with -r 2000]
+#   ./ask.sh [-t] [-r] [-g] "вопрос" [max tokens, default 400, with -r 2000]
 #   -t: each token in [brackets], so token boundaries are visible
 #   -r: thinking mode (open <think>, the card's thinking sampling)
+#   -g: long prompt (G12): the prompt in its own context on Metal, then freed - faster from ~500 tokens
 # Speed at the end; the engine log goes to $TMPDIR/ask.stderr, its JSON line to $TMPDIR/ask.json.
 flags=() n=400
-while [[ $1 == -[tr] ]]; do
-  [[ $1 == -t ]] && flags+=(--show-split) || { flags+=(--think); n=2000 }
+while [[ $1 == -[trg] ]]; do
+  case $1 in
+    -t) flags+=(--show-split) ;;
+    -r) flags+=(--think); n=2000 ;;
+    -g) flags+=(--offload-core --prefill-ctx --gen-ubatch 512) ;;
+  esac
   shift
 done
-(( $# )) || { print -u2 'usage: ./ask.sh [-t] [-r] "вопрос" [max tokens]'; exit 2; }
+(( $# )) || { print -u2 'usage: ./ask.sh [-t] [-r] [-g] "вопрос" [max tokens]'; exit 2; }
 cd ${0:A:h}
 q=${1//$'\n'/\\n}  # prompts file: one per line, \n = newline
 log=${TMPDIR:-/tmp/}
