@@ -1,0 +1,39 @@
+date: 2026-11-08 00:11:06 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 1-2 -- hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 9d7fa5fc8 0 local changes)
+power: 'Battery Power'
+swap: total = 5120.00M  used = 3900.75M  free = 1219.25M  (encrypted)
+memory: System-wide memory free percentage: 68%
+prompts: data/prefill_prompts.txt 1-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 00:11:07
+  gpu util: 0%
+  memory: System-wide memory free percentage: 69%
+  swap: total = 5120.00M  used = 3900.75M  free = 1219.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  51019  6.7  4800K+ top             
+  99254  3.8  476M+  2.1.319         
+  0      3.4  33M    kernel_task     
+  64217  2.8  85M+   Activity Monitor
+  572    2.8  37M    mds_stores      
+  418    2.6  785M   WindowServer    
+  2898   1.9  216M+  Telegram        
+  328    1.8  25M    Wispr Flow      
+  system (not in the sum): kernel_task 3, WindowServer 3
+  foreign CPU: 13% of a core (2.1.319 4, Activity Monitor 3, mds_stores 3, Telegram 2, Wispr Flow 2)
+background after: 00:22:08
+  gpu util: 1%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 4096.00M  used = 2761.94M  free = 1334.06M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  69570  5.8  4416K+ top             
+  0      5.2  42M    kernel_task     
+  99691  2.5  444M   cmux            
+  51662  2.3  489M-  2.1.319         
+  328    2.1  26M-   Wispr Flow      
+  418    2.0  703M-  WindowServer    
+  331    1.4  170M   Wispr Flow Helpe
+  64217  1.2  85M-   Activity Monitor
+  system (not in the sum): kernel_task 5, WindowServer 2
+  foreign CPU: 10% of a core (cmux 2, 2.1.319 2, Wispr Flow 2, Wispr Flow Helpe 1, Activity Monitor 1)

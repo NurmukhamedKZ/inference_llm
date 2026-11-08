@@ -1,0 +1,2 @@
+{"dialog":0,"turn1_tokens":127,"answer1_tokens":32,"suffix_tokens":25,"state_mb":122.9,"save_s":0.037,"ttft_live_s":6.10,"ttft_cached_s":6.10,"ttft_full_s":17.01,"gen":[32,32,32],"cached_eq_live":1,"cached_full_common":32}
+{"dialog":1,"turn1_tokens":512,"answer1_tokens":32,"suffix_tokens":24,"state_mb":134.8,"save_s":0.037,"ttft_live_s":5.91,"ttft_cached_s":6.19,"ttft_full_s":32.69,"gen":[32,32,32],"cached_eq_live":1,"cached_full_common":31}

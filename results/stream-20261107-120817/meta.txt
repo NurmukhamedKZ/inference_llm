@@ -1,0 +1,39 @@
+date: 2026-11-07 12:08:17 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 1-2 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --offload-core hybrid --pin --no-expert-prefetch --offload-core --prefill-ctx hybrid --pin --no-expert-prefetch --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 249 s, held by: pid 12455, since 2026-11-07 12:03:41, zsh ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 --ecores-mmid hybrid --pin --no-expert-prefetch --rs-view --tpool 50 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 hybrid --pin --no-expert-prefetch --rs-view --tpool 50 --ecores 4 --ecores-mmid
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork c68618a25 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2744.81M  free = 1351.19M  (encrypted)
+memory: System-wide memory free percentage: 76%
+prompts: data/prefill_prompts.txt 1-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 12:08:19
+  gpu util: 4%
+  memory: System-wide memory free percentage: 77%
+  swap: total = 4096.00M  used = 2744.81M  free = 1351.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    11.0 584M-  WindowServer    
+  20281  7.6  4240K+ top             
+  99896  7.6  444M+  2.1.319         
+  99691  6.4  453M-  cmux            
+  2871   5.7  353M-  2.1.319         
+  0      4.9  20M+   kernel_task     
+  48166  4.8  389M+  2.1.319         
+  2016   3.7  111M-  caveman-proxy   
+  system (not in the sum): WindowServer 11, kernel_task 5
+  foreign CPU: 28% of a core (2.1.319 8, cmux 6, 2.1.319 6, 2.1.319 5, caveman-proxy 4)
+background after: 12:17:00
+  gpu util: 0%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 4096.00M  used = 2680.81M  free = 1415.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  53451  7.1  3168K  sysmond         
+  34723  6.3  4064K+ top             
+  64217  3.0  85M+   Activity Monitor
+  418    2.8  570M   WindowServer    
+  99691  2.7  416M   cmux            
+  0      2.6  21M    kernel_task     
+  709    1.4  8272K+ wifip2pd        
+  99896  1.4  504M-  2.1.319         
+  system (not in the sum): WindowServer 3, kernel_task 3
+  foreign CPU: 16% of a core (sysmond 7, Activity Monitor 3, cmux 3, wifip2pd 1, 2.1.319 1)

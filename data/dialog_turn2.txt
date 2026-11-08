@@ -1,0 +1,5 @@
+# Second turns for data/prefill_prompts.txt (stream_bench --dialog, task D5): line i = turn 2 for prompt i.
+А теперь одним предложением: о чём этот текст?
+Now give a one-sentence summary of it.
+Какой из этих фактов самый важный и почему? Ответь коротко.
+А почему тогда ночью небо чёрное?

@@ -1,0 +1,39 @@
+date: 2026-11-09 02:59:48 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 1-2 -- hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 9d7fa5fc8 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1401.81M  free = 1670.19M  (encrypted)
+memory: System-wide memory free percentage: 76%
+prompts: data/prefill_prompts.txt 1-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 02:59:49
+  gpu util: 0%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1401.81M  free = 1670.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  96500  5.5  3984K+ top             
+  51662  2.9  566M-  2.1.319         
+  0      2.4  23M    kernel_task     
+  578    2.4  34M    coreaudiod      
+  99691  2.0  473M   cmux            
+  418    1.8  624M   WindowServer    
+  485    1.3  20M-   airportd        
+  553    0.7  35M-   com.apple.Driver
+  system (not in the sum): kernel_task 2, WindowServer 2
+  foreign CPU: 9% of a core (2.1.319 3, coreaudiod 2, cmux 2, airportd 1, com.apple.Driver 1)
+background after: 03:08:35
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1385.81M  free = 1686.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  20.2 417M+  cmux            
+  418    10.2 684M   WindowServer    
+  9317   6.4  4032K+ top             
+  31550  6.1  15M    NeptuneOneWallpa
+  0      5.2  23M    kernel_task     
+  1504   3.3  230M   VTDecoderXPCServ
+  578    3.0  34M    coreaudiod      
+  485    0.7  20M-   airportd        
+  system (not in the sum): WindowServer 10, kernel_task 5
+  foreign CPU: 33% of a core (cmux 20, NeptuneOneWallpa 6, VTDecoderXPCServ 3, coreaudiod 3, airportd 1)

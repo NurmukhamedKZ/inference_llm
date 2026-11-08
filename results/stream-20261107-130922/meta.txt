@@ -1,0 +1,39 @@
+date: 2026-11-07 13:09:22 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- hybrid --pin --no-expert-prefetch --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork c68618a25 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1642.88M  free = 1429.12M  (encrypted)
+memory: System-wide memory free percentage: 75%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 13:09:23
+  gpu util: 13%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 3072.00M  used = 1642.88M  free = 1429.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.1 623M   WindowServer    
+  2871   8.3  455M-  2.1.319         
+  81512  6.4  3952K+ top             
+  31550  6.3  15M    NeptuneOneWallpa
+  0      5.6  21M    kernel_task     
+  34491  3.7  230M+  VTDecoderXPCServ
+  64217  2.4  85M+   Activity Monitor
+  81281  1.7  3104K  mdworker_shared 
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 22% of a core (2.1.319 8, NeptuneOneWallpa 6, VTDecoderXPCServ 4, Activity Monitor 2, mdworker_shared 2)
+background after: 13:12:25
+  gpu util: 4%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1642.88M  free = 1429.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    12.5 571M   WindowServer    
+  2871   6.3  460M+  2.1.319         
+  86185  5.4  3952K+ top             
+  99691  3.3  418M   cmux            
+  0      3.1  21M    kernel_task     
+  64217  1.5  84M    Activity Monitor
+  99896  1.2  531M   2.1.319         
+  423    0.8  12M+   runningboardd   
+  system (not in the sum): WindowServer 12, kernel_task 3
+  foreign CPU: 13% of a core (2.1.319 6, cmux 3, Activity Monitor 2, 2.1.319 1, runningboardd 1)

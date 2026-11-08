@@ -56,6 +56,16 @@
 //   --offload-core (G8, fork patch in ggml-backend.cpp): a batch of >= 32 tokens also runs the core's
 //   matmuls on Metal - BLAS claims the core weights' host buffer and op_offload skipped them; one
 //   token stays on the CPU, weights stay one copy (mmap, copied to Metal per ubatch).
+//   --prefill-ctx (G12): each prompt runs in its own llama_context (--ubatch, --offload-core), which
+//   is freed before the first generation step; the KV, DeltaNet and indexer state of sequence 0 moves
+//   to the generation context (llama_state_seq_get/set_data). The generation context is made without
+//   the G8 scheduler flag and with --gen-ubatch N (default = --ubatch): its compute buffers stay small.
+//   The prompt's time (pp_s, tsv) includes creating, transferring and freeing.
+//   --dialog FILE (D5): FILE has a second-turn question per line for the prompt of the same number
+//   (-p). Per measured prompt: turn 1 (prompt + n tokens), then turn 2 = turn 1's tokens + generated
+//   ids + "<|im_end|>" + the next user turn three ways - live (the state just stays), cached (memory
+//   cleared, the state saved at the turn boundary restored from RAM) and full (everything recomputed
+//   in one batch); one JSON line per dialog: time to the first token and the generated ids of each.
 //   --no-offload: prompt batches compute the experts on the CPU instead of copying them to Metal.
 //   Per prompt the .tsv gets disk GB (this process, proc_pid_rusage), CPU seconds, pool GB, wait s;
 //   per generated step the token id (compare_runs.py checks two runs token by token).
@@ -94,6 +104,7 @@
 
 #include <fcntl.h>
 #include <libproc.h>
+#include <mach/mach.h>
 #include <sys/resource.h>
 #include <sys/mman.h>
 #include <unistd.h>
@@ -785,11 +796,33 @@ static int selftest() {  // P6 pick(): every range resident, none, limit below k
     return 0;
 }
 
+static double wired_gb() {  // the whole machine's wired memory (vm_stat "wired down"), Metal buffers included
+    vm_statistics64_data_t v;
+    mach_msg_type_number_t n = HOST_VM_INFO64_COUNT;
+    if (host_statistics64(mach_host_self(), HOST_VM_INFO64, (host_info64_t) &v, &n) != KERN_SUCCESS) return 0;
+    return v.wire_count * (double) vm_page_size / 1e9;
+}
+
+static std::vector<std::string> read_lines(const std::string & path) {  // prompt files: # comments, \n = newline
+    std::vector<std::string> out;
+    std::ifstream f(path);
+    for (std::string line; std::getline(f, line);) {
+        if (line.empty() || line[0] == '#') continue;
+        std::string p;
+        for (size_t i = 0; i < line.size(); i++) {
+            if (line[i] == '\\' && i + 1 < line.size() && line[i + 1] == 'n') { p += '\n'; i++; }
+            else p += line[i];
+        }
+        out.push_back(p);
+    }
+    return out;
+}
+
 int main(int argc, char ** argv) {
     const auto t_start = clk::now();  // A11: load_s = start to the first prompt
-    std::string model_path, prompts_path, out_path, range = "1-4", ppl_path, logits_path, step_logits_path, force_path;
-    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 2048, hint_threads = 0, tpool_poll = -1;
-    bool pin = false, gpu = false, offload = true;
+    std::string model_path, prompts_path, out_path, range = "1-4", ppl_path, logits_path, step_logits_path, force_path, dialog_path;
+    int n_gen = 64, n_threads_io = 8, warmup = 0, n_cthreads = 4, ppl_chunks = 8, moe_cache_mib = 0, n_batch = 4096, n_ubatch = 2048, hint_threads = 0, tpool_poll = -1, gen_ubatch = 0;
+    bool pin = false, gpu = false, offload = true, offload_core = false, prefill_ctx = false;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
         auto next = [&]() { return std::string(i + 1 < argc ? argv[++i] : ""); };
@@ -837,7 +870,10 @@ int main(int argc, char ** argv) {
         else if (a == "--ubatch") n_ubatch = std::stoi(next());
         else if (a == "--layer-read") layer_frac = std::stof(next());
         else if (a == "--no-offload") offload = false;
-        else if (a == "--offload-core") setenv("GGML_SCHED_OFFLOAD_ACCEL", "1", 1);  // G8, read by the scheduler
+        else if (a == "--offload-core") offload_core = true;  // G8: GGML_SCHED_OFFLOAD_ACCEL, read when a context makes its scheduler
+        else if (a == "--prefill-ctx") prefill_ctx = true;
+        else if (a == "--gen-ubatch") gen_ubatch = std::stoi(next());
+        else if (a == "--dialog") dialog_path = next();
         else if (a == "--resident-once") resident_once = true;
         else if (a == "--layer-ahead") layer_ahead = std::stoi(next());
         else { fprintf(stderr, "unknown argument %s\n", a.c_str()); return 1; }
@@ -880,7 +916,6 @@ int main(int argc, char ** argv) {
     // without --gpu; --no-offload keeps them on the CPU
     cp.op_offload = offload;
     if (mode != "none" || q1_thr > 0 || fixed || op_times) cp.cb_eval = on_tensor;
-    llama_context * ctx = llama_init_from_model(model, cp);
     // --tpool POLL (B7, G11): the persistent CPU threadpool llama-cli / llama-bench attach (common.cpp);
     // without it ggml creates and joins n-1 threads for every graph split (~49 per token)
     ggml_threadpool * tpool = nullptr;
@@ -892,8 +927,20 @@ int main(int argc, char ** argv) {
         tpp.poll = (uint32_t) tpool_poll;
         tpool = tpool_new(&tpp);
         if (!tpool) { fprintf(stderr, "threadpool create failed\n"); return 1; }
-        llama_attach_threadpool(ctx, tpool, nullptr);
     }
+    // G8's flag is read when a context makes its scheduler: with --prefill-ctx only the prompt context has it
+    auto make_ctx = [&](int ubatch, bool accel) {
+        if (accel) setenv("GGML_SCHED_OFFLOAD_ACCEL", "1", 1);
+        else unsetenv("GGML_SCHED_OFFLOAD_ACCEL");
+        auto p = cp;
+        p.n_ubatch = ubatch;
+        llama_context * c = llama_init_from_model(model, p);
+        if (c && tpool) llama_attach_threadpool(c, tpool, nullptr);
+        return c;
+    };
+    if (!prefill_ctx || gen_ubatch <= 0) gen_ubatch = n_ubatch;
+    llama_context * ctx = make_ctx(gen_ubatch, offload_core && !prefill_ctx);
+    if (!ctx) { fprintf(stderr, "failed to create the context\n"); return 1; }
 
     if (!ppl_path.empty()) {
         auto t0 = clk::now();
@@ -910,19 +957,8 @@ int main(int argc, char ** argv) {
         return 0;
     }
 
-    std::vector<std::string> prompts;
-    {
-        std::ifstream f(prompts_path);
-        for (std::string line; std::getline(f, line);) {
-            if (line.empty() || line[0] == '#') continue;
-            std::string p;
-            for (size_t i = 0; i < line.size(); i++) {
-                if (line[i] == '\\' && i + 1 < line.size() && line[i + 1] == 'n') { p += '\n'; i++; }
-                else p += line[i];
-            }
-            prompts.push_back(p);
-        }
-    }
+    std::vector<std::string> prompts = read_lines(prompts_path), turn2;
+    if (!dialog_path.empty()) turn2 = read_lines(dialog_path);
     int lo = std::stoi(range.substr(0, range.find('-'))), hi = std::stoi(range.substr(range.find('-') + 1));
     FILE * tsv = out_path.empty() ? nullptr : fopen(out_path.c_str(), "w");
     // token: the generated id (bit-exact checks), last so the A6-A5 columns keep their places
@@ -965,23 +1001,58 @@ int main(int argc, char ** argv) {
     };
     Use pp_use{0, 0, 0, 0};
     long pp_n = 0, tg_n = 0;
-    std::vector<int> order;
-    for (int w = 0; w < warmup; w++) order.push_back(-1 - w);  // warmup prompts: from the end of the file
-    for (int i = lo; i <= hi && i < (int) prompts.size(); i++) order.push_back(i);
-    for (int oi : order) {
-        bool measured = oi >= 0;
-        int pi = measured ? oi : (int) prompts.size() + oi;
-        llama_memory_clear(llama_get_memory(ctx), true);
-        std::string text = "<|im_start|>user\n" + prompts[pi] + "<|im_end|>\n<|im_start|>assistant\n" + (think ? "<think>\n" : "<think>\n\n</think>\n\n");
+    const int n_vocab = llama_vocab_n_tokens(vocab);
+    // G12: time to create / free prompt contexts and to move the state, its size, wired memory peaks
+    double g12_create_s = 0, g12_state_s = 0, g12_free_s = 0, state_mb = 0, wired_pp = 0, wired_tg = 0;
+    auto save = [](llama_context * c) {  // sequence 0's state: KV, DeltaNet, indexer, token ids (n-gram)
+        std::vector<uint8_t> b(llama_state_seq_get_size(c, 0));
+        b.resize(llama_state_seq_get_data(c, b.data(), b.size(), 0));
+        return b;
+    };
+    auto load = [](llama_context * c, const std::vector<uint8_t> & b) {
+        llama_memory_clear(llama_get_memory(c), true);
+        if (llama_state_seq_set_data(c, b.data(), b.size(), 0) != b.size()) { fprintf(stderr, "state restore failed\n"); exit(1); }
+    };
+    auto tokenize = [&](const std::string & text) {
         std::vector<llama_token> tok(text.size() + 16);
-        int n = llama_tokenize(vocab, text.c_str(), (int) text.size(), tok.data(), (int) tok.size(), false, true);
-        tok.resize(n);
-        if (show && measured) for (llama_token t : tok) show_tok(vocab, t);
+        tok.resize(llama_tokenize(vocab, text.c_str(), (int) text.size(), tok.data(), (int) tok.size(), false, true));
+        return tok;
+    };
+    // tok through llama_decode after whatever sequence 0 of ctx holds; tag = the .tsv prompt column.
+    // --prefill-ctx: in a fresh prompt context (ctx's state in, the prompt, the state back to ctx), the
+    // first token sampled there (*first) and the context freed; the time covers all of it
+    auto prefill = [&](int tag, std::vector<llama_token> & tok, bool measured, llama_token * first) {
+        const int n = (int) tok.size();
+        if (n > n_batch) { fprintf(stderr, "prompt %d: %d tokens > --batch %d\n", tag, n, n_batch); exit(1); }
         std::fill(hc_seen.begin(), hc_seen.end(), 0);
-        if (n > n_batch) { fprintf(stderr, "prompt %d: %d tokens > --batch %d\n", pi, n, n_batch); return 1; }
         auto u0 = use();
         auto t0 = clk::now();
-        if (llama_decode(ctx, llama_batch_get_one(tok.data(), n)) != 0) { fprintf(stderr, "prompt decode failed\n"); return 1; }
+        llama_context * pc = nullptr;
+        if (prefill_ctx) {
+            pc = make_ctx(n_ubatch, offload_core);
+            if (!pc) { fprintf(stderr, "failed to create the prompt context\n"); exit(1); }
+            g12_create_s += secs(t0, clk::now());
+            auto ts = clk::now();
+            if (llama_memory_seq_pos_max(llama_get_memory(ctx), 0) >= 0) load(pc, save(ctx));  // D5: a dialog goes on
+            g12_state_s += secs(ts, clk::now());
+        }
+        llama_context * dc = pc ? pc : ctx;
+        if (llama_decode(dc, llama_batch_get_one(tok.data(), n)) != 0) { fprintf(stderr, "prompt decode failed\n"); exit(1); }
+        wired_pp = std::max(wired_pp, wired_gb());
+        // --logits-out: the prompt's last-token logits (what the first generated token is sampled from)
+        if (lgf && measured) fwrite(llama_get_logits_ith(dc, -1), sizeof(float), n_vocab, lgf);
+        if (pc) {
+            auto ts = clk::now();
+            auto st = save(pc);
+            load(ctx, st);
+            g12_state_s += secs(ts, clk::now());
+            state_mb = std::max(state_mb, st.size() / 1e6);
+            if (slf && measured) fwrite(llama_get_logits_ith(pc, -1), sizeof(float), n_vocab, slf);  // step 0's logits
+            *first = llama_sampler_sample(smpl, pc, -1);
+            auto tf = clk::now();
+            llama_free(pc);
+            g12_free_s += secs(tf, clk::now());
+        }
         double s = secs(t0, clk::now());
         auto u1 = use();
         Use d{u1.disk_gb - u0.disk_gb, u1.cpu_s - u0.cpu_s, u1.pool_gb - u0.pool_gb, u1.wait_s - u0.wait_s};
@@ -989,15 +1060,18 @@ int main(int argc, char ** argv) {
             pp_s += s; pp_n += n;
             pp_use = {pp_use.disk_gb + d.disk_gb, pp_use.cpu_s + d.cpu_s, pp_use.pool_gb + d.pool_gb, pp_use.wait_s + d.wait_s};
         }
-        if (tsv) fprintf(tsv, "%d\t0\t0\t%d\t%.4f\t%.3f\t%.2f\t%.3f\t%.3f\t-1\n", pi, n, s, d.disk_gb, d.cpu_s, d.pool_gb, d.wait_s);
-        // --logits-out: the prompt's last-token logits (what the first generated token is sampled from)
-        if (lgf && measured) fwrite(llama_get_logits_ith(ctx, -1), sizeof(float), llama_vocab_n_tokens(vocab), lgf);
-        llama_sampler_reset(smpl);
-        int steps = measured ? n_gen : 16;
+        if (tsv) fprintf(tsv, "%d\t0\t0\t%d\t%.4f\t%.3f\t%.2f\t%.3f\t%.3f\t-1\n", tag, n, s, d.disk_gb, d.cpu_s, d.pool_gb, d.wait_s);
+        return s;
+    };
+    // up to `steps` tokens from the logits the last decode left (step 0 is `first` if the prompt
+    // context already sampled it); returns the ids decoded into ctx (an end-of-generation id is not)
+    auto generate = [&](int tag, int pi, int steps, bool measured, llama_token first) {
+        std::vector<llama_token> ids;
         for (int k = 0; k < steps; k++) {
+            const bool given = k == 0 && first != LLAMA_TOKEN_NULL;
             // --step-logits: the logits this step samples from (G9: compare two runs fed the same ids)
-            if (slf && measured) fwrite(llama_get_logits_ith(ctx, -1), sizeof(float), llama_vocab_n_tokens(vocab), slf);
-            llama_token id = llama_sampler_sample(smpl, ctx, -1);
+            if (slf && measured && !given) fwrite(llama_get_logits_ith(ctx, -1), sizeof(float), n_vocab, slf);
+            llama_token id = given ? first : llama_sampler_sample(smpl, ctx, -1);
             if (!force_path.empty()) {  // --force: the reference run's ids, so both runs see the same inputs
                 if (k >= (int) forced[pi].size()) break;
                 id = forced[pi][k];
@@ -1009,13 +1083,70 @@ int main(int argc, char ** argv) {
             auto f0 = faults();
             auto t1 = clk::now();
             op_last = t1; op_active = measured; op_first = true;
-            if (llama_decode(ctx, llama_batch_get_one(&id, 1)) != 0) { fprintf(stderr, "decode failed\n"); return 1; }
+            if (llama_decode(ctx, llama_batch_get_one(&id, 1)) != 0) { fprintf(stderr, "decode failed\n"); exit(1); }
             double ds = secs(t1, clk::now());
             if (op_active) { OpStat & o = op_stats["HOST after the last node\t\t\t"]; o.n++; o.s += secs(op_last, clk::now()); }
             op_active = false;
             auto f1 = faults();
-            if (measured) { tg_s += ds; tg_n++; flt_maj_tg += f1.first - f0.first; flt_min_tg += f1.second - f0.second; }
-            if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\t\t\t\t\t%d\n", pi, k, ds, id);
+            if (measured) {
+                tg_s += ds; tg_n++; flt_maj_tg += f1.first - f0.first; flt_min_tg += f1.second - f0.second;
+                wired_tg = std::max(wired_tg, wired_gb());
+            }
+            if (tsv) fprintf(tsv, "%d\t1\t%d\t1\t%.4f\t\t\t\t\t%d\n", tag, k, ds, id);
+            ids.push_back(id);
+        }
+        return ids;
+    };
+    std::vector<int> order;
+    for (int w = 0; w < warmup; w++) order.push_back(-1 - w);  // warmup prompts: from the end of the file
+    for (int i = lo; i <= hi && i < (int) prompts.size(); i++) order.push_back(i);
+    for (int oi : order) {
+        bool measured = oi >= 0;
+        int pi = measured ? oi : (int) prompts.size() + oi;
+        llama_memory_clear(llama_get_memory(ctx), true);
+        auto tok = tokenize("<|im_start|>user\n" + prompts[pi] + "<|im_end|>\n<|im_start|>assistant\n" + (think ? "<think>\n" : "<think>\n\n</think>\n\n"));
+        if (show && measured) for (llama_token t : tok) show_tok(vocab, t);
+        llama_sampler_reset(smpl);
+        llama_token first = LLAMA_TOKEN_NULL;
+        prefill(pi, tok, measured, &first);
+        auto ids = generate(pi, pi, measured ? n_gen : 16, measured, first);
+        if (measured && !turn2.empty()) {
+            // D5: turn 2 = turn 1's tokens + its answer + the next user turn (the chat template keeps the
+            // history as it was: preserve_thinking). The state at the turn boundary stays in RAM.
+            if (pi >= (int) turn2.size()) { fprintf(stderr, "--dialog: no second turn for prompt %d\n", pi); return 1; }
+            auto ts = clk::now();
+            const auto saved = save(ctx);
+            const double save_s = secs(ts, clk::now());
+            auto suffix = tokenize("<|im_end|>\n<|im_start|>user\n" + turn2[pi] + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");
+            auto whole = tok;
+            whole.insert(whole.end(), ids.begin(), ids.end());
+            whole.insert(whole.end(), suffix.begin(), suffix.end());
+            // v 1 live: the state just stays; 2 cached: cleared, restored from `saved`; 3 full: cleared,
+            // everything recomputed. .tsv tag = 100 * v + prompt; not counted in pp / tg
+            auto turn = [&](int v, std::vector<llama_token> & in, std::vector<llama_token> & out) {
+                llama_sampler_reset(smpl);
+                auto t0 = clk::now();
+                if (v == 2) load(ctx, saved);
+                if (v == 3) llama_memory_clear(llama_get_memory(ctx), true);
+                llama_token f = LLAMA_TOKEN_NULL;
+                prefill(100 * v + pi, in, false, &f);
+                double ttft = secs(t0, clk::now());
+                out = generate(100 * v + pi, pi, n_gen, false, f);
+                return ttft;
+            };
+            std::vector<llama_token> a_live, a_cached, a_full;
+            double t_live = turn(1, suffix, a_live), t_cached = turn(2, suffix, a_cached), t_full = turn(3, whole, a_full);
+            auto common = [](const std::vector<llama_token> & a, const std::vector<llama_token> & b) {
+                size_t i = 0;
+                while (i < a.size() && i < b.size() && a[i] == b[i]) i++;
+                return i;
+            };
+            printf("{\"dialog\":%d,\"turn1_tokens\":%zu,\"answer1_tokens\":%zu,\"suffix_tokens\":%zu,\"state_mb\":%.1f,\"save_s\":%.3f,"
+                   "\"ttft_live_s\":%.2f,\"ttft_cached_s\":%.2f,\"ttft_full_s\":%.2f,\"gen\":[%zu,%zu,%zu],"
+                   "\"cached_eq_live\":%d,\"cached_full_common\":%zu}\n",
+                   pi, tok.size(), ids.size(), suffix.size(), saved.size() / 1e6, save_s, t_live, t_cached, t_full,
+                   a_live.size(), a_cached.size(), a_full.size(), (int) (a_cached == a_live), common(a_cached, a_full));
+            fflush(stdout);
         }
         if (show && measured) fputs("\n\n", show);
         fprintf(stderr, "prompt %d done (%s)\n", pi, measured ? "measured" : "warmup");
@@ -1046,17 +1177,19 @@ int main(int argc, char ** argv) {
            "\"read_gb\":%.2f,\"wait_s\":%.2f,\"pp_disk_gb\":%.2f,\"pp_cpu_cores\":%.2f,\"pp_pool_gb\":%.2f,\"pp_wait_s\":%.2f,\"batch\":%d,\"ubatch\":%d,\"layer_read\":%.2f,\"offload\":%d,\"offload_core\":%d,\"resident_once\":%d,\"layer_ahead\":%d,\"whole_layers\":%ld,"
            "\"predict_s\":%.2f,\"pred_ms_per_tok\":%.2f,\"pred_resident\":%ld,\"pred_dropped\":%ld,\"pred_late\":%ld,\"pred_experts\":%ld,\"pred_used\":%ld,\"pred_depth\":%d,\"pred_limit\":%d,\"fetch_ms_per_tok\":%.2f,\"load_s\":%.1f,\"hint_threads\":%d,\"hint_ms_per_tok\":%.2f,\"hint_first_ms\":%.3f,\"hint_last_ms\":%.3f,\"gemv_ms\":%.2f,\"pick_ms\":%.2f,\"hint_ms\":%.2f,"
            "\"majflt_per_tok\":%.0f,\"minflt_per_tok\":%.0f,\"pinned_gb\":%.2f,\"pin_s\":%.1f,\"gpu\":%d,\"cthreads\":%d,\"q1\":%.2f,\"q1_mean_kept\":%.2f,"
-           "\"by_matrix\":%d,\"fixed\":%d,\"moe_cache_mib\":%d,\"graphs_reused\":%d,\"op_times\":%d}\n",
+           "\"by_matrix\":%d,\"fixed\":%d,\"moe_cache_mib\":%d,\"graphs_reused\":%d,\"op_times\":%d,"
+           "\"prefill_ctx\":%d,\"gen_ubatch\":%d,\"create_s\":%.2f,\"state_s\":%.3f,\"free_s\":%.3f,\"state_mb\":%.1f,\"wired_pp_gb\":%.2f,\"wired_tg_gb\":%.2f}\n",
            mode.c_str(), predict_k, n_threads_io, pp_n, pp_s, pp_n / pp_s, tg_n, tg_s, tg_n / tg_s, c_ranges.load(),
            c_resident.load(), c_pred_ranges.load(), c_read_bytes.load() / 1e9, t_wait,
-           pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, getenv("GGML_SCHED_OFFLOAD_ACCEL") != nullptr, (int) resident_once, layer_ahead, c_whole_layers.load(),
+           pp_use.disk_gb, pp_use.cpu_s / std::max(1e-9, pp_s), pp_use.pool_gb, pp_use.wait_s, n_batch, n_ubatch, layer_frac, (int) offload, (int) offload_core, (int) resident_once, layer_ahead, c_whole_layers.load(),
            pred_s, pred_s * 1000 / std::max(1L, tok_seq.load()),
            c_pred_resident.load(), c_pred_dropped.load(), c_pred_late.load(), c_pred_experts.load(), c_pred_used.load(), pred_depth, pred_limit,
            t_fetch * 1000 / std::max(1L, tok_seq.load()), load_s, hint_threads, hint_s * 1000 / std::max(1L, tok_seq.load()), hint_first_ms, hint_last_ms,
            gemv_s * 1000 / std::max(1L, tok_seq.load()), pick_s * 1000 / std::max(1L, tok_seq.load()), phint_s * 1000 / std::max(1L, tok_seq.load()),
            (double) flt_maj_tg / std::max(1L, tg_n), (double) flt_min_tg / std::max(1L, tg_n), pinned_gb, pin_s, (int) gpu, n_cthreads, q1_thr,
            c_q1_rows ? (double) c_q1_kept / c_q1_rows : 10.0, (int) by_matrix, (int) fixed, moe_cache_mib,
-           llama_perf_context(ctx).n_reused, (int) op_times);
+           llama_perf_context(ctx).n_reused, (int) op_times,
+           (int) prefill_ctx, gen_ubatch, g12_create_s, g12_state_s, g12_free_s, state_mb, wired_pp, wired_tg);
     llama_sampler_free(smpl);
     llama_free(ctx);
     if (tpool) tpool_free(tpool);

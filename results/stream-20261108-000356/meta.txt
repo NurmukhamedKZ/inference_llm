@@ -1,0 +1,40 @@
+date: 2026-11-08 00:03:56 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512 hybrid --pin --no-expert-prefetch --ecores 4 hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 9d7fa5fc8 0 local changes)
+power: 'Battery Power'
+swap: total = 7168.00M  used = 6517.69M  free = 650.31M  (encrypted)
+memory: System-wide memory free percentage: 70%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 00:03:57
+  gpu util: 0%
+  memory: System-wide memory free percentage: 70%
+  swap: total = 7168.00M  used = 6517.69M  free = 650.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    20.9 895M+  WindowServer    
+  1      19.4 25M    launchd         
+  39551  7.1  5776K+ top             
+  0      6.6  40M    kernel_task     
+  572    6.6  35M-   mds_stores      
+  99896  5.0  418M   2.1.319         
+  64217  2.8  88M-   Activity Monitor
+  328    2.0  25M+   Wispr Flow      
+  system (not in the sum): WindowServer 21, kernel_task 7
+  foreign CPU: 36% of a core (launchd 19, mds_stores 7, 2.1.319 5, Activity Monitor 3, Wispr Flow 2)
+dirty: before: foreign CPU 36% of a core > 30% (launchd 19, mds_stores 7, 2.1.319 5, Activity Monitor 3, Wispr Flow 2)
+background after: 00:11:06
+  gpu util: 1%
+  memory: System-wide memory free percentage: 68%
+  swap: total = 5120.00M  used = 3908.75M  free = 1211.25M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  50973  6.5  4800K+ top             
+  0      5.2  33M    kernel_task     
+  53451  3.7  3184K- sysmond         
+  92331  3.5  16M+   PerfPowerService
+  23827  2.7  649M+  Claude Helper (R
+  295    2.3  209M+  Wispr Flow      
+  418    2.3  785M+  WindowServer    
+  328    2.2  25M    Wispr Flow      
+  system (not in the sum): kernel_task 5, WindowServer 2
+  foreign CPU: 14% of a core (sysmond 4, PerfPowerService 4, Claude Helper (R 3, Wispr Flow 2, Wispr Flow 2)
