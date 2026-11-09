@@ -1,0 +1,39 @@
+date: 2026-11-09 04:10:30 +0500
+command: ./bench_server.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 0-2 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 9d7fa5fc8 4 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: data/prefill_prompts.txt 0-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 04:10:31
+  gpu util: 13%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    8.8  672M   WindowServer    
+  31550  6.5  15M    NeptuneOneWallpa
+  59085  6.2  3888K+ top             
+  0      4.7  23M+   kernel_task     
+  16999  3.7  383M-  2.1.319         
+  99691  3.0  378M-  cmux            
+  578    2.7  34M    coreaudiod      
+  55079  2.6  230M+  VTDecoderXPCServ
+  system (not in the sum): WindowServer 9, kernel_task 5
+  foreign CPU: 18% of a core (NeptuneOneWallpa 6, 2.1.319 4, cmux 3, coreaudiod 3, VTDecoderXPCServ 3)
+background after: 04:12:08
+  gpu util: 13%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  61525  25.2 6288K+ biomesyncd      
+  418    10.5 672M   WindowServer    
+  16999  6.5  367M-  2.1.319         
+  0      6.3  23M    kernel_task     
+  61582  5.4  3920K+ top             
+  31550  5.1  15M-   NeptuneOneWallpa
+  654    4.9  8944K  BiomeAgent      
+  55079  3.2  228M+  VTDecoderXPCServ
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 45% of a core (biomesyncd 25, 2.1.319 6, NeptuneOneWallpa 5, BiomeAgent 5, VTDecoderXPCServ 3)

@@ -1,0 +1,36 @@
+date: 2026-11-09 04:48:42 +0500
+mode: ./serve.sh -o
+workdir: /var/folders/nw/yjct11rn2lq_yqyn7t95tx0w0000gn/T/tmp.mNfkcE0Erv
+swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+background before: 04:48:43
+  gpu util: 49%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  57.2 379M+  cmux            
+  1      12.2 26M    launchd         
+  418    8.7  672M   WindowServer    
+  31550  6.2  15M    NeptuneOneWallpa
+  0      5.1  23M+   kernel_task     
+  87445  4.3  3872K+ top             
+  578    2.9  34M    coreaudiod      
+  16999  2.6  396M+  2.1.319         
+  system (not in the sum): WindowServer 9, kernel_task 5
+  foreign CPU: 81% of a core (cmux 57, launchd 12, NeptuneOneWallpa 6, coreaudiod 3, 2.1.319 3)
+dirty: before: foreign CPU 81% of a core > 30% (cmux 57, launchd 12, NeptuneOneWallpa 6, coreaudiod 3, 2.1.319 3)
+swap after: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+background after: 05:03:07
+  gpu util: 40%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  18.2 379M+  cmux            
+  418    10.6 672M+  WindowServer    
+  31550  6.2  15M-   NeptuneOneWallpa
+  90199  6.0  3888K+ top             
+  0      5.7  23M    kernel_task     
+  16999  5.5  386M+  2.1.319         
+  55079  3.5  230M+  VTDecoderXPCServ
+  578    3.1  34M    coreaudiod      
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 36% of a core (cmux 18, NeptuneOneWallpa 6, 2.1.319 6, VTDecoderXPCServ 4, coreaudiod 3)

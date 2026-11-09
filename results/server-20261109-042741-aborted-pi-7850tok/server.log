@@ -1,0 +1,45 @@
+0.00.093.696 I srv  llama_server: initializing ...
+0.00.093.702 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.094.263 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.095.880 I srv    load_model: loading model 'models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf'
+0.00.970.136 I cmn          init: llama threadpool init, n_threads = 4
+0.09.779.622 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.09.784.317 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.09.784.344 I srv  server_run_i: model loaded
+0.09.784.356 I srv  server_on_li: listening on http://127.0.0.1:8080
+0.12.623.811 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.12.624.123 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+10.40.470.392 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.52, t = 627.85 s / 6.52 tokens per second
+19.47.734.999 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7321, progress = 0.93, t = 1175.11 s / 6.23 tokens per second
+20.40.104.433 W srv          stop: cancel task, id_task = 0
+Received second interrupt, terminating immediately.
+/Users/nurma/vscode_projects/inference_llm/.claude/worktrees/task-G18-server-engine/llama.cpp/ggml/src/ggml-metal/ggml-metal-device.m:1041: GGML_ASSERT([rsets->data count] == 0) failed
+WARNING: Using native backtrace. Set GGML_BACKTRACE_LLDB for more info.
+WARNING: GGML_BACKTRACE_LLDB may cause native MacOS Terminal.app to crash.
+See: https://github.com/ggml-org/llama.cpp/pull/17869
+0   libggml-base.0.29.0.dylib           0x000000010213d3d0 ggml_print_backtrace + 276
+1   libggml-base.0.29.0.dylib           0x00000001021b13c4 ggml_abort + 156
+2   libggml-metal.0.29.0.dylib          0x0000000103c8ae68 ggml_metal_device_id_token + 0
+3   libggml-metal.0.29.0.dylib          0x0000000103c8ba84 ggml_metal_device_free + 40
+4   libggml-metal.0.29.0.dylib          0x0000000103c8ebcc _ZNSt3__16vectorINS_10unique_ptrI17ggml_metal_device25ggml_metal_device_deleterEENS_9allocatorIS4_EEED1B9nqe220106Ev + 72
+5   libsystem_c.dylib                   0x000000019de19bb0 __cxa_finalize_ranges + 436
+6   libsystem_c.dylib                   0x000000019de1999c exit + 44
+7   libllama-server-impl.dylib          0x0000000102e7b378 _ZN12_GLOBAL__N_121realtime_conversation6handleERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE.cold.1 + 0
+8   libllama-server-impl.dylib          0x0000000102c92908 _ZL14signal_handleri + 80
+9   libsystem_platform.dylib            0x000000019df74144 _sigtramp + 56
+10  AGXMetalG16G_B0                     0x0000000231e90758 -[AGXG16GFamilyDevice newBufferWithBytes:length:options:] + 124
+11  libggml-metal.0.29.0.dylib          0x0000000103c9a574 ggml_metal_set_tensor_async + 84
+12  libllama.0.9.0.dylib                0x00000001039ea85c _ZN13llama_context18sched_copy_expertsEP12ggml_backendPK11ggml_tensorPS2_P11ggml_cgraphPv + 652
+13  libggml-base.0.29.0.dylib           0x000000010215e5dc _ZL29ggml_backend_sched_copy_inputP18ggml_backend_schedP24ggml_backend_sched_splitP11ggml_tensor + 476
+14  libggml-base.0.29.0.dylib           0x000000010215bd80 ggml_backend_sched_graph_compute_async + 540
+15  libllama.0.9.0.dylib                0x00000001039eed88 _ZN13llama_context13graph_computeEP11ggml_cgraphb + 180
+16  libllama.0.9.0.dylib                0x00000001039ee75c _ZN13llama_context14process_ubatchERK12llama_ubatch14llm_graph_typeP22llama_memory_context_iR11ggml_status + 516
+17  libllama.0.9.0.dylib                0x00000001039f03b4 _ZN13llama_context6decodeERK15llama_batch_ext + 2488
+18  libllama-server-impl.dylib          0x0000000102d82dec _ZNSt3__110__function6__funcIZN19server_context_impl6decodeERiiEUlvE_FvvEEclEv + 88
+19  libllama-server-impl.dylib          0x0000000102d1ff98 _ZN12server_queue14yield_to_queueEONSt3__18functionIFvvEEE + 176
+20  libllama-server-impl.dylib          0x0000000102d79490 _ZN19server_context_impl6decodeERii + 544
+21  libllama-server-impl.dylib          0x0000000102d78510 _ZN19server_context_impl12update_slotsEv + 964
+22  libllama-server-impl.dylib          0x0000000102d2044c _ZN12server_queue10start_loopEx + 384
+23  libllama-server-impl.dylib          0x0000000102c842dc _ZL10server_runR13common_paramsiPPcR11server_roleRK15server_run_opts + 12308
+24  libllama-server-impl.dylib          0x0000000102c8121c _Z12llama_serveriPPc + 252
+25  dyld                                0x000000019db93e80 start + 6688

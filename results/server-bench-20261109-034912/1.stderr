@@ -1,0 +1,37 @@
+0.00.170.205 I srv  llama_server: initializing ...
+0.00.170.210 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.173.459 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.175.704 I srv    load_model: loading model 'models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf'
+0.01.372.252 I cmn          init: llama threadpool init, n_threads = 4
+0.09.212.823 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.09.223.211 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.09.223.354 I srv  server_run_i: model loaded
+0.09.223.362 I srv  server_on_li: listening on http://127.0.0.1:8091
+0.10.043.280 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.10.043.313 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.32.245.247 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     27, progress = 0.87, t =  22.20 s / 1.22 tokens per second
+0.51.856.961 I slot print_timing: id  0 | task 0 | prompt eval time =   29998.74 ms /    31 tokens (  967.70 ms per token,     1.03 tokens per second)
+0.51.856.965 I slot print_timing: id  0 | task 0 |        eval time =   11814.70 ms /    16 tokens (  787.65 ms per token,     1.27 tokens per second)
+0.51.856.965 I slot print_timing: id  0 | task 0 |       total time =   41813.45 ms /    47 tokens
+0.51.856.965 I slot print_timing: id  0 | task 0 |    graphs reused =         15
+0.51.856.966 I slot print_timing: id  0 | task 0 |   graph reallocs =          2    /     0        (same size) / (changed size)
+0.51.857.055 I slot      release: id  0 | task 0 | stop processing: n_tokens = 46, truncated = 0
+0.51.860.977 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 46, t_last = 465759957691
+0.51.943.455 I slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+1.25.770.647 I slot print_timing: id  0 | task 18 | prompt processing, n_tokens =     33, progress = 0.89, t =  33.83 s / 0.98 tokens per second
+1.56.992.075 I slot print_timing: id  0 | task 18 | prompt eval time =   41475.22 ms /    37 tokens ( 1120.95 ms per token,     0.89 tokens per second)
+1.56.992.078 I slot print_timing: id  0 | task 18 |        eval time =   23573.36 ms /    32 tokens (  760.43 ms per token,     1.32 tokens per second)
+1.56.992.078 I slot print_timing: id  0 | task 18 |       total time =   65048.58 ms /    69 tokens
+1.56.992.078 I slot print_timing: id  0 | task 18 |    graphs reused =         45
+1.56.992.079 I slot print_timing: id  0 | task 18 |   graph reallocs =          2    /     0        (same size) / (changed size)
+1.56.992.227 I slot      release: id  0 | task 18 | stop processing: n_tokens = 68, truncated = 0
+1.56.996.604 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 68, t_last = 465825092863
+1.57.074.247 I slot launch_slot_: id  0 | task 52 | processing task, is_child = 0
+2.27.618.884 I slot print_timing: id  0 | task 52 | prompt processing, n_tokens =     36, progress = 0.90, t =  30.54 s / 1.18 tokens per second
+2.57.346.749 I slot print_timing: id  0 | task 52 | prompt eval time =   37749.46 ms /    40 tokens (  943.74 ms per token,     1.06 tokens per second)
+2.57.346.752 I slot print_timing: id  0 | task 52 |        eval time =   22522.97 ms /    32 tokens (  726.55 ms per token,     1.38 tokens per second)
+2.57.346.753 I slot print_timing: id  0 | task 52 |       total time =   60272.43 ms /    72 tokens
+2.57.346.753 I slot print_timing: id  0 | task 52 |    graphs reused =         75
+2.57.346.753 I slot print_timing: id  0 | task 52 |   graph reallocs =          2    /     0        (same size) / (changed size)
+2.57.346.895 I slot      release: id  0 | task 52 | stop processing: n_tokens = 71, truncated = 0
+2.57.357.082 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,39 @@
+date: 2026-11-09 04:05:14 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 0-2 -- hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 9d7fa5fc8 4 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: data/prefill_prompts.txt 0-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 04:05:16
+  gpu util: 5%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    12.6 621M   WindowServer    
+  14464  7.2  418M-  2.1.319         
+  52723  6.2  3936K+ top             
+  16999  5.0  363M   2.1.319         
+  0      3.8  23M+   kernel_task     
+  99691  3.1  470M-  cmux            
+  51662  3.1  432M+  2.1.319         
+  578    2.9  34M    coreaudiod      
+  system (not in the sum): WindowServer 13, kernel_task 4
+  foreign CPU: 21% of a core (2.1.319 7, 2.1.319 5, cmux 3, 2.1.319 3, coreaudiod 3)
+background after: 04:06:50
+  gpu util: 21%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  55074  25.3 7264K+ donotdisturbd   
+  418    19.2 680M+  WindowServer    
+  0      17.2 23M-   kernel_task     
+  55081  6.6  3936K+ top             
+  72169  6.0  10M+   spotlightknowled
+  31550  5.6  13M+   NeptuneOneWallpa
+  422    4.7  117M-  loginwindow     
+  16999  4.1  373M+  2.1.319         
+  system (not in the sum): WindowServer 19, kernel_task 17
+  foreign CPU: 46% of a core (donotdisturbd 25, spotlightknowled 6, NeptuneOneWallpa 6, loginwindow 5, 2.1.319 4)

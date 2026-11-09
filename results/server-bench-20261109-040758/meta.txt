@@ -1,0 +1,40 @@
+date: 2026-11-09 04:07:58 +0500
+command: ./bench_server.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-1 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 9d7fa5fc8 4 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+memory: System-wide memory free percentage: 76%
+prompts: data/prefill_prompts.txt 1-1, 32 generated tokens each, 1 warmup prompt per mode
+background before: 04:07:59
+  gpu util: 13%
+  memory: System-wide memory free percentage: 76%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  15.6 378M+  cmux            
+  418    11.1 672M   WindowServer    
+  16999  6.3  363M   2.1.319         
+  55491  6.2  3888K+ top             
+  31550  6.0  14M    NeptuneOneWallpa
+  0      5.1  23M    kernel_task     
+  55079  3.5  227M+  VTDecoderXPCServ
+  578    3.0  34M    coreaudiod      
+  system (not in the sum): WindowServer 11, kernel_task 5
+  foreign CPU: 34% of a core (cmux 16, 2.1.319 6, NeptuneOneWallpa 6, VTDecoderXPCServ 4, coreaudiod 3)
+dirty: before: foreign CPU 34% of a core > 30% (cmux 16, 2.1.319 6, NeptuneOneWallpa 6, VTDecoderXPCServ 4, coreaudiod 3)
+background after: 04:10:19
+  gpu util: 13%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  31.4 378M+  cmux            
+  418    11.0 672M   WindowServer    
+  31550  6.6  15M-   NeptuneOneWallpa
+  0      5.5  23M    kernel_task     
+  58971  5.4  3904K+ top             
+  16999  4.3  373M+  2.1.319         
+  14464  4.1  419M   2.1.319         
+  55079  3.5  230M   VTDecoderXPCServ
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 50% of a core (cmux 31, NeptuneOneWallpa 7, 2.1.319 4, 2.1.319 4, VTDecoderXPCServ 4)

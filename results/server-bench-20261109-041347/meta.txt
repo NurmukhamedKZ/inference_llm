@@ -1,0 +1,39 @@
+date: 2026-11-09 04:13:47 +0500
+command: ./bench_server.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 0-2 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork be18466f4 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: data/prefill_prompts.txt 0-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 04:13:49
+  gpu util: 13%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.6 672M   WindowServer    
+  16999  6.8  378M+  2.1.319         
+  64075  6.1  3840K+ top             
+  31550  5.7  14M-   NeptuneOneWallpa
+  0      5.4  24M    kernel_task     
+  55079  3.7  228M+  VTDecoderXPCServ
+  578    3.0  34M    coreaudiod      
+  80109  0.8  6416K  UniversalControl
+  system (not in the sum): WindowServer 11, kernel_task 5
+  foreign CPU: 20% of a core (2.1.319 7, NeptuneOneWallpa 6, VTDecoderXPCServ 4, coreaudiod 3, UniversalControl 1)
+background after: 04:15:29
+  gpu util: 13%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.7 672M-  WindowServer    
+  16999  6.9  369M+  2.1.319         
+  66587  6.2  3856K+ top             
+  31550  6.2  16M-   NeptuneOneWallpa
+  0      5.3  23M    kernel_task     
+  55079  3.4  230M+  VTDecoderXPCServ
+  578    2.9  34M    coreaudiod      
+  99691  2.5  378M+  cmux            
+  system (not in the sum): WindowServer 11, kernel_task 5
+  foreign CPU: 22% of a core (2.1.319 7, NeptuneOneWallpa 6, VTDecoderXPCServ 3, coreaudiod 3, cmux 2)

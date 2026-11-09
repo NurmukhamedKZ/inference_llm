@@ -1,0 +1,39 @@
+date: 2026-11-09 04:15:29 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 0-2 -- hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork be18466f4 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: data/prefill_prompts.txt 0-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 04:15:30
+  gpu util: 13%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    10.3 672M+  WindowServer    
+  31550  7.4  16M-   NeptuneOneWallpa
+  16999  6.7  369M+  2.1.319         
+  66634  5.7  3840K+ top             
+  0      5.5  23M    kernel_task     
+  55079  3.5  230M+  VTDecoderXPCServ
+  578    2.9  34M    coreaudiod      
+  99691  0.7  378M   cmux            
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 21% of a core (NeptuneOneWallpa 7, 2.1.319 7, VTDecoderXPCServ 4, coreaudiod 3, cmux 1)
+background after: 04:17:12
+  gpu util: 13%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  1      12.6 26M    launchd         
+  418    10.7 672M   WindowServer    
+  69198  6.3  3840K+ top             
+  0      6.2  23M-   kernel_task     
+  31550  6.1  15M-   NeptuneOneWallpa
+  55079  3.6  230M+  VTDecoderXPCServ
+  16999  3.4  377M+  2.1.319         
+  578    3.1  34M    coreaudiod      
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 29% of a core (launchd 13, NeptuneOneWallpa 6, VTDecoderXPCServ 4, 2.1.319 3, coreaudiod 3)

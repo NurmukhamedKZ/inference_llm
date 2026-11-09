@@ -1,0 +1,40 @@
+date: 2026-11-09 06:02:12 +0500
+command: ./bench_server.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 8 0-2 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork be18466f4 1 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2625.31M  free = 1470.69M  (encrypted)
+memory: System-wide memory free percentage: 81%
+prompts: data/prefill_prompts.txt 0-2, 8 generated tokens each, 1 warmup prompt per mode
+background before: 06:02:13
+  gpu util: 57%
+  memory: System-wide memory free percentage: 81%
+  swap: total = 4096.00M  used = 2625.31M  free = 1470.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  16.1 381M-  cmux            
+  3447   6.4  4064K+ top             
+  668    5.0  131M   Finder          
+  16999  3.2  406M+  2.1.319         
+  51662  2.5  417M   2.1.319         
+  0      2.5  23M    kernel_task     
+  578    2.4  34M    coreaudiod      
+  489    1.1  7665K+ mDNSResponder   
+  system (not in the sum): kernel_task 2
+  foreign CPU: 30% of a core (cmux 16, Finder 5, 2.1.319 3, 2.1.319 2, coreaudiod 2, mDNSResponder 1)
+dirty: before: foreign CPU 30% of a core > 30% (cmux 16, Finder 5, 2.1.319 3, 2.1.319 2, coreaudiod 2, mDNSResponder 1)
+background after: 06:03:48
+  gpu util: 0%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  29.6 381M+  cmux            
+  16999  7.4  418M-  2.1.319         
+  5922   5.9  4064K+ top             
+  0      2.6  23M+   kernel_task     
+  578    2.5  34M    coreaudiod      
+  51662  2.2  418M+  2.1.319         
+  485    2.0  19M    airportd        
+  80300  2.0  2016K- sysmond         
+  system (not in the sum): kernel_task 3
+  foreign CPU: 46% of a core (cmux 30, 2.1.319 7, coreaudiod 2, 2.1.319 2, airportd 2, sysmond 2)

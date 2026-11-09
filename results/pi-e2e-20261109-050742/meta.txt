@@ -1,0 +1,36 @@
+date: 2026-11-09 05:07:42 +0500
+mode: ./serve.sh 
+workdir: /var/folders/nw/yjct11rn2lq_yqyn7t95tx0w0000gn/T/tmp.hQkgrJYBdj
+swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+background before: 05:07:43
+  gpu util: 13%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  1      18.8 26M+   launchd         
+  418    10.8 672M   WindowServer    
+  31550  7.8  14M    NeptuneOneWallpa
+  0      6.3  23M+   kernel_task     
+  91125  6.1  3888K+ top             
+  16999  3.9  392M-  2.1.319         
+  55079  3.4  231M   VTDecoderXPCServ
+  578    3.1  34M    coreaudiod      
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 37% of a core (launchd 19, NeptuneOneWallpa 8, 2.1.319 4, VTDecoderXPCServ 3, coreaudiod 3)
+dirty: before: foreign CPU 37% of a core > 30% (launchd 19, NeptuneOneWallpa 8, 2.1.319 4, VTDecoderXPCServ 3, coreaudiod 3)
+swap after: total = 3072.00M  used = 1349.31M  free = 1722.69M  (encrypted)
+background after: 05:11:15
+  gpu util: 62%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 1349.31M  free = 1722.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  21.1 381M-  cmux            
+  418    10.9 672M   WindowServer    
+  31550  6.4  15M-   NeptuneOneWallpa
+  0      5.7  23M    kernel_task     
+  91997  5.6  3888K+ top             
+  16999  5.3  390M+  2.1.319         
+  55079  3.4  230M+  VTDecoderXPCServ
+  668    3.3  131M   Finder          
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 39% of a core (cmux 21, NeptuneOneWallpa 6, 2.1.319 5, VTDecoderXPCServ 3, Finder 3)

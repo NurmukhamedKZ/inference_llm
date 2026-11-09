@@ -1,12 +1,16 @@
 #!/bin/zsh
-# OpenAI-compatible server for agents (pi): llama-server from the fork with our env patches, under heavy.sh
-# (holds the lock while it runs - stop it before any benchmark). Usage: ./serve.sh [port=8080]
-# A11 no WILLNEED at load, G16 E-core helpers, G8 core on Metal for prompt batches.
-# Not our best engine: no hybrid hints / pinned core (those live in stream_bench) - generation ~2-2.5 tok/s.
+# OpenAI-compatible server for agents (pi): llama-server from the fork with our engine, under heavy.sh
+# (holds the lock while it runs - stop it before any benchmark). Usage: ./serve.sh [-o] [port=8080]
+# G18: LLAMA_EXPERT_STREAM=8 - chosen experts pread in 8 threads for a prompt batch (A1), F_RDADVISE for one
+# token (A2); LLAMA_PIN_CORE=1 - the core mlocked (C1); -ub 2048 - a prompt reads the experts once per 2048
+# tokens (A6). A11 no WILLNEED at load, G16 E-core helpers, G8 core on Metal for prompt batches.
+# -o: the old mode (before G18: no expert stream, no pinned core, -ub 512), for A/B.
 cd ${0:A:h}
+engine=(LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1) ub=2048
+[[ ${1:-} == -o ]] && { engine=() ub=512; shift; }
 D=results/server-$(date +%Y%m%d-%H%M%S); mkdir -p $D
 print "log: $D/server.log"
-LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 exec ./heavy.sh llama.cpp/build/bin/llama-server \
+exec env $engine LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 ./heavy.sh llama.cpp/build/bin/llama-server \
   -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf \
-  -lm mmap --no-repack -ngl 0 -t 4 -c 32768 -np 1 -ub 512 --jinja --reasoning-budget 0 \
+  -lm mmap --no-repack -ngl 0 -t 4 -c 32768 -np 1 -b 4096 -ub $ub --jinja --reasoning-budget 0 \
   --host 127.0.0.1 --port ${1:-8080} >> $D/server.log 2>&1

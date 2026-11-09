@@ -1,0 +1,39 @@
+date: 2026-11-09 06:06:14 +0500
+command: ./bench_server.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 9bfc7b1c7 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+memory: System-wide memory free percentage: 79%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 06:06:15
+  gpu util: 0%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  9649   6.7  4064K+ top             
+  16999  4.8  406M+  2.1.319         
+  578    2.4  34M    coreaudiod      
+  0      1.7  23M    kernel_task     
+  709    1.1  8256K  wifip2pd        
+  99691  0.8  381M+  cmux            
+  724    0.8  34M-   sharingd        
+  51662  0.5  418M   2.1.319         
+  system (not in the sum): kernel_task 2
+  foreign CPU: 10% of a core (2.1.319 5, coreaudiod 2, wifip2pd 1, cmux 1, sharingd 1, 2.1.319 0)
+background after: 06:07:29
+  gpu util: 0%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  16999  8.1  407M-  2.1.319         
+  11509  6.2  4064K+ top             
+  578    2.4  34M    coreaudiod      
+  99691  2.2  381M-  cmux            
+  0      2.1  23M    kernel_task     
+  51662  1.2  417M   2.1.319         
+  411    0.9  11M+   bluetoothd      
+  14464  0.4  407M   2.1.319         
+  system (not in the sum): kernel_task 2
+  foreign CPU: 15% of a core (2.1.319 8, coreaudiod 2, cmux 2, 2.1.319 1, bluetoothd 1, 2.1.319 0)

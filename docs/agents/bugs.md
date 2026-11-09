@@ -14,6 +14,14 @@
 - **Как ловили:** замер, повтор, сверка.
 ```
 
+## Callback на `ffn_moe_topk` меняет PPL батча: 7.6777 → 7.6789 (G18)
+
+- **Симптом:** `llama-perplexity` форка с `LLAMA_EXPERT_STREAM` — PPL 7.6789 / 4.5707 (8 кусков), без него 7.6777 / 4.5688; с G8 4.5691 против 4.5619 (ΔPPL +0,0072). Генерация (1 токен) — бит в бит. Те же 7.6789 / 4.5707 / 4.5691 — у всех режимов `stream_bench` с callback (`IMPROVEMENTS.md`, «7,6789 против 7,6777» считалось расхождением драйвера).
+- **Корень:** на батче ≥ 32 маршрутизация MoE идёт на Metal одним ядром `GGML_METAL_FUSION_TOPK_MOE` (softmax → argsort → view `topk` → get_rows → sum/clamp/div → reshape, `ggml-metal-fusion.cpp:352`); callback, спрашивающий `ffn_moe_topk`, режет граф (`ggml-backend.cpp:2170`, `ggml_graph_view`) посреди шаблона — цепочка считается без слияния, другое округление. Доказательство: `stream_bench --ppl --chunks 1` `none` 7.6777, `observe` 7.6789; с `GGML_METAL_FUSION_DISABLE=1` оба 7.6789 (`results/g18-ppl-*/cut-experiment.txt`).
+- **Исправление:** `common/expert-stream.cpp` спрашивает конец цепочки — `ffn_moe_weights_norm-L (reshaped)`, сразу перед `MUL_MAT_ID`, а id берёт из запомненного `ffn_moe_topk-L`; если у модели `MUL_MAT_ID` на этих id идёт раньше — откат на разрез по `topk` с предупреждением. PPL с включением = без: 7.6777 / 9.5614, с G8 7.7160 / 9.5958. `stream_bench.cpp` не исправлен (спрашивает `ffn_moe_topk`).
+- **Класс:** callback графа меняет вычисления — разрез графа ломает слияния бэкенда.
+- **Как ловили:** парная PPL с включением и без через один и тот же `llama-perplexity`, затем `GGML_METAL_FUSION_DISABLE`.
+
 ## Swapouts +8 ГБ за один прогон `stream_bench --repack-core` (B7)
 
 - **Симптом:** прогон пола `observe --pin --fixed --repack-core` (1 промпт × 100 токенов) шёл 12 мин вместо ~40 с; swapouts +8 046 МБ по `vm_stat` до/после, swap 2,0 → 8,1 ГБ.

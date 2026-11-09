@@ -1,0 +1,12 @@
+0.00.767.956 I expert stream: core pinned, 4.41 GB
+0.00.768.051 I expert stream: 48 layers x 512 experts, 8 read threads
+0.00.816.608 I cmn          init: llama threadpool init, n_threads = 4
+0.01.587.005 I 
+0.01.587.038 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.01.587.046 I perplexity: tokenizing the input ..
+0.01.597.978 I perplexity: tokenization took 10.93 ms
+0.01.597.983 I perplexity: calculating perplexity over 8 chunks, n_ctx=512, batch_size=2048, n_seq=4
+1.42.978.456 I perplexity: 101.38 seconds per pass - ETA 3.37 minutes
+[1]7.6789,[2]9.5936,[3]6.6818,[4]5.8629,[5]5.5274,[6]5.1236,[7]4.7275,[8]4.5707,
+3.34.478.398 I Final estimate: PPL = 4.5707 +/- 0.24356
+

@@ -1,0 +1,39 @@
+date: 2026-11-09 06:05:02 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 9bfc7b1c7 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+memory: System-wide memory free percentage: 79%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 06:05:03
+  gpu util: 0%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  7852   6.4  4064K+ top             
+  16999  3.5  410M+  2.1.319         
+  578    2.3  34M    coreaudiod      
+  0      2.2  23M    kernel_task     
+  97641  1.3  15M+   PerfPowerService
+  99691  1.2  381M   cmux            
+  51662  0.9  417M   2.1.319         
+  386    0.7  7440K+ contextstored   
+  system (not in the sum): kernel_task 2
+  foreign CPU: 10% of a core (2.1.319 4, coreaudiod 2, PerfPowerService 1, cmux 1, 2.1.319 1, contextstored 1)
+background after: 06:06:14
+  gpu util: 0%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  9604   5.2  4064K+ top             
+  16999  4.8  406M+  2.1.319         
+  14464  3.4  407M   2.1.319         
+  578    2.3  34M    coreaudiod      
+  0      1.9  23M-   kernel_task     
+  51662  1.7  418M   2.1.319         
+  99691  1.4  381M   cmux            
+  423    0.8  13M+   runningboardd   
+  system (not in the sum): kernel_task 2
+  foreign CPU: 14% of a core (2.1.319 5, 2.1.319 3, coreaudiod 2, 2.1.319 2, cmux 1, runningboardd 1)

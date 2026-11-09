@@ -1,0 +1,39 @@
+date: 2026-11-09 06:03:48 +0500
+command: ./bench_server.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 9bfc7b1c7 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+memory: System-wide memory free percentage: 79%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 06:03:49
+  gpu util: 0%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  5969   5.9  4064K+ top             
+  16999  4.4  418M+  2.1.319         
+  578    2.3  34M    coreaudiod      
+  0      1.5  23M    kernel_task     
+  51662  1.0  418M   2.1.319         
+  553    0.7  35M    com.apple.Driver
+  14464  0.5  407M   2.1.319         
+  423    0.2  13M    runningboardd   
+  system (not in the sum): kernel_task 2
+  foreign CPU: 9% of a core (2.1.319 4, coreaudiod 2, 2.1.319 1, com.apple.Driver 1, 2.1.319 0, runningboardd 0)
+background after: 06:05:02
+  gpu util: 0%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 2617.31M  free = 1478.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  572    7.3  35M+   mds_stores      
+  422    6.4  140M-  loginwindow     
+  7803   5.8  4064K+ top             
+  16999  4.7  409M+  2.1.319         
+  0      3.5  23M    kernel_task     
+  578    2.5  34M    coreaudiod      
+  7799   2.3  3088K+ mdworker_shared 
+  418    1.6  569M   WindowServer    
+  system (not in the sum): kernel_task 4, WindowServer 2
+  foreign CPU: 23% of a core (mds_stores 7, loginwindow 6, 2.1.319 5, coreaudiod 2, mdworker_shared 2)

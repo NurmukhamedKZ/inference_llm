@@ -1,0 +1,40 @@
+date: 2026-11-09 03:49:12 +0500
+command: ./bench_server.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 32 1-2 -- LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 9d7fa5fc8 4 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1353.81M  free = 1718.19M  (encrypted)
+memory: System-wide memory free percentage: 69%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 03:49:13
+  gpu util: 4%
+  memory: System-wide memory free percentage: 69%
+  swap: total = 3072.00M  used = 1353.81M  free = 1718.19M  (encrypted)
+  PID    %CPU  MEM    COMMAND         
+  26545  143.2 403M+  node            
+  572    28.5  37M+   mds_stores      
+  351    24.7  6688K+ fseventsd       
+  1      22.5  26M+   launchd         
+  376    19.4  37M+   mds             
+  0      13.8  23M-   kernel_task     
+  418    11.0  680M+  WindowServer    
+  668    8.6   137M+  Finder          
+  system (not in the sum): kernel_task 14, WindowServer 11
+  foreign CPU: 247% of a core (node 143, mds_stores 28, fseventsd 25, launchd 22, mds 19, Finder 9)
+dirty: before: foreign CPU 247% of a core > 30% (node 143, mds_stores 28, fseventsd 25, launchd 22, mds 19, Finder 9)
+background after: 03:54:05
+  gpu util: 8%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 3072.00M  used = 1357.31M  free = 1714.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  99691  27.7 559M+  cmux            
+  418    24.4 621M+  WindowServer    
+  35542  15.5 115M+  node            
+  0      7.1  23M-   kernel_task     
+  35632  4.0  4128K+ top             
+  16999  3.7  444M-  2.1.319         
+  578    3.2  34M    coreaudiod      
+  14464  2.4  359M+  2.1.319         
+  system (not in the sum): WindowServer 24, kernel_task 7
+  foreign CPU: 53% of a core (cmux 28, node 16, 2.1.319 4, coreaudiod 3, 2.1.319 2)

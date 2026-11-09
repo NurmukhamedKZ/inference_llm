@@ -1,0 +1,1 @@
+LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 llama.cpp/build/bin/llama-server -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf -lm mmap --no-repack -ngl 0 -t 4 -c 32768 -np 1 -b 4096 --jinja --reasoning-budget 0 --host 127.0.0.1 --port 8091 -ub 512
