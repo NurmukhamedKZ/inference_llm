@@ -617,13 +617,48 @@ static std::set<int> apply_q1(ggml_tensor * wt) {
     return keep;
 }
 
+// G19, the cut as in the fork's common/expert-stream.cpp (G18): not at ffn_moe_topk itself - on Metal (a prompt
+// batch) softmax -> argsort -> topk -> get_rows -> sum/clamp/div -> reshape is one fused kernel
+// (GGML_METAL_FUSION_TOPK_MOE), and a cut inside it runs the chain unfused: other rounding, PPL 7.6777 -> 7.6789.
+// The cut goes after the chain's last node, "ffn_moe_weights_norm-L (reshaped)", right before the expert matmuls;
+// the ids are read from the layer's topk tensor seen earlier in the same graph. A model whose chain ends elsewhere
+// is caught at its first MUL_MAT_ID on these ids before the callback ran: from then on the cut is at topk.
+// --fixed and --q1 rewrite the top-k before the chain uses it: they always cut at topk.
+static std::vector<ggml_tensor *> topk_of;  // [layer] this graph's ffn_moe_topk, nullptr once fetched
+static bool cut_at_topk = false;
+
+static ggml_tensor * chain_end_topk(ggml_tensor * t, int * L) {  // "ffn_moe_weights_norm-L (reshaped)" -> its topk
+    int n = 0;
+    if (sscanf(t->name, "ffn_moe_weights_norm-%d (reshaped)%n", L, &n) != 1 || n == 0 || t->name[n] ||
+        *L < 0 || *L >= n_layer) return nullptr;
+    return topk_of[*L];
+}
+
 static bool on_tensor(ggml_tensor * t, bool ask, void *) {
     std::string kind;
     int L = layer_of(t->name, &kind);
+    ggml_tensor * end_topk = nullptr;  // set at the chain's end: the ids come from this layer's topk
+    if (!cut_at_topk) {
+        if (kind == "ffn_moe_topk" && L >= 0 && L < n_layer) {
+            if (ask) topk_of[L] = t;
+            kind.clear();  // not cut here
+        } else if (ask && t->op == GGML_OP_MUL_MAT_ID) {
+            for (auto & k : topk_of)
+                if (k && t->src[2] == k) {
+                    fprintf(stderr, "%s comes before the routing chain's end, cutting at ffn_moe_topk\n", t->name);
+                    cut_at_topk = true;
+                    k = nullptr;
+                }
+        } else if ((end_topk = chain_end_topk(t, &L))) {
+            kind = "ffn_moe_topk";
+            if (!ask) topk_of[L] = nullptr;
+        }
+    }
     bool want = kind == "ffn_moe_topk" || (predict_k > 0 && kind == "hc_mixed") ||
                 ((q1_thr > 0 || extra_sync) && kind == "ffn_moe_weights_norm");
     if (ask) return want || op_times;
     if (op_times) op_record(t);
+    if (end_topk) t = end_topk;
     if (!want || L < 0) return true;
     method = mode != "hybrid" ? mode : (t->ne[1] > 1 ? "pread" : "rdadvise");
     in_batch = t->ne[1] > 1;
@@ -792,6 +827,17 @@ static int selftest() {  // P6 pick(): every range resident, none, limit below k
     assert(read_whole_layer(512, 512, 0.3f));
     assert(read_whole_layer(256, 512, 0.5f) && !read_whole_layer(255, 512, 0.5f));
     assert(!read_whole_layer(512, 512, 0));
+    // G19 chain end: only "ffn_moe_weights_norm-L (reshaped)" of a layer whose topk was seen
+    n_layer = 48;
+    ggml_tensor k{}, e{};
+    topk_of.assign(n_layer, nullptr);
+    topk_of[12] = &k;
+    int L = -1;
+    auto at = [&](const char * name) { snprintf(e.name, sizeof e.name, "%s", name); return chain_end_topk(&e, &L); };
+    assert(at("ffn_moe_weights_norm-12 (reshaped)") == &k && L == 12);
+    assert(!at("ffn_moe_weights_norm-12") && !at("ffn_moe_weights_norm-12 (reshaped) (view)"));
+    assert(!at("ffn_moe_weights_norm-3 (reshaped)") && !at("ffn_moe_weights_norm-48 (reshaped)"));
+    assert(!at("ffn_moe_weights_sum-12 (reshaped)"));
     printf("selftest ok\n");
     return 0;
 }
@@ -884,6 +930,8 @@ int main(int argc, char ** argv) {
     double pinned_gb = pin ? pin_core() : 0, pin_s = secs(tp, clk::now());
     if (mode == "pread" || mode == "hybrid") pool = new Pool(n_threads_io, n_layer);
     hc_x.assign(n_layer, {});
+    topk_of.assign(n_layer, nullptr);
+    cut_at_topk = fixed || q1_thr > 0;
     if (predict_k > 0) predictor = new Predictor();
     if (hint_threads > 0) hinter = new Hinter(hint_threads);
 

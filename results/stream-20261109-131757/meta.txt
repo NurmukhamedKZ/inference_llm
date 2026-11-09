@@ -1,0 +1,39 @@
+date: 2026-11-09 13:17:57 +0500
+command: ./bench_stream.sh models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf 48 1-3 -- hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 7d4acd7c8 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2169.56M  free = 902.44M  (encrypted)
+memory: System-wide memory free percentage: 77%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 13:17:59
+  gpu util: 0%
+  memory: System-wide memory free percentage: 77%
+  swap: total = 3072.00M  used = 2169.56M  free = 902.44M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  90560  5.7  4128K+ top             
+  14464  3.6  380M   2.1.319         
+  578    2.4  34M    coreaudiod      
+  0      2.4  23M    kernel_task     
+  99691  2.3  496M+  cmux            
+  418    2.1  601M   WindowServer    
+  82950  1.8  85M+   Activity Monitor
+  51662  0.8  400M   2.1.319         
+  system (not in the sum): kernel_task 2, WindowServer 2
+  foreign CPU: 11% of a core (2.1.319 4, coreaudiod 2, cmux 2, Activity Monitor 2, 2.1.319 1)
+background after: 13:19:11
+  gpu util: 4%
+  memory: System-wide memory free percentage: 75%
+  swap: total = 3072.00M  used = 2169.56M  free = 902.44M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  418    9.4  610M   WindowServer    
+  92292  6.5  4112K+ top             
+  99691  4.0  491M   cmux            
+  0      3.9  23M    kernel_task     
+  14464  3.0  387M   2.1.319         
+  578    2.7  34M    coreaudiod      
+  83994  1.2  333M-  2.1.319         
+  553    1.2  36M-   com.apple.Driver
+  system (not in the sum): WindowServer 9, kernel_task 4
+  foreign CPU: 12% of a core (cmux 4, 2.1.319 3, coreaudiod 3, 2.1.319 1, com.apple.Driver 1)

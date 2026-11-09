@@ -1,0 +1,5 @@
+none1: "ppl":7.6777
+hybrid1: "ppl":7.6777
+g8-hybrid1: "ppl":7.7160
+hybrid8: "ppl":4.5688
+g8-hybrid8: "ppl":4.5619
