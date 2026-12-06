@@ -1,0 +1,40 @@
+date: 2026-12-06 11:34:19 +0500
+command: ./bench_stream.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 32 1-2 -- none none --gpu hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 917435371 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2682.88M  free = 389.12M  (encrypted)
+memory: System-wide memory free percentage: 68%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 11:34:21
+  gpu util: 56%
+  memory: System-wide memory free percentage: 67%
+  swap: total = 3072.00M  used = 2682.88M  free = 389.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  55950  55.7 91M-   Telegram        
+  56257  43.0 188M+  2.1.337         
+  670    41.2 1242M+ cmux            
+  404    24.3 787M+  WindowServer    
+  0      16.1 65M+   kernel_task     
+  63197  4.9  363M-  2.1.337         
+  56320  4.5  4768K+ top             
+  875    2.4  21M+   CursorUIViewServ
+  system (not in the sum): WindowServer 24, kernel_task 16
+  foreign CPU: 147% of a core (Telegram 56, 2.1.337 43, cmux 41, 2.1.337 5, CursorUIViewServ 2)
+dirty: before: foreign CPU 147% of a core > 30% (Telegram 56, 2.1.337 43, cmux 41, 2.1.337 5, CursorUIViewServ 2)
+background after: 11:38:48
+  gpu util: 9%
+  memory: System-wide memory free percentage: 55%
+  swap: total = 3072.00M  used = 2570.88M  free = 501.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  404    39.2 630M+  WindowServer    
+  55469  37.0 441M+  plugin-container
+  848    17.8 35M+   corespeechd     
+  55430  14.1 585M+  Firefox GPU Help
+  0      12.0 65M    kernel_task     
+  536    10.4 35M+   coreaudiod      
+  55420  9.9  360M+  firefox         
+  64400  6.2  4576K+ top             
+  system (not in the sum): WindowServer 39, kernel_task 12
+  foreign CPU: 89% of a core (plugin-container 37, corespeechd 18, Firefox GPU Help 14, coreaudiod 10, firefox 10)

@@ -1,0 +1,40 @@
+date: 2026-12-06 11:39:18 +0500
+command: ./bench_stream.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 32 1-2 -- none --offload-core none --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 917435371 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2570.88M  free = 501.12M  (encrypted)
+memory: System-wide memory free percentage: 66%
+prompts: data/trace_prompts.txt 1-2, 32 generated tokens each, 1 warmup prompt per mode
+background before: 11:39:19
+  gpu util: 10%
+  memory: System-wide memory free percentage: 66%
+  swap: total = 3072.00M  used = 2570.88M  free = 501.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  55498  33.6 873M-  plugin-container
+  670    13.3 1114M- cmux            
+  404    13.0 630M   WindowServer    
+  536    11.2 35M    coreaudiod      
+  55469  10.6 466M+  plugin-container
+  848    8.4  34M    corespeechd     
+  55430  8.3  590M-  Firefox GPU Help
+  0      8.1  65M    kernel_task     
+  system (not in the sum): WindowServer 13, kernel_task 8
+  foreign CPU: 85% of a core (plugin-container 34, cmux 13, coreaudiod 11, plugin-container 11, corespeechd 8, Firefox GPU Help 8)
+dirty: before: foreign CPU 85% of a core > 30% (plugin-container 34, cmux 13, coreaudiod 11, plugin-container 11, corespeechd 8, Firefox GPU Help 8)
+background after: 11:43:02
+  gpu util: 1%
+  memory: System-wide memory free percentage: 59%
+  swap: total = 3072.00M  used = 2570.88M  free = 501.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  70949  7.1  4592K+ top             
+  55469  4.4  413M+  plugin-container
+  19778  3.6  282M+  2.1.335         
+  0      3.5  65M+   kernel_task     
+  63197  3.2  369M   2.1.337         
+  55420  1.8  339M-  firefox         
+  404    1.3  654M   WindowServer    
+  670    1.2  1172M  cmux            
+  system (not in the sum): kernel_task 4, WindowServer 1
+  foreign CPU: 14% of a core (plugin-container 4, 2.1.335 4, 2.1.337 3, firefox 2, cmux 1)

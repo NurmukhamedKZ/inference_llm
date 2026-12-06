@@ -48,7 +48,7 @@
 // Prefill (task A6-A5): --batch N (longest prompt, default 4096) and --ubatch N (llama.cpp's piece
 //   of the prompt per graph run, default 2048 since G8-A6: a 2048-token prompt reads the experts once
 //   instead of 4 times, x2 prefill; 4096 costs generation 4-5% - its Metal buffer is wired memory);
-//   --layer-read FRAC (pread for a prompt batch): a layer whose chosen experts are >= FRAC of 512 is
+//   --layer-read FRAC (pread for a prompt batch): a layer whose chosen experts are >= FRAC of all is
 //   read whole, three expert tensors in 16 MB chunks (A5; 0 = off). --selftest checks that rule.
 //   --layer-ahead N: a prompt batch of >= N tokens reads every layer whole and queues the next layer
 //   in the background while this one computes (A5, two buffers).
@@ -72,6 +72,7 @@
 // --show FILE: every token the model sees in a measured prompt, written to FILE (e.g. /dev/fd/3) as it
 //   comes: the whole chat-templated prompt, then each sampled token, special ones (<|im_end|>) included.
 //   --show-split: each token as [piece], newlines inside a piece as \n.
+// Chat format from the GGUF's template: Flash-Next ChatML, or Qwen4 (system "Reasoning effort is set to off|high.").
 // --think: thinking mode - the prompt ends with an open <think>\n (the chat template's default) and
 //   sampling is the card's thinking setting (temp 1.0, top_p 0.95, top_k 20); default: empty think block,
 //   temp 0.7, top_p 0.8.
@@ -80,8 +81,7 @@
 //   floats each; with --force REF.tsv the generated ids are taken from a reference run's .tsv, so two
 //   runs' step logits compare on the same inputs (compare_runs.py a.logits b.logits).
 // --bf16-neon (G9, fork): GGML_BF16_NEON=1 - NEON ggml_vec_dot_bf16 instead of the scalar loop.
-// --rs-view (G10, fork): LLAMA_RS_VIEW=1 - a single sequence's DeltaNet state is read in place (a
-//   view of its cache row) instead of a get_rows copy.
+// (G10 --rs-view: dropped in M1, upstream llama.cpp reads the DeltaNet state in place itself.)
 // --ecores N (G16, fork): GGML_ECORES=N - N extra QOS_CLASS_UTILITY threads (E-cores) take row chunks
 //   of the shared-chunk MUL_MAT nodes; outside the graph barriers, results bit-exact.
 //   --ecores-mmid: GGML_ECORES_MMID=1 - also of the one-token MUL_MAT_ID (experts): floor -22% with 6,
@@ -138,9 +138,9 @@ struct Slice { int shard = -1; size_t off = 0, bytes = 0; };  // expert e is at 
 
 static std::vector<Shard> shards;
 static std::vector<std::array<Slice, 3>> exps;   // [layer][gate, up, down]
-static std::vector<const float *> router;        // [layer] -> 512 x 2560 f32 in the shard mapping (core, pinned by --pin)
+static std::vector<const float *> router;        // [layer] -> n_expert x n_embd f32 in the shard mapping (core, pinned by --pin)
 static std::vector<Slice> core;                  // every non-expert tensor read on each token
-static int n_layer = 0, n_expert = 512, n_embd = 2560;
+static int n_layer = 0, n_expert = 0, n_embd = 0;  // from the GGUF header (load_layout)
 static size_t page = 16384;
 
 // ---------- counters ----------
@@ -698,7 +698,7 @@ static bool on_tensor(ggml_tensor * t, bool ask, void *) {
     auto tf = clk::now();
     if (method == "pread" && layer_ahead > 0 && t->ne[1] > 1 && t->ne[1] >= layer_ahead) {
         read_layer(L, true);
-        // not the last layer: a prompt batch computes it for the last token only (10 experts)
+        // not the last layer: a prompt batch computes it for the last token only (top-k experts)
         if (L + 2 < n_layer) read_layer(L + 1, false);
     } else fetch(L, ids, false);
     if (t->ne[1] == 1) t_fetch += secs(tf, clk::now());  // one generated token only
@@ -727,6 +727,16 @@ static void load_layout(const std::string & first) {
         gguf_init_params gp = {true, nullptr};
         gguf_context * g = gguf_init_from_file(path.c_str(), gp);
         if (!g) { fprintf(stderr, "cannot read %s\n", path.c_str()); exit(1); }
+        if (i == 0) {  // M1: the model's sizes, not Flash-Next's 512 x 2560
+            std::string arch = gguf_get_val_str(g, gguf_find_key(g, "general.architecture"));
+            auto u32 = [&](const char * k) {
+                int64_t id = gguf_find_key(g, (arch + "." + k).c_str());
+                if (id < 0) { fprintf(stderr, "no %s.%s in %s\n", arch.c_str(), k, path.c_str()); exit(1); }
+                return (int) gguf_get_val_u32(g, id);
+            };
+            n_expert = u32("expert_count");
+            n_embd = u32("embedding_length");
+        }
         for (int64_t k = 0; k < gguf_get_n_tensors(g); k++)
             where[gguf_get_tensor_name(g, k)] = {i, {gguf_get_data_offset(g) + gguf_get_tensor_offset(g, k), gguf_get_tensor_size(g, k)}};
         gguf_free(g);
@@ -910,7 +920,6 @@ int main(int argc, char ** argv) {
         else if (a == "--bf16-neon") setenv("GGML_BF16_NEON", "1", 1);  // G9, fork: ggml-cpu/vec.cpp
         else if (a == "--ecores") setenv("GGML_ECORES", next().c_str(), 1);  // G16, fork: ggml-cpu.c E-core helpers
         else if (a == "--ecores-mmid") setenv("GGML_ECORES_MMID", "1", 1);  // G16: helpers on the experts too
-        else if (a == "--rs-view") setenv("LLAMA_RS_VIEW", "1", 1);  // G10, fork: qwen4exp DeltaNet state read in place
         else if (a == "--tpool") tpool_poll = std::stoi(next());
         else if (a == "--batch") n_batch = std::stoi(next());
         else if (a == "--ubatch") n_ubatch = std::stoi(next());
@@ -1061,6 +1070,15 @@ int main(int argc, char ** argv) {
         llama_memory_clear(llama_get_memory(c), true);
         if (llama_state_seq_set_data(c, b.data(), b.size(), 0) != b.size()) { fprintf(stderr, "state restore failed\n"); exit(1); }
     };
+    // chat format: Flash-Next's ChatML with an empty think block, or Qwen4's (M1: a system turn
+    // "Reasoning effort is set to off|high." and <think></think> without newlines), told apart by the
+    // GGUF's own tokenizer.chat_template
+    const char * tmpl = llama_model_chat_template(model, nullptr);
+    const bool qwen4_chat = tmpl && strstr(tmpl, "Reasoning effort is set to");
+    const std::string chat_sys = qwen4_chat ? std::string("<|im_start|>system\nReasoning effort is set to ") + (think ? "high" : "off") + ".<|im_end|>\n" : "";
+    const std::string chat_asst = "<|im_start|>assistant\n" + std::string(qwen4_chat ? (think ? "<think>" : "<think></think>")
+                                                                                  : (think ? "<think>\n" : "<think>\n\n</think>\n\n"));
+    const std::string chat_asst_nothink = "<|im_start|>assistant\n" + std::string(qwen4_chat ? "<think></think>" : "<think>\n\n</think>\n\n");
     auto tokenize = [&](const std::string & text) {
         std::vector<llama_token> tok(text.size() + 16);
         tok.resize(llama_tokenize(vocab, text.c_str(), (int) text.size(), tok.data(), (int) tok.size(), false, true));
@@ -1152,7 +1170,7 @@ int main(int argc, char ** argv) {
         bool measured = oi >= 0;
         int pi = measured ? oi : (int) prompts.size() + oi;
         llama_memory_clear(llama_get_memory(ctx), true);
-        auto tok = tokenize("<|im_start|>user\n" + prompts[pi] + "<|im_end|>\n<|im_start|>assistant\n" + (think ? "<think>\n" : "<think>\n\n</think>\n\n"));
+        auto tok = tokenize(chat_sys + "<|im_start|>user\n" + prompts[pi] + "<|im_end|>\n" + chat_asst);
         if (show && measured) for (llama_token t : tok) show_tok(vocab, t);
         llama_sampler_reset(smpl);
         llama_token first = LLAMA_TOKEN_NULL;
@@ -1165,7 +1183,7 @@ int main(int argc, char ** argv) {
             auto ts = clk::now();
             const auto saved = save(ctx);
             const double save_s = secs(ts, clk::now());
-            auto suffix = tokenize("<|im_end|>\n<|im_start|>user\n" + turn2[pi] + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");
+            auto suffix = tokenize("<|im_end|>\n<|im_start|>user\n" + turn2[pi] + "<|im_end|>\n" + chat_asst_nothink);
             auto whole = tok;
             whole.insert(whole.end(), ids.begin(), ids.end());
             whole.insert(whole.end(), suffix.begin(), suffix.end());

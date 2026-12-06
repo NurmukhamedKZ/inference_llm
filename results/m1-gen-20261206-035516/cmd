@@ -1,0 +1,1 @@
+llama-completion -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -lm mmap --no-repack -ngl 99 --n-cpu-moe 99 -c 4096 -n 96 --temp 0 -no-cnv -t 4 -p <qwen4 chat: sky is blue>

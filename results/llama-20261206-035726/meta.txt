@@ -1,0 +1,40 @@
+date: 2026-12-06 03:57:26 +0500
+command: ./bench_llama.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 3
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+macOS: 27.0.1 (26A434)
+binary: llama.cpp/build/bin/llama-bench
+llama.cpp: version: 1.1.1-dev (build 13026, commit 917435371)
+power: 'AC Power'
+low power mode: 0
+swap: total = 8192.00M  used = 6918.94M  free = 1273.06M  (encrypted)
+memory: System-wide memory free percentage: 61%
+model files:
+-rw-r--r--@ 1 nurma  staff  36007915296 Dec  6 03:42 models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf
+background before: 03:57:28
+  gpu util: 15%
+  memory: System-wide memory free percentage: 62%
+  swap: total = 8192.00M  used = 6918.94M  free = 1273.06M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  10925  82.7 9536K- spotlightknowled
+  404    12.0 819M   WindowServer    
+  0      11.7 893M-  kernel_task     
+  17039  8.3  6320K+ top             
+  91263  6.6  15M-   NeptuneOneWallpa
+  16477  4.6  9920K+ CategoriesServic
+  63197  4.2  369M   2.1.337         
+  system (not in the sum): WindowServer 12, kernel_task 12
+  foreign CPU: 98% of a core (spotlightknowled 83, NeptuneOneWallpa 7, CategoriesServic 5, 2.1.337 4)
+dirty: before: foreign CPU 98% of a core > 30% (spotlightknowled 83, NeptuneOneWallpa 7, CategoriesServic 5, 2.1.337 4)
+background after: 04:02:31
+  gpu util: 31%
+  memory: System-wide memory free percentage: 51%
+  swap: total = 8192.00M  used = 6774.94M  free = 1417.06M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  10925  84.4 12M-   spotlightknowled
+  404    12.4 819M   WindowServer    
+  22124  7.6  6224K+ top             
+  0      6.6  893M   kernel_task     
+  91263  6.5  15M-   NeptuneOneWallpa
+  system (not in the sum): WindowServer 12, kernel_task 7
+  foreign CPU: 91% of a core (spotlightknowled 84, NeptuneOneWallpa 6)

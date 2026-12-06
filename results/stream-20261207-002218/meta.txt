@@ -1,0 +1,25 @@
+date: 2026-12-07 00:22:18 +0500
+command: ./bench_stream.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 48 1-3 -- none none --gpu none --offload-core hybrid --pin --no-expert-prefetch hybrid --pin --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 917435371 0 local changes)
+power: 'AC Power'
+swap: total = 8192.00M  used = 7764.44M  free = 427.56M  (encrypted)
+memory: System-wide memory free percentage: 58%
+prompts: data/trace_prompts.txt 1-3, 48 generated tokens each, 1 warmup prompt per mode
+background before: 00:22:19
+  gpu util: 11%
+  memory: System-wide memory free percentage: 57%
+  swap: total = 8192.00M  used = 7764.44M  free = 427.56M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  74943  59.2 661M   WhatsApp        
+  404    30.8 880M-  WindowServer    
+  532    20.6 315M   cameracaptured  
+  0      14.7 643M   kernel_task     
+  75265  11.2 113M   Obsidian        
+  75273  11.1 346M-  Obsidian Helper 
+  86215  8.5  6032K+ top             
+  7295   7.7  466M+  plugin-container
+  system (not in the sum): WindowServer 31, kernel_task 15
+  foreign CPU: 110% of a core (WhatsApp 59, cameracaptured 21, Obsidian 11, Obsidian Helper 11, plugin-container 8)
+dirty: before: foreign CPU 110% of a core > 30% (WhatsApp 59, cameracaptured 21, Obsidian 11, Obsidian Helper 11, plugin-container 8)

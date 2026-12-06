@@ -1,0 +1,12 @@
+base, exit 0, results/quality-base-qwen4
+4.52.245.650 I Final estimate: PPL = 7.8363 +/- 0.51979
+llama-cpu: [1]14.4518 final Final estimate: PPL = 7.8544
+llama-cpu-g8: [1]14.5085 final Final estimate: PPL = 7.7858
+none1: "ppl":14.4518 exit 0
+none8: "ppl":7.8544 exit 0
+hybrid1: "ppl":14.4518 exit 0
+hybrid8: "ppl":7.8544 exit 0
+best1: "ppl":14.4518 exit 0
+best8: "ppl":7.8544 exit 0
+g8-hybrid1: "ppl":14.5085 exit 0
+g8-hybrid8: "ppl":7.7858 exit 0

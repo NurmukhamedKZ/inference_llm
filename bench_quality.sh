@@ -2,7 +2,7 @@
 # Quality check against the llama.cpp reference (IMPROVEMENTS.md, B4).
 # Usage: ./bench_quality.sh <first shard .gguf> [extra llama-perplexity flags...]
 #
-# First run (no results/quality-base/logits.kld yet): saves the reference - perplexity of
+# First run (no $QUALITY_BASE/logits.kld yet, default results/quality-base): saves the reference - perplexity of
 # data/quality.txt and the full logits of every scored token (--kl-divergence-base, ~1 GB).
 # Every later run: the same text through the given flags, compared with the reference:
 # perplexity, KL divergence and top-1 agreement ("Same top p") per token.
@@ -11,10 +11,11 @@ set -u
 [[ -n ${HEAVY_LOCK_HELD:-} ]] || exec ${0:A:h}/heavy.sh zsh $0 "$@"  # one heavy run at a time (heavy.sh)
 BIN=${LLAMA_BIN_DIR:-$(dirname $(command -v llama-cli))}  # LLAMA_BIN_DIR=llama.cpp/build/bin for our fork
 MODEL=$1; shift
-BASE=results/quality-base/logits.kld
+BASE_DIR=${QUALITY_BASE:-results/quality-base}  # one reference per model: QUALITY_BASE=results/quality-base-<model>
+BASE=$BASE_DIR/logits.kld
 CHUNKS=8  # 8 x 512 tokens of data/quality.txt: Russian and English Wikipedia (data/quality.sources)
 if [[ -f $BASE ]]; then MODE=compare; DIR=results/quality-$(date +%Y%m%d-%H%M%S); KLD=(--kl-divergence --kl-divergence-base $BASE)
-else MODE=base; DIR=results/quality-base; KLD=(--kl-divergence-base $BASE); fi
+else MODE=base; DIR=$BASE_DIR; KLD=(--kl-divergence-base $BASE); fi
 mkdir -p $DIR
 caffeinate -i -w $$ &
 

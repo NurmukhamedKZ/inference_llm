@@ -1,0 +1,42 @@
+date: 2026-12-07 00:01:47 +0500
+command: ./bench_llama.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 3
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+macOS: 27.0.1 (26A434)
+binary: llama.cpp/build/bin/llama-bench
+llama.cpp: version: 1.1.1-dev (build 13026, commit 917435371)
+power: 'AC Power'
+low power mode: 0
+swap: total = 5120.00M  used = 3904.25M  free = 1215.75M  (encrypted)
+memory: System-wide memory free percentage: 35%
+model files:
+-rw-r--r--@ 1 nurma  staff  36007915296 Dec  6 03:42 models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf
+background before: 00:01:49
+  gpu util: 24%
+  memory: System-wide memory free percentage: 35%
+  swap: total = 5120.00M  used = 3904.25M  free = 1215.75M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  74943  54.8 634M+  WhatsApp        
+  404    47.0 945M+  WindowServer    
+  0      25.6 416M-  kernel_task     
+  532    21.2 309M   cameracaptured  
+  52675  14.7 131M+  Dictator        
+  52708  10.7 48M+   localspeechrecog
+  33733  10.3 8640K+ talagentd       
+  57440  7.0  6032K+ top             
+  system (not in the sum): WindowServer 47, kernel_task 26
+  foreign CPU: 112% of a core (WhatsApp 55, cameracaptured 21, Dictator 15, localspeechrecog 11, talagentd 10)
+dirty: before: foreign CPU 112% of a core > 30% (WhatsApp 55, cameracaptured 21, Dictator 15, localspeechrecog 11, talagentd 10)
+background after: 00:07:25
+  gpu util: 34%
+  memory: System-wide memory free percentage: 44%
+  swap: total = 7168.00M  used = 5891.19M  free = 1276.81M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  74943  59.3 632M   WhatsApp        
+  532    23.1 311M   cameracaptured  
+  0      11.8 416M   kernel_task     
+  62482  7.6  6032K+ top             
+  404    6.7  854M-  WindowServer    
+  86422  5.6  281M   2.1.337         
+  system (not in the sum): kernel_task 12, WindowServer 7
+  foreign CPU: 88% of a core (WhatsApp 59, cameracaptured 23, 2.1.337 6)

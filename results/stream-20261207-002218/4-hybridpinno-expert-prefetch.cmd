@@ -1,0 +1,1 @@
+build/stream_bench -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -p data/trace_prompts.txt -n 48 --prompts 1-3 --warmup 1 -o results/stream-20261207-002218/4-hybridpinno-expert-prefetch.tsv --logits-out results/stream-20261207-002218/4-hybridpinno-expert-prefetch.logits --mode hybrid --pin --no-expert-prefetch

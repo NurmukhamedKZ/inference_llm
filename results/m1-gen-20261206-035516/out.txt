@@ -1,0 +1,7 @@
+system
+Reasoning effort is set to off.
+user
+Explain in three sentences why the sky is blue.
+assistant
+The sky appears blue because of a phenomenon called Rayleigh scattering, in which shorter wavelengths of light (blue and violet) scatter more efficiently off nitrogen and oxygen molecules in the atmosphere than longer wavelengths like red and yellow. Although violet actually scatters even more than blue, our eyes are far more sensitive to blue light and our brains interpret the mixture of scattered wavelengths as a blue hue. This effect is most pronounced when the sun is high in the sky, which is why the sky looks
+
