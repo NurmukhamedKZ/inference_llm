@@ -4,7 +4,7 @@
 
 ## Проект
 
-- **Название:** inference_llm — максимально быстрый инференс Qwen3.8-Flash-Next (79,6 ГБ MoE) на MacBook Air M4 с 16 ГБ, веса стримятся с SSD. Цель и правила — `CLAUDE.md`.
+- **Название:** inference_llm — максимально быстрый инференс (decode и prefill) Qwen4-35B-A3B uncensored `Q4_K_M` (36 ГБ MoE; до 2026-12-06 — Qwen3.8-Flash-Next 79,6 ГБ) на MacBook Air M4 с 16 ГБ, веса стримятся с SSD. Цель и правила — `CLAUDE.md`.
 - **Репо:** локальный git без remote. GitHub issues, PR, CI не используются.
 - **Задачи:** файлы `docs/tasks/<ID>-<slug>.md`. ID, порядок и зависимости — `IMPROVEMENTS.md` (сводная таблица, колонка «Нужно сначала», раздел «Порядок»). Статус (☐ ◐ ✅ ❌ ⏸) — в сводной таблице `IMPROVEMENTS.md`. Соглашения трекера — `docs/agents/issue-tracker.md`.
 - **Готова к кодеру:** в файле задачи есть раздел «Решения грилинга».
@@ -100,7 +100,7 @@ Main останавливается и пишет пользователю, ес
 
 ## Проверки
 
-**Быстрый набор — по умолчанию, ~4 минуты** (замерено 2026-11-06). `M=models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf`.
+**Быстрый набор — по умолчанию, ~4 минуты** (замерено 2026-11-06). `M=models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf`. **Эталоны PPL ниже (7.6777, 7.7516, 4.5688 …) — Flash-Next; для Qwen4 — новые из `results/quality-base-qwen4` (`IMPROVEMENTS.md`, «Состояние на сейчас — Qwen4»).**
 
 1. **Сборка** (~1 с): команда из шапки `stream_bench.cpp`; задача трогает форк — его сборка (`CLAUDE.md`, «Инструменты», ~1 мин).
 2. **Smoke** (~40 с): `build/stream_bench -m $M -p data/trace_prompts.txt --mode hybrid --pin -n 8 --prompts 1-1` — JSON без ошибок, `tg_tps` > 0.
