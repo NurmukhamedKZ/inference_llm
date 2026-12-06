@@ -1,0 +1,42 @@
+date: 2026-12-07 01:12:10 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-1 -- -ngl 99 --n-cpu-moe 99 -ub 512 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 GGML_ECORES_MMID=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 917435371 0 local changes)
+power: 'AC Power'
+swap: total = 6144.00M  used = 4463.19M  free = 1680.81M  (encrypted)
+memory: System-wide memory free percentage: 42%
+prompts: gen data/trace_prompts.txt 1-1 x 16 tokens; prefill none (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 512 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 01:12:11
+  gpu util: 18%
+  memory: System-wide memory free percentage: 43%
+  swap: total = 6144.00M  used = 4463.19M  free = 1680.81M  (encrypted)
+  PID    %CPU  MEM    COMMAND       
+  35597  407.4 1059M- clangd        
+  74943  42.6  651M   WhatsApp      
+  0      18.7  647M+  kernel_task   
+  532    15.5  313M   cameracaptured
+  404    12.1  982M-  WindowServer  
+  670    9.9   1168M+ cmux          
+  35815  5.4   6352K+ top           
+  536    5.2   32M    coreaudiod    
+  system (not in the sum): kernel_task 19, WindowServer 12
+  foreign CPU: 481% of a core (clangd 407, WhatsApp 43, cameracaptured 16, cmux 10, coreaudiod 5)
+dirty: before: foreign CPU 481% of a core > 30% (clangd 407, WhatsApp 43, cameracaptured 16, cmux 10, coreaudiod 5)
+background after: 01:16:05
+  gpu util: 8%
+  memory: System-wide memory free percentage: 47%
+  swap: total = 7168.00M  used = 5861.88M  free = 1306.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  74943  62.0 624M+  WhatsApp        
+  532    22.3 317M   cameracaptured  
+  0      17.1 647M+  kernel_task     
+  73658  12.7 333M-  2.1.337         
+  43083  8.1  6176K+ top             
+  404    7.6  971M   WindowServer    
+  552    6.8  36M    com.apple.Driver
+  536    5.9  32M    coreaudiod      
+  system (not in the sum): kernel_task 17, WindowServer 8
+  foreign CPU: 110% of a core (WhatsApp 62, cameracaptured 22, 2.1.337 13, com.apple.Driver 7, coreaudiod 6)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

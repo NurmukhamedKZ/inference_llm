@@ -1,0 +1,42 @@
+date: 2026-12-07 01:16:34 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-1 -- -ngl 99 --n-cpu-moe 99 -ub 512 -v LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512 -v LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 -v
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 917435371 0 local changes)
+power: 'AC Power'
+swap: total = 7168.00M  used = 5845.88M  free = 1322.12M  (encrypted)
+memory: System-wide memory free percentage: 56%
+prompts: gen data/trace_prompts.txt 1-1 x 16 tokens; prefill none (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 2048 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 01:16:35
+  gpu util: 11%
+  memory: System-wide memory free percentage: 57%
+  swap: total = 7168.00M  used = 5845.88M  free = 1322.12M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  74943  65.0 624M-  WhatsApp        
+  532    23.6 317M+  cameracaptured  
+  0      21.7 648M   kernel_task     
+  7295   13.1 479M+  plugin-container
+  552    12.5 36M    com.apple.Driver
+  670    12.0 1255M- cmux            
+  404    8.5  1009M+ WindowServer    
+  43708  7.0  6160K+ top             
+  system (not in the sum): kernel_task 22, WindowServer 8
+  foreign CPU: 126% of a core (WhatsApp 65, cameracaptured 24, plugin-container 13, com.apple.Driver 12, cmux 12)
+dirty: before: foreign CPU 126% of a core > 30% (WhatsApp 65, cameracaptured 24, plugin-container 13, com.apple.Driver 12, cmux 12)
+background after: 01:19:45
+  gpu util: 14%
+  memory: System-wide memory free percentage: 46%
+  swap: total = 8192.00M  used = 6787.25M  free = 1404.75M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  74943  61.1 624M-  WhatsApp        
+  404    32.9 1000M+ WindowServer    
+  45250  24.4 79M-   OpenWhispr Helpe
+  532    20.3 317M   cameracaptured  
+  0      15.9 648M+  kernel_task     
+  45235  11.2 127M-  OpenWhispr Helpe
+  49726  8.1  6112K+ top             
+  676    6.9  192M   Finder          
+  system (not in the sum): WindowServer 33, kernel_task 16
+  foreign CPU: 124% of a core (WhatsApp 61, OpenWhispr Helpe 24, cameracaptured 20, OpenWhispr Helpe 11, Finder 7)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

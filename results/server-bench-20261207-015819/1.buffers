@@ -1,0 +1,6 @@
+CPU compute buffer 1541 MiB
+CPU KV buffer 800 MiB
+CPU RS buffer 63 MiB
+model buffer CPU 0 MiB
+model buffer CPU_Mapped 34329 MiB
+MTL0 compute buffer 1862 MiB

@@ -1,5 +1,5 @@
 #!/bin/zsh
-# OpenAI-compatible server for agents (pi): llama-server from the fork with our engine, under heavy.sh
+# OpenAI-compatible server for agents (pi) on Qwen4-35B-A3B uncensored Q4_K_M (B10): llama-server from the fork with our engine, under heavy.sh
 # (holds the lock while it runs - stop it before any benchmark). Usage: ./serve.sh [-o] [port=8080]
 # G18: LLAMA_EXPERT_STREAM=8 - chosen experts pread in 8 threads for a prompt batch (A1), F_RDADVISE for one
 # token (A2); LLAMA_PIN_CORE=1 - the core mlocked (C1); -ub 2048 - a prompt reads the experts once per 2048
@@ -11,6 +11,6 @@ engine=(LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1) ub=2048
 D=results/server-$(date +%Y%m%d-%H%M%S); mkdir -p $D
 print "log: $D/server.log"
 exec env $engine LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 ./heavy.sh llama.cpp/build/bin/llama-server \
-  -m models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf \
+  -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf \
   -lm mmap --no-repack -ngl 0 -t 4 -c 32768 -np 1 -b 4096 -ub $ub --jinja --reasoning-budget 0 \
   --host 127.0.0.1 --port ${1:-8080} >> $D/server.log 2>&1

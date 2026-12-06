@@ -1,0 +1,496 @@
+0.00.226.552 D tensor blk.0.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.226.567 D tensor blk.0.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.226.580 D tensor blk.0.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.230.875 D tensor blk.1.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.230.891 D tensor blk.1.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.230.905 D tensor blk.1.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.234.109 D tensor blk.2.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.234.126 D tensor blk.2.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.234.142 D tensor blk.2.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.237.989 D tensor blk.3.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.238.008 D tensor blk.3.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.238.025 D tensor blk.3.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.241.235 D tensor blk.4.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.241.255 D tensor blk.4.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.241.279 D tensor blk.4.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.244.480 D tensor blk.5.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.244.507 D tensor blk.5.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.244.529 D tensor blk.5.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.247.704 D tensor blk.6.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.247.732 D tensor blk.6.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.247.758 D tensor blk.6.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.251.549 D tensor blk.7.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.251.578 D tensor blk.7.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.251.606 D tensor blk.7.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.254.803 D tensor blk.8.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.254.833 D tensor blk.8.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.254.862 D tensor blk.8.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.258.061 D tensor blk.9.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.258.104 D tensor blk.9.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.258.134 D tensor blk.9.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.261.349 D tensor blk.10.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.261.388 D tensor blk.10.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.261.421 D tensor blk.10.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.265.243 D tensor blk.11.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.265.280 D tensor blk.11.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.265.313 D tensor blk.11.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.268.554 D tensor blk.12.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.268.591 D tensor blk.12.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.268.625 D tensor blk.12.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.271.837 D tensor blk.13.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.271.876 D tensor blk.13.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.271.914 D tensor blk.13.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.275.109 D tensor blk.14.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.275.150 D tensor blk.14.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.275.195 D tensor blk.14.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.279.027 D tensor blk.15.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.279.069 D tensor blk.15.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.279.109 D tensor blk.15.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.282.334 D tensor blk.16.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.282.378 D tensor blk.16.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.282.421 D tensor blk.16.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.285.620 D tensor blk.17.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.285.673 D tensor blk.17.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.285.717 D tensor blk.17.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.288.932 D tensor blk.18.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.288.978 D tensor blk.18.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.289.021 D tensor blk.18.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.292.837 D tensor blk.19.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.292.886 D tensor blk.19.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.292.936 D tensor blk.19.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.296.183 D tensor blk.20.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.296.234 D tensor blk.20.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.296.283 D tensor blk.20.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.299.521 D tensor blk.21.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.299.577 D tensor blk.21.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.299.631 D tensor blk.21.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.302.870 D tensor blk.22.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.302.925 D tensor blk.22.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.302.977 D tensor blk.22.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.306.840 D tensor blk.23.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.306.896 D tensor blk.23.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.306.950 D tensor blk.23.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.310.161 D tensor blk.24.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.310.220 D tensor blk.24.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.310.280 D tensor blk.24.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.313.525 D tensor blk.25.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.313.587 D tensor blk.25.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.313.645 D tensor blk.25.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.316.872 D tensor blk.26.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.316.934 D tensor blk.26.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.316.992 D tensor blk.26.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.320.820 D tensor blk.27.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.320.884 D tensor blk.27.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.320.944 D tensor blk.27.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.324.181 D tensor blk.28.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.324.248 D tensor blk.28.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.324.310 D tensor blk.28.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.327.572 D tensor blk.29.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.327.642 D tensor blk.29.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.327.708 D tensor blk.29.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.330.952 D tensor blk.30.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.331.021 D tensor blk.30.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.331.090 D tensor blk.30.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.334.922 D tensor blk.31.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.334.993 D tensor blk.31.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.335.060 D tensor blk.31.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.338.335 D tensor blk.32.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.338.407 D tensor blk.32.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.338.476 D tensor blk.32.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.341.716 D tensor blk.33.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.341.790 D tensor blk.33.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.341.865 D tensor blk.33.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.345.140 D tensor blk.34.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.345.226 D tensor blk.34.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.345.298 D tensor blk.34.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.349.187 D tensor blk.35.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.349.266 D tensor blk.35.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.349.343 D tensor blk.35.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.352.602 D tensor blk.36.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.352.682 D tensor blk.36.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.352.758 D tensor blk.36.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.356.021 D tensor blk.37.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.356.102 D tensor blk.37.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.356.177 D tensor blk.37.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.359.415 D tensor blk.38.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.359.498 D tensor blk.38.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.359.578 D tensor blk.38.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.363.461 D tensor blk.39.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.363.548 D tensor blk.39.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.363.630 D tensor blk.39.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.364.659 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.364.659 I load_tensors:         MTL0 model buffer size =     0.00 MiB
+0.00.364.659 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.367.754 I llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB
+0.00.368.036 I llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB
+0.00.382.782 I sched_reserve:       MTL0 compute buffer size =   309.23 MiB
+0.00.382.784 I sched_reserve:        CPU compute buffer size =    28.60 MiB
+0.00.382.785 I sched_reserve:        CPU compute buffer size =    28.60 MiB
+0.00.503.741 D tensor blk.0.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.503.756 D tensor blk.0.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.503.769 D tensor blk.0.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.507.921 D tensor blk.1.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.507.937 D tensor blk.1.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.507.951 D tensor blk.1.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.511.092 D tensor blk.2.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.511.111 D tensor blk.2.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.511.126 D tensor blk.2.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.514.881 D tensor blk.3.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.514.899 D tensor blk.3.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.514.916 D tensor blk.3.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.518.068 D tensor blk.4.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.518.093 D tensor blk.4.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.518.111 D tensor blk.4.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.521.250 D tensor blk.5.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.521.277 D tensor blk.5.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.521.300 D tensor blk.5.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.524.443 D tensor blk.6.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.524.470 D tensor blk.6.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.524.496 D tensor blk.6.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.528.269 D tensor blk.7.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.528.298 D tensor blk.7.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.528.326 D tensor blk.7.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.531.456 D tensor blk.8.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.531.488 D tensor blk.8.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.531.519 D tensor blk.8.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.534.660 D tensor blk.9.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.534.693 D tensor blk.9.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.534.722 D tensor blk.9.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.537.930 D tensor blk.10.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.537.964 D tensor blk.10.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.537.997 D tensor blk.10.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.541.832 D tensor blk.11.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.541.867 D tensor blk.11.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.541.904 D tensor blk.11.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.545.104 D tensor blk.12.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.545.140 D tensor blk.12.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.545.174 D tensor blk.12.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.548.440 D tensor blk.13.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.548.485 D tensor blk.13.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.548.525 D tensor blk.13.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.551.725 D tensor blk.14.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.551.770 D tensor blk.14.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.551.809 D tensor blk.14.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.555.612 D tensor blk.15.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.555.652 D tensor blk.15.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.555.690 D tensor blk.15.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.558.913 D tensor blk.16.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.558.958 D tensor blk.16.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.559.000 D tensor blk.16.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.562.194 D tensor blk.17.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.562.240 D tensor blk.17.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.562.284 D tensor blk.17.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.565.492 D tensor blk.18.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.565.541 D tensor blk.18.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.565.586 D tensor blk.18.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.569.460 D tensor blk.19.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.569.510 D tensor blk.19.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.569.561 D tensor blk.19.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.572.774 D tensor blk.20.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.572.824 D tensor blk.20.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.572.872 D tensor blk.20.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.576.060 D tensor blk.21.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.576.113 D tensor blk.21.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.576.163 D tensor blk.21.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.579.389 D tensor blk.22.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.579.444 D tensor blk.22.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.579.498 D tensor blk.22.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.583.392 D tensor blk.23.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.583.452 D tensor blk.23.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.583.514 D tensor blk.23.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.586.926 D tensor blk.24.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.586.986 D tensor blk.24.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.587.048 D tensor blk.24.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.590.401 D tensor blk.25.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.590.463 D tensor blk.25.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.590.521 D tensor blk.25.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.593.897 D tensor blk.26.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.593.961 D tensor blk.26.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.594.020 D tensor blk.26.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.598.072 D tensor blk.27.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.598.139 D tensor blk.27.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.598.201 D tensor blk.27.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.601.547 D tensor blk.28.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.601.621 D tensor blk.28.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.601.687 D tensor blk.28.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.605.062 D tensor blk.29.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.605.130 D tensor blk.29.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.605.198 D tensor blk.29.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.608.527 D tensor blk.30.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.608.597 D tensor blk.30.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.608.664 D tensor blk.30.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.612.632 D tensor blk.31.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.612.704 D tensor blk.31.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.612.773 D tensor blk.31.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.616.154 D tensor blk.32.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.616.230 D tensor blk.32.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.616.300 D tensor blk.32.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.619.695 D tensor blk.33.ffn_down_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.619.773 D tensor blk.33.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.619.847 D tensor blk.33.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.623.249 D tensor blk.34.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.623.329 D tensor blk.34.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.623.404 D tensor blk.34.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.627.466 D tensor blk.35.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.627.549 D tensor blk.35.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.627.625 D tensor blk.35.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.631.039 D tensor blk.36.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.631.122 D tensor blk.36.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.631.201 D tensor blk.36.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.634.606 D tensor blk.37.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.634.690 D tensor blk.37.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.634.770 D tensor blk.37.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.638.203 D tensor blk.38.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.638.290 D tensor blk.38.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.638.373 D tensor blk.38.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.642.449 D tensor blk.39.ffn_down_exps.weight (210 MiB q6_K) buffer type overridden to CPU
+0.00.642.541 D tensor blk.39.ffn_gate_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.00.642.629 D tensor blk.39.ffn_up_exps.weight (144 MiB q4_K) buffer type overridden to CPU
+0.16.359.530 I load_tensors:   CPU_Mapped model buffer size =   272.81 MiB
+0.16.359.531 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.531 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.531 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.532 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.532 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.532 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.532 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.533 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.533 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.533 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.533 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.534 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.534 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.534 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.534 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.535 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.535 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.535 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.535 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.535 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.535 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.536 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.536 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.536 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.536 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.536 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.536 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.537 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.537 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.537 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.537 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.537 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.537 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.538 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.538 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.538 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.538 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.538 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.538 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.539 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.539 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.539 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.539 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.539 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.539 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.540 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.540 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.540 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.540 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.540 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.541 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.541 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.541 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.541 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.543 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.543 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.544 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.544 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.544 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.544 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.544 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.544 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.547 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.547 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.547 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.547 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.547 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.548 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.548 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.548 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.548 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.548 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.548 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.549 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.549 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.549 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.549 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.549 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.550 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.550 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.550 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.550 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.550 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.550 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.551 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.551 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.551 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.551 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.551 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.551 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.552 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.552 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.552 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.552 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.552 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.552 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.553 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.553 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.553 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.553 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.553 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.553 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.554 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.554 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.554 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.554 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.554 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.554 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.555 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.555 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.555 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.555 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.555 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.555 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.556 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.556 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.556 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.556 I load_tensors:   CPU_Mapped model buffer size =   210.00 MiB
+0.16.359.561 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.561 I load_tensors:   CPU_Mapped model buffer size =   144.00 MiB
+0.16.359.562 I load_tensors:  MTL0_Mapped model buffer size =   405.88 MiB
+0.16.359.562 I load_tensors:  MTL0_Mapped model buffer size =    19.69 MiB
+0.16.359.562 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.562 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.563 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.563 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.563 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.563 I load_tensors:  MTL0_Mapped model buffer size =    52.72 MiB
+0.16.359.563 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.564 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.564 I load_tensors:  MTL0_Mapped model buffer size =    36.51 MiB
+0.16.359.564 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.564 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.564 I load_tensors:  MTL0_Mapped model buffer size =    38.94 MiB
+0.16.359.565 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.565 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.565 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.565 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.565 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.565 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.566 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.566 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.566 I load_tensors:  MTL0_Mapped model buffer size =    36.51 MiB
+0.16.359.566 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.566 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.567 I load_tensors:  MTL0_Mapped model buffer size =    32.75 MiB
+0.16.359.567 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.567 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.567 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.567 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.568 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.568 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.568 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.568 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.568 I load_tensors:  MTL0_Mapped model buffer size =    36.25 MiB
+0.16.359.568 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.569 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.569 I load_tensors:  MTL0_Mapped model buffer size =    32.75 MiB
+0.16.359.569 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.569 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.569 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.570 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.570 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.570 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.570 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.570 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.570 I load_tensors:  MTL0_Mapped model buffer size =    36.25 MiB
+0.16.359.571 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.571 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.571 I load_tensors:  MTL0_Mapped model buffer size =    38.94 MiB
+0.16.359.571 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.571 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.572 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.572 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.572 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.572 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.572 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.572 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.573 I load_tensors:  MTL0_Mapped model buffer size =    36.51 MiB
+0.16.359.573 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.573 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.573 I load_tensors:  MTL0_Mapped model buffer size =    32.75 MiB
+0.16.359.575 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.575 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.575 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.575 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.575 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.576 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.576 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.576 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.576 I load_tensors:  MTL0_Mapped model buffer size =    36.25 MiB
+0.16.359.576 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.576 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.577 I load_tensors:  MTL0_Mapped model buffer size =    32.75 MiB
+0.16.359.577 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.577 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.577 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.577 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.578 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.578 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.578 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.578 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.578 I load_tensors:  MTL0_Mapped model buffer size =    36.25 MiB
+0.16.359.578 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.579 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.579 I load_tensors:  MTL0_Mapped model buffer size =    38.94 MiB
+0.16.359.579 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.579 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.579 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.580 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.580 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.580 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.580 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.580 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.580 I load_tensors:  MTL0_Mapped model buffer size =    36.51 MiB
+0.16.359.581 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.581 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.581 I load_tensors:  MTL0_Mapped model buffer size =    32.75 MiB
+0.16.359.581 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.581 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.582 I load_tensors:  MTL0_Mapped model buffer size =    35.13 MiB
+0.16.359.582 I load_tensors:  MTL0_Mapped model buffer size =     0.56 MiB
+0.16.359.582 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.582 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.582 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.582 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.583 I load_tensors:  MTL0_Mapped model buffer size =    36.51 MiB
+0.16.359.583 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.583 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.583 I load_tensors:  MTL0_Mapped model buffer size =    38.94 MiB
+0.16.359.583 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.584 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.584 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.584 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.584 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.584 I load_tensors:  MTL0_Mapped model buffer size =    41.31 MiB
+0.16.359.584 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.585 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.585 I load_tensors:  MTL0_Mapped model buffer size =    36.51 MiB
+0.16.359.585 I load_tensors:  MTL0_Mapped model buffer size =     0.82 MiB
+0.16.359.585 I load_tensors:  MTL0_Mapped model buffer size =     2.57 MiB
+0.16.359.585 I load_tensors:  MTL0_Mapped model buffer size =    19.25 MiB
+0.16.359.586 I load_tensors:   CPU_Mapped model buffer size = 13428.04 MiB
+0.16.499.587 I llama_kv_cache:       MTL0 KV buffer size =   640.00 MiB
+0.16.528.535 I llama_kv_cache:       MTL0 KV buffer size =   160.00 MiB
+0.16.583.318 I sched_reserve:       MTL0 compute buffer size =   309.23 MiB
+0.16.583.318 I sched_reserve:        CPU compute buffer size =    28.60 MiB

@@ -1,0 +1,39 @@
+date: 2026-12-07 03:56:21 +0500
+command: ./bench_stream.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 96 1-3 -- observe --fixed --no-expert-prefetch --ecores 4 --pin observe --fixed --no-expert-prefetch --ecores 4 --pin --bf16-neon hybrid --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512 --pin hybrid --no-expert-prefetch --ecores 4 --offload-core --prefill-ctx --gen-ubatch 512 --pin --bf16-neon
+lock: waited 498 s, held by: pid 92185, since 2026-12-07 03:47:44, zsh ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM_HINT_MAX=4 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 1 LLAMA_EXPERT_STREAM_HINT_MAX=4 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 1 -ngld 0 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048
+host: Mac16,13, Apple M4, 16 GB
+binary: build/stream_bench (llama.cpp fork 917435371 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2791.69M  free = 1304.31M  (encrypted)
+memory: System-wide memory free percentage: 64%
+prompts: data/trace_prompts.txt 1-3, 96 generated tokens each, 1 warmup prompt per mode
+background before: 03:56:22
+  gpu util: 13%
+  memory: System-wide memory free percentage: 64%
+  swap: total = 4096.00M  used = 2791.69M  free = 1304.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  404    10.4 768M   WindowServer    
+  9244   7.6  4528K+ top             
+  91263  6.5  15M-   NeptuneOneWallpa
+  0      5.6  12M    kernel_task     
+  2519   3.7  230M+  VTDecoderXPCServ
+  536    1.8  31M    coreaudiod      
+  45250  1.4  87M    OpenWhispr Helpe
+  28153  1.3  344M   2.1.337         
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 15% of a core (NeptuneOneWallpa 6, VTDecoderXPCServ 4, coreaudiod 2, OpenWhispr Helpe 1, 2.1.337 1)
+background after: 03:59:28
+  gpu util: 13%
+  memory: System-wide memory free percentage: 64%
+  swap: total = 4096.00M  used = 2791.69M  free = 1304.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  404    10.4 768M-  WindowServer    
+  14114  7.7  4528K+ top             
+  91263  6.5  16M    NeptuneOneWallpa
+  0      6.1  12M    kernel_task     
+  28153  3.9  335M-  2.1.337         
+  2519   3.4  229M+  VTDecoderXPCServ
+  536    2.4  31M    coreaudiod      
+  524    1.2  11M    searchpartyd    
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 17% of a core (NeptuneOneWallpa 6, 2.1.337 4, VTDecoderXPCServ 3, coreaudiod 2, searchpartyd 1)

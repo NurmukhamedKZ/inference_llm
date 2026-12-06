@@ -1,0 +1,1 @@
+build/stream_bench -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -p data/trace_prompts.txt --prompts 1-3 --warmup 1 -n 96 --mode observe --pin --fixed --no-expert-prefetch --gpu -o results/b10-decode-20261207-032435/floor-gpu.tsv

@@ -1,0 +1,1 @@
+ llama.cpp/build/bin/llama-server -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -lm mmap --no-repack -ngl 0 -t 4 -c 32768 -np 1 -b 4096 --jinja --reasoning-budget 0 --host 127.0.0.1 --port 8091 -ngl 99 --n-cpu-moe 99 -ub 512

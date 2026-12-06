@@ -1,0 +1,41 @@
+date: 2026-12-07 01:59:14 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_SCHED_OFFLOAD_ACCEL=1 GGML_ECORES=4 -ub 2048 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512
+lock: waited 10 s, held by: pid 14286, since 2026-12-07 01:59:04, zsh -c cd llama.cpp && cmake --build build -j 8 --target llama-server
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 917435371 0 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2879.69M  free = 1216.31M  (encrypted)
+memory: System-wide memory free percentage: 70%
+prompts: gen data/trace_prompts.txt 1-3 x 256 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 3 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 01:59:16
+  gpu util: 5%
+  memory: System-wide memory free percentage: 70%
+  swap: total = 4096.00M  used = 2879.69M  free = 1216.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  404    18.8 716M   WindowServer    
+  28153  9.1  334M-  2.1.337         
+  15416  6.9  4128K+ top             
+  28129  5.2  351M   2.1.337         
+  670    5.2  1309M+ cmux            
+  0      4.5  12M    kernel_task     
+  536    1.9  31M    coreaudiod      
+  45250  1.2  86M    OpenWhispr Helpe
+  system (not in the sum): WindowServer 19, kernel_task 4
+  foreign CPU: 23% of a core (2.1.337 9, 2.1.337 5, cmux 5, coreaudiod 2, OpenWhispr Helpe 1)
+background after: 02:59:40
+  gpu util: 13%
+  memory: System-wide memory free percentage: 64%
+  swap: total = 4096.00M  used = 2807.69M  free = 1288.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  404    10.3 768M   WindowServer    
+  24286  6.9  4224K+ top             
+  91263  6.6  16M-   NeptuneOneWallpa
+  0      5.8  12M    kernel_task     
+  2519   3.6  229M-  VTDecoderXPCServ
+  13663  2.3  344M-  2.1.337         
+  670    2.1  1192M+ cmux            
+  536    1.8  31M    coreaudiod      
+  system (not in the sum): WindowServer 10, kernel_task 6
+  foreign CPU: 16% of a core (NeptuneOneWallpa 7, VTDecoderXPCServ 4, 2.1.337 2, cmux 2, coreaudiod 2)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

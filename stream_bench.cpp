@@ -961,7 +961,7 @@ int main(int argc, char ** argv) {
     if (!model) { fprintf(stderr, "failed to load model\n"); return 1; }
     const llama_vocab * vocab = llama_model_get_vocab(model);
     auto cp = llama_context_default_params();
-    cp.n_ctx = 4096;
+    cp.n_ctx = n_batch > 4096 ? n_batch + 256 : 4096;  // B10: --batch 8448 for an 8k prompt needs a context to match
     cp.n_batch = n_batch;    // the longest prompt that one llama_decode takes (A6)
     // llama.cpp runs the prompt through the graph in pieces of this many tokens (A6); --ubatch 8:
     // --ppl through the moe-cache path (it serves ubatches <= 32 only)

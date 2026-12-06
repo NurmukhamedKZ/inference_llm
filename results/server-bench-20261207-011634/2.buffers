@@ -1,0 +1,17 @@
+0.00.400.871 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.400.872 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.403.355 I llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+0.00.403.691 I llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+0.00.418.774 I sched_reserve:       MTL0 compute buffer size =   318.29 MiB
+0.00.418.776 I sched_reserve:        CPU compute buffer size =    96.88 MiB
+0.00.418.776 I sched_reserve:        CPU compute buffer size =    96.88 MiB
+0.00.990.126 I load_tensors:   CPU_Mapped model buffer size =   405.88 MiB
+0.00.990.127 I load_tensors:   CPU_Mapped model buffer size = 20495.41 MiB
+0.00.990.127 I load_tensors:   CPU_Mapped model buffer size = 13428.04 MiB
+0.01.065.450 I llama_kv_cache:        CPU KV buffer size =   640.00 MiB
+0.01.109.640 I llama_kv_cache:        CPU KV buffer size =   160.00 MiB
+0.01.195.158 I sched_reserve:       MTL0 compute buffer size =   318.29 MiB
+0.01.195.163 I sched_reserve:        CPU compute buffer size =    96.88 MiB
+1.30.716.656 D ~llama_context:       MTL0 compute buffer size is 318.2864 MiB, matches expectation of 318.2864 MiB
+1.30.716.661 D ~llama_context:        CPU compute buffer size is  96.8782 MiB, matches expectation of  96.8782 MiB
+1.30.716.662 D ~llama_context:        CPU compute buffer size is   0.0000 MiB, matches expectation of   0.0000 MiB

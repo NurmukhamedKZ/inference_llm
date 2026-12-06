@@ -1,0 +1,2 @@
+{"load_s": 3.0}
+{"job": "warmup", "prompt": -1, "measured": false, "ttft_s": 9.471, "tokens": [8160, 513, 279, 1328, 6355, 61782, 1881, 7622, 318, 3621, 1605, 8, 321, 2233, 6478, 318], "timings": {"cache_n": 0, "prompt_n": 31, "prompt_ms": 9465.511, "prompt_per_token_ms": 305.33906451612904, "prompt_per_second": 3.2750476968438362, "predicted_n": 16, "predicted_ms": 8839.339, "predicted_per_token_ms": 589.2892666666667, "predicted_per_second": 1.6969594672180803}, "stop_type": "limit"}
