@@ -1,0 +1,39 @@
+date: 2026-12-07 03:24:35 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM_HINT_MAX=4 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 1 --spec-draft-p-min 1.01 LLAMA_EXPERT_STREAM_HINT_MAX=4 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 1 --spec-draft-p-min 0.7 LLAMA_EXPERT_STREAM_HINT_MAX=4 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 1 --spec-draft-p-min 0.9 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048
+lock: waited 875 s, held by: pid 24311, since 2026-12-07 03:09:27, zsh ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_SCHED_OFFLOAD_ACCEL=1 GGML_ECORES=6 GGML_ECORES_MMID=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_SCHED_OFFLOAD_ACCEL=1 GGML_ECORES=4 -ub 512
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 24c8aea66 1 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 2807.69M  free = 1288.31M  (encrypted)
+memory: System-wide memory free percentage: 65%
+prompts: data/trace_prompts.txt 1-3, 256 generated tokens each, 1 warmup prompt per mode
+background before: 03:24:37
+  gpu util: 13%
+  memory: System-wide memory free percentage: 65%
+  swap: total = 4096.00M  used = 2807.69M  free = 1288.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  404    10.7 768M   WindowServer    
+  66574  7.2  4224K+ top             
+  91263  6.6  16M-   NeptuneOneWallpa
+  0      6.0  12M    kernel_task     
+  28153  5.1  319M-  2.1.337         
+  2519   3.6  230M+  VTDecoderXPCServ
+  28129  2.1  349M   2.1.337         
+  670    1.9  1192M  cmux            
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 19% of a core (NeptuneOneWallpa 7, 2.1.337 5, VTDecoderXPCServ 4, 2.1.337 2, cmux 2)
+background after: 03:35:36
+  gpu util: 13%
+  memory: System-wide memory free percentage: 63%
+  swap: total = 4096.00M  used = 2799.69M  free = 1296.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  59504  19.4 16M+   mobileassetd    
+  404    11.1 768M+  WindowServer    
+  84313  7.6  4512K+ top             
+  91263  6.6  16M-   NeptuneOneWallpa
+  28153  6.0  319M+  2.1.337         
+  0      5.9  12M    kernel_task     
+  2519   3.5  230M+  VTDecoderXPCServ
+  670    2.3  1192M+ cmux            
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 38% of a core (mobileassetd 19, NeptuneOneWallpa 7, 2.1.337 6, VTDecoderXPCServ 4, cmux 2)

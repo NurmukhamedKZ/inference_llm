@@ -1,0 +1,40 @@
+date: 2026-12-07 01:19:45 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 1 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 2 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --spec-type draft-mtp -md models/Qwen4-35B-A3B-Uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf --spec-draft-n-max 3
+lock: waited 71 s, held by: pid 43678, since 2026-12-07 01:16:34, zsh ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-1 -- -ngl 99 --n-cpu-moe 99 -ub 512 -v LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512 -v LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 -v
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 24c8aea66 0 local changes)
+power: 'AC Power'
+swap: total = 8192.00M  used = 6787.25M  free = 1404.75M  (encrypted)
+memory: System-wide memory free percentage: 46%
+prompts: data/trace_prompts.txt 1-3, 256 generated tokens each, 1 warmup prompt per mode
+background before: 01:19:46
+  gpu util: 14%
+  memory: System-wide memory free percentage: 47%
+  swap: total = 8192.00M  used = 6787.25M  free = 1404.75M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  74943  63.6 624M   WhatsApp        
+  404    28.3 1000M- WindowServer    
+  45250  21.5 79M+   OpenWhispr Helpe
+  532    20.2 317M   cameracaptured  
+  0      14.9 648M+  kernel_task     
+  670    14.6 1255M  cmux            
+  45235  10.6 127M   OpenWhispr Helpe
+  54026  8.0  433M+  plugin-container
+  system (not in the sum): WindowServer 28, kernel_task 15
+  foreign CPU: 138% of a core (WhatsApp 64, OpenWhispr Helpe 22, cameracaptured 20, cmux 15, OpenWhispr Helpe 11, plugin-container 8)
+dirty: before: foreign CPU 138% of a core > 30% (WhatsApp 64, OpenWhispr Helpe 22, cameracaptured 20, cmux 15, OpenWhispr Helpe 11, plugin-container 8)
+background after: 01:40:34
+  gpu util: 2%
+  memory: System-wide memory free percentage: 69%
+  swap: total = 4096.00M  used = 2967.69M  free = 1128.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  670    10.8 1287M+ cmux            
+  83920  6.1  4080K+ top             
+  28153  5.0  330M-  2.1.337         
+  0      4.1  12M    kernel_task     
+  73658  2.2  330M   2.1.337         
+  404    1.8  669M+  WindowServer    
+  536    1.4  31M    coreaudiod      
+  35187  1.3  139M   node            
+  system (not in the sum): kernel_task 4, WindowServer 2
+  foreign CPU: 21% of a core (cmux 11, 2.1.337 5, 2.1.337 2, coreaudiod 1, node 1)
