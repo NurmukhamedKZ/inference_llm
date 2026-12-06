@@ -25,3 +25,4 @@ results/**/index.tsv
 # Coder worktrees (worktree.sh)
 /.claude/worktrees/
 results/**/*.logits
+.clean-window
