@@ -1,0 +1,14 @@
+date: 2026-12-07 06:47:46 +0500
+mode: compare
+lock: waited 319 s, held by: pid 16666, since 2026-12-07 06:42:27, zsh ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 32 1-1 -- LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 -ub 4096 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 -b 8192 -ub 8192 -v
+binary: llama.cpp/build/bin/llama-perplexity
+llama.cpp: version: 1.1.1-dev (build 13026, commit 917435371)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1639.44M  free = 1432.56M  (encrypted)
+text: data/quality.txt, 8 chunks x 512 tokens
+Wikipedia (CC BY-SA 4.0), fetched 2026-11-06 via the MediaWiki API, plain-text extracts, in this order:
+ru-Джомолунгма: revid 155262492, first 8028 chars
+en-Mount_Everest: revid 1383585725, first 9000 chars
+ru-Твердотельный_накопитель: revid 155883871, first 7181 chars
+en-Solid-state_drive: revid 1383614185, first 9000 chars
+swap after: total = 3072.00M  used = 1639.44M  free = 1432.56M  (encrypted)

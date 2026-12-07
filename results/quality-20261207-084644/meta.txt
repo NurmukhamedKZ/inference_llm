@@ -1,0 +1,15 @@
+date: 2026-12-07 08:46:44 +0500
+mode: compare
+lock: waited 0 s
+binary: llama.cpp/build/bin/llama-perplexity
+llama.cpp: version: 1.1.1-dev (build 13029, commit 0a74d081b)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2018.69M  free = 1053.31M  (encrypted)
+env: LLAMA_BIN_DIR=llama.cpp/build/bin GGML_BF16_NEON=2 
+text: data/quality.txt, 8 chunks x 512 tokens
+Wikipedia (CC BY-SA 4.0), fetched 2026-11-06 via the MediaWiki API, plain-text extracts, in this order:
+ru-Джомолунгма: revid 155262492, first 8028 chars
+en-Mount_Everest: revid 1383585725, first 9000 chars
+ru-Твердотельный_накопитель: revid 155883871, first 7181 chars
+en-Solid-state_drive: revid 1383614185, first 9000 chars
+swap after: total = 3072.00M  used = 2018.69M  free = 1053.31M  (encrypted)

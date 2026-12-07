@@ -1,0 +1,3316 @@
+op	node	weight	type	calls_per_tok	ms_per_tok	weight_mb_per_tok
+ABS	node_166	node_164	f32	1.00	0.0086	0.000
+ADD	ffn_moe_out	node_1110	f32	1.00	0.0340	0.000
+ADD	ffn_moe_out	node_1241	f32	1.00	0.0341	0.000
+ADD	ffn_moe_out	node_126	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_1372	f32	1.00	0.0359	0.000
+ADD	ffn_moe_out	node_1503	f32	1.00	0.0340	0.000
+ADD	ffn_moe_out	node_1640	f32	1.00	0.0340	0.000
+ADD	ffn_moe_out	node_1771	f32	1.00	0.0334	0.000
+ADD	ffn_moe_out	node_1902	f32	1.00	0.0347	0.000
+ADD	ffn_moe_out	node_2033	f32	1.00	0.0341	0.000
+ADD	ffn_moe_out	node_2170	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_2301	f32	1.00	0.0346	0.000
+ADD	ffn_moe_out	node_2432	f32	1.00	0.0339	0.000
+ADD	ffn_moe_out	node_2563	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_2700	f32	1.00	0.0345	0.000
+ADD	ffn_moe_out	node_2831	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_2962	f32	1.00	0.0357	0.000
+ADD	ffn_moe_out	node_3093	f32	1.00	0.0345	0.000
+ADD	ffn_moe_out	node_311	f32	1.00	0.0344	0.000
+ADD	ffn_moe_out	node_3230	f32	1.00	0.0339	0.000
+ADD	ffn_moe_out	node_3361	f32	1.00	0.0344	0.000
+ADD	ffn_moe_out	node_3492	f32	1.00	0.0349	0.000
+ADD	ffn_moe_out	node_3623	f32	1.00	0.0347	0.000
+ADD	ffn_moe_out	node_3760	f32	1.00	0.0339	0.000
+ADD	ffn_moe_out	node_3891	f32	1.00	0.0345	0.000
+ADD	ffn_moe_out	node_4022	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_4153	f32	1.00	0.0337	0.000
+ADD	ffn_moe_out	node_4290	f32	1.00	0.0339	0.000
+ADD	ffn_moe_out	node_442	f32	1.00	0.0343	0.000
+ADD	ffn_moe_out	node_4421	f32	1.00	0.0339	0.000
+ADD	ffn_moe_out	node_4552	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_4683	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_4820	f32	1.00	0.0334	0.000
+ADD	ffn_moe_out	node_4951	f32	1.00	0.0338	0.000
+ADD	ffn_moe_out	node_5082	f32	1.00	0.0339	0.000
+ADD	ffn_moe_out	node_5213	f32	1.00	0.0339	0.000
+ADD	ffn_moe_out	node_5355	f32	1.00	0.0342	0.000
+ADD	ffn_moe_out	node_580	f32	1.00	0.0337	0.000
+ADD	ffn_moe_out	node_711	f32	1.00	0.0346	0.000
+ADD	ffn_moe_out	node_842	f32	1.00	0.0346	0.000
+ADD	ffn_moe_out	node_973	f32	1.00	0.0346	0.000
+ADD	ffn_out	ffn_moe_out	f32	40.00	1.3999	0.000
+ADD	node_1010	 (reshaped) (view) (cont)	f32	1.00	0.0334	0.000
+ADD	node_1012	node_1010	f32	1.00	0.0341	0.000
+ADD	node_1014	node_1012	f32	1.00	0.0336	0.000
+ADD	node_1105	ffn_moe_weighted-7 (view)	f32	1.00	0.0335	0.000
+ADD	node_1106	node_1105	f32	1.00	0.0342	0.000
+ADD	node_1107	node_1106	f32	1.00	0.0350	0.000
+ADD	node_1108	node_1107	f32	1.00	0.0333	0.000
+ADD	node_1109	node_1108	f32	1.00	0.0344	0.000
+ADD	node_1110	node_1109	f32	1.00	0.0346	0.000
+ADD	node_1176	alpha	f32	1.00	0.0336	0.000
+ADD	node_121	ffn_moe_weighted-0 (view)	f32	1.00	0.0342	0.000
+ADD	node_122	node_121	f32	1.00	0.0350	0.000
+ADD	node_123	node_122	f32	1.00	0.0357	0.000
+ADD	node_1236	ffn_moe_weighted-8 (view)	f32	1.00	0.0344	0.000
+ADD	node_1237	node_1236	f32	1.00	0.0345	0.000
+ADD	node_1238	node_1237	f32	1.00	0.0346	0.000
+ADD	node_1239	node_1238	f32	1.00	0.0342	0.000
+ADD	node_124	node_123	f32	1.00	0.0343	0.000
+ADD	node_1240	node_1239	f32	1.00	0.0340	0.000
+ADD	node_1241	node_1240	f32	1.00	0.0349	0.000
+ADD	node_125	node_124	f32	1.00	0.0352	0.000
+ADD	node_126	node_125	f32	1.00	0.0348	0.000
+ADD	node_1307	alpha	f32	1.00	0.0410	0.000
+ADD	node_1367	ffn_moe_weighted-9 (view)	f32	1.00	0.0347	0.000
+ADD	node_1368	node_1367	f32	1.00	0.0346	0.000
+ADD	node_1369	node_1368	f32	1.00	0.0359	0.000
+ADD	node_1370	node_1369	f32	1.00	0.0354	0.000
+ADD	node_1371	node_1370	f32	1.00	0.0351	0.000
+ADD	node_1372	node_1371	f32	1.00	0.0353	0.000
+ADD	node_1438	alpha	f32	1.00	0.0332	0.000
+ADD	node_1498	ffn_moe_weighted-10 (view)	f32	1.00	0.0339	0.000
+ADD	node_1499	node_1498	f32	1.00	0.0344	0.000
+ADD	node_1500	node_1499	f32	1.00	0.0348	0.000
+ADD	node_1501	node_1500	f32	1.00	0.0338	0.000
+ADD	node_1502	node_1501	f32	1.00	0.0344	0.000
+ADD	node_1503	node_1502	f32	1.00	0.0337	0.000
+ADD	node_1540	 (reshaped) (view) (cont)	f32	1.00	0.0332	0.000
+ADD	node_1542	node_1540	f32	1.00	0.0333	0.000
+ADD	node_1544	node_1542	f32	1.00	0.0337	0.000
+ADD	node_1635	ffn_moe_weighted-11 (view)	f32	1.00	0.0337	0.000
+ADD	node_1636	node_1635	f32	1.00	0.0340	0.000
+ADD	node_1637	node_1636	f32	1.00	0.0346	0.000
+ADD	node_1638	node_1637	f32	1.00	0.0341	0.000
+ADD	node_1639	node_1638	f32	1.00	0.0341	0.000
+ADD	node_1640	node_1639	f32	1.00	0.0342	0.000
+ADD	node_1706	alpha	f32	1.00	0.0333	0.000
+ADD	node_1766	ffn_moe_weighted-12 (view)	f32	1.00	0.0342	0.000
+ADD	node_1767	node_1766	f32	1.00	0.0341	0.000
+ADD	node_1768	node_1767	f32	1.00	0.0343	0.000
+ADD	node_1769	node_1768	f32	1.00	0.0333	0.000
+ADD	node_1770	node_1769	f32	1.00	0.0337	0.000
+ADD	node_1771	node_1770	f32	1.00	0.0332	0.000
+ADD	node_1837	alpha	f32	1.00	0.0338	0.000
+ADD	node_1897	ffn_moe_weighted-13 (view)	f32	1.00	0.0341	0.000
+ADD	node_1898	node_1897	f32	1.00	0.0347	0.000
+ADD	node_1899	node_1898	f32	1.00	0.0346	0.000
+ADD	node_1900	node_1899	f32	1.00	0.0340	0.000
+ADD	node_1901	node_1900	f32	1.00	0.0348	0.000
+ADD	node_1902	node_1901	f32	1.00	0.0343	0.000
+ADD	node_192	ple_gated_value	f32	1.00	0.0335	0.000
+ADD	node_193	l_last	f32	1.00	0.0337	0.000
+ADD	node_1968	alpha	f32	1.00	0.0341	0.000
+ADD	node_2028	ffn_moe_weighted-14 (view)	f32	1.00	0.0340	0.000
+ADD	node_2029	node_2028	f32	1.00	0.0343	0.000
+ADD	node_2030	node_2029	f32	1.00	0.0347	0.000
+ADD	node_2031	node_2030	f32	1.00	0.0340	0.000
+ADD	node_2032	node_2031	f32	1.00	0.0346	0.000
+ADD	node_2033	node_2032	f32	1.00	0.0353	0.000
+ADD	node_2070	 (reshaped) (view) (cont)	f32	1.00	0.0357	0.000
+ADD	node_2072	node_2070	f32	1.00	0.0343	0.000
+ADD	node_2074	node_2072	f32	1.00	0.0335	0.000
+ADD	node_2165	ffn_moe_weighted-15 (view)	f32	1.00	0.0346	0.000
+ADD	node_2166	node_2165	f32	1.00	0.0354	0.000
+ADD	node_2167	node_2166	f32	1.00	0.0351	0.000
+ADD	node_2168	node_2167	f32	1.00	0.0340	0.000
+ADD	node_2169	node_2168	f32	1.00	0.0340	0.000
+ADD	node_2170	node_2169	f32	1.00	0.0480	0.000
+ADD	node_2236	alpha	f32	1.00	0.0352	0.000
+ADD	node_2296	ffn_moe_weighted-16 (view)	f32	1.00	0.0349	0.000
+ADD	node_2297	node_2296	f32	1.00	0.0369	0.000
+ADD	node_2298	node_2297	f32	1.00	0.0348	0.000
+ADD	node_2299	node_2298	f32	1.00	0.0348	0.000
+ADD	node_2300	node_2299	f32	1.00	0.0345	0.000
+ADD	node_2301	node_2300	f32	1.00	0.0355	0.000
+ADD	node_2367	alpha	f32	1.00	0.0345	0.000
+ADD	node_2427	ffn_moe_weighted-17 (view)	f32	1.00	0.0351	0.000
+ADD	node_2428	node_2427	f32	1.00	0.0348	0.000
+ADD	node_2429	node_2428	f32	1.00	0.0353	0.000
+ADD	node_2430	node_2429	f32	1.00	0.0337	0.000
+ADD	node_2431	node_2430	f32	1.00	0.0346	0.000
+ADD	node_2432	node_2431	f32	1.00	0.0343	0.000
+ADD	node_246	alpha	f32	1.00	0.0332	0.000
+ADD	node_2498	alpha	f32	1.00	0.0339	0.000
+ADD	node_2558	ffn_moe_weighted-18 (view)	f32	1.00	0.0335	0.000
+ADD	node_2559	node_2558	f32	1.00	0.0339	0.000
+ADD	node_2560	node_2559	f32	1.00	0.0342	0.000
+ADD	node_2561	node_2560	f32	1.00	0.0340	0.000
+ADD	node_2562	node_2561	f32	1.00	0.0331	0.000
+ADD	node_2563	node_2562	f32	1.00	0.0476	0.000
+ADD	node_2600	 (reshaped) (view) (cont)	f32	1.00	0.0336	0.000
+ADD	node_2602	node_2600	f32	1.00	0.0347	0.000
+ADD	node_2604	node_2602	f32	1.00	0.0332	0.000
+ADD	node_2695	ffn_moe_weighted-19 (view)	f32	1.00	0.0349	0.000
+ADD	node_2696	node_2695	f32	1.00	0.0349	0.000
+ADD	node_2697	node_2696	f32	1.00	0.0354	0.000
+ADD	node_2698	node_2697	f32	1.00	0.0350	0.000
+ADD	node_2699	node_2698	f32	1.00	0.0347	0.000
+ADD	node_2700	node_2699	f32	1.00	0.0342	0.000
+ADD	node_2766	alpha	f32	1.00	0.0345	0.000
+ADD	node_2826	ffn_moe_weighted-20 (view)	f32	1.00	0.0343	0.000
+ADD	node_2827	node_2826	f32	1.00	0.0344	0.000
+ADD	node_2828	node_2827	f32	1.00	0.0348	0.000
+ADD	node_2829	node_2828	f32	1.00	0.0339	0.000
+ADD	node_2830	node_2829	f32	1.00	0.0345	0.000
+ADD	node_2831	node_2830	f32	1.00	0.0455	0.000
+ADD	node_2897	alpha	f32	1.00	0.0348	0.000
+ADD	node_2957	ffn_moe_weighted-21 (view)	f32	1.00	0.0346	0.000
+ADD	node_2958	node_2957	f32	1.00	0.0354	0.000
+ADD	node_2959	node_2958	f32	1.00	0.0364	0.000
+ADD	node_2960	node_2959	f32	1.00	0.0346	0.000
+ADD	node_2961	node_2960	f32	1.00	0.0356	0.000
+ADD	node_2962	node_2961	f32	1.00	0.0362	0.000
+ADD	node_3028	alpha	f32	1.00	0.0347	0.000
+ADD	node_306	ffn_moe_weighted-1 (view)	f32	1.00	0.0342	0.000
+ADD	node_307	node_306	f32	1.00	0.0336	0.000
+ADD	node_308	node_307	f32	1.00	0.0343	0.000
+ADD	node_3088	ffn_moe_weighted-22 (view)	f32	1.00	0.0346	0.000
+ADD	node_3089	node_3088	f32	1.00	0.0350	0.000
+ADD	node_309	node_308	f32	1.00	0.0336	0.000
+ADD	node_3090	node_3089	f32	1.00	0.0354	0.000
+ADD	node_3091	node_3090	f32	1.00	0.0350	0.000
+ADD	node_3092	node_3091	f32	1.00	0.0347	0.000
+ADD	node_3093	node_3092	f32	1.00	0.0351	0.000
+ADD	node_310	node_309	f32	1.00	0.0361	0.000
+ADD	node_311	node_310	f32	1.00	0.0344	0.000
+ADD	node_3130	 (reshaped) (view) (cont)	f32	1.00	0.0342	0.000
+ADD	node_3132	node_3130	f32	1.00	0.0339	0.000
+ADD	node_3134	node_3132	f32	1.00	0.0334	0.000
+ADD	node_3225	ffn_moe_weighted-23 (view)	f32	1.00	0.0336	0.000
+ADD	node_3226	node_3225	f32	1.00	0.0339	0.000
+ADD	node_3227	node_3226	f32	1.00	0.0339	0.000
+ADD	node_3228	node_3227	f32	1.00	0.0337	0.000
+ADD	node_3229	node_3228	f32	1.00	0.0331	0.000
+ADD	node_3230	node_3229	f32	1.00	0.0341	0.000
+ADD	node_3296	alpha	f32	1.00	0.0337	0.000
+ADD	node_3356	ffn_moe_weighted-24 (view)	f32	1.00	0.0352	0.000
+ADD	node_3357	node_3356	f32	1.00	0.0351	0.000
+ADD	node_3358	node_3357	f32	1.00	0.0354	0.000
+ADD	node_3359	node_3358	f32	1.00	0.0346	0.000
+ADD	node_3360	node_3359	f32	1.00	0.0358	0.000
+ADD	node_3361	node_3360	f32	1.00	0.0346	0.000
+ADD	node_3427	alpha	f32	1.00	0.0348	0.000
+ADD	node_3487	ffn_moe_weighted-25 (view)	f32	1.00	0.0346	0.000
+ADD	node_3488	node_3487	f32	1.00	0.0349	0.000
+ADD	node_3489	node_3488	f32	1.00	0.0345	0.000
+ADD	node_3490	node_3489	f32	1.00	0.0337	0.000
+ADD	node_3491	node_3490	f32	1.00	0.0353	0.000
+ADD	node_3492	node_3491	f32	1.00	0.0342	0.000
+ADD	node_3558	alpha	f32	1.00	0.0349	0.000
+ADD	node_3618	ffn_moe_weighted-26 (view)	f32	1.00	0.0355	0.000
+ADD	node_3619	node_3618	f32	1.00	0.0340	0.000
+ADD	node_3620	node_3619	f32	1.00	0.0350	0.000
+ADD	node_3621	node_3620	f32	1.00	0.0344	0.000
+ADD	node_3622	node_3621	f32	1.00	0.0456	0.000
+ADD	node_3623	node_3622	f32	1.00	0.0343	0.000
+ADD	node_3660	 (reshaped) (view) (cont)	f32	1.00	0.0341	0.000
+ADD	node_3662	node_3660	f32	1.00	0.0351	0.000
+ADD	node_3664	node_3662	f32	1.00	0.0344	0.000
+ADD	node_3755	ffn_moe_weighted-27 (view)	f32	1.00	0.0332	0.000
+ADD	node_3756	node_3755	f32	1.00	0.0333	0.000
+ADD	node_3757	node_3756	f32	1.00	0.0340	0.000
+ADD	node_3758	node_3757	f32	1.00	0.0331	0.000
+ADD	node_3759	node_3758	f32	1.00	0.0335	0.000
+ADD	node_3760	node_3759	f32	1.00	0.0333	0.000
+ADD	node_377	alpha	f32	1.00	0.0336	0.000
+ADD	node_3826	alpha	f32	1.00	0.0341	0.000
+ADD	node_3886	ffn_moe_weighted-28 (view)	f32	1.00	0.0369	0.000
+ADD	node_3887	node_3886	f32	1.00	0.0355	0.000
+ADD	node_3888	node_3887	f32	1.00	0.0350	0.000
+ADD	node_3889	node_3888	f32	1.00	0.0337	0.000
+ADD	node_3890	node_3889	f32	1.00	0.0337	0.000
+ADD	node_3891	node_3890	f32	1.00	0.0366	0.000
+ADD	node_3957	alpha	f32	1.00	0.0343	0.000
+ADD	node_4017	ffn_moe_weighted-29 (view)	f32	1.00	0.0349	0.000
+ADD	node_4018	node_4017	f32	1.00	0.0357	0.000
+ADD	node_4019	node_4018	f32	1.00	0.0354	0.000
+ADD	node_4020	node_4019	f32	1.00	0.0356	0.000
+ADD	node_4021	node_4020	f32	1.00	0.0346	0.000
+ADD	node_4022	node_4021	f32	1.00	0.0350	0.000
+ADD	node_4088	alpha	f32	1.00	0.0338	0.000
+ADD	node_4148	ffn_moe_weighted-30 (view)	f32	1.00	0.0342	0.000
+ADD	node_4149	node_4148	f32	1.00	0.0344	0.000
+ADD	node_4150	node_4149	f32	1.00	0.0351	0.000
+ADD	node_4151	node_4150	f32	1.00	0.0346	0.000
+ADD	node_4152	node_4151	f32	1.00	0.0340	0.000
+ADD	node_4153	node_4152	f32	1.00	0.0340	0.000
+ADD	node_4190	 (reshaped) (view) (cont)	f32	1.00	0.0340	0.000
+ADD	node_4192	node_4190	f32	1.00	0.0339	0.000
+ADD	node_4194	node_4192	f32	1.00	0.0344	0.000
+ADD	node_4285	ffn_moe_weighted-31 (view)	f32	1.00	0.0335	0.000
+ADD	node_4286	node_4285	f32	1.00	0.0344	0.000
+ADD	node_4287	node_4286	f32	1.00	0.0346	0.000
+ADD	node_4288	node_4287	f32	1.00	0.0340	0.000
+ADD	node_4289	node_4288	f32	1.00	0.0335	0.000
+ADD	node_4290	node_4289	f32	1.00	0.0340	0.000
+ADD	node_4356	alpha	f32	1.00	0.0343	0.000
+ADD	node_437	ffn_moe_weighted-2 (view)	f32	1.00	0.0341	0.000
+ADD	node_438	node_437	f32	1.00	0.0350	0.000
+ADD	node_439	node_438	f32	1.00	0.0350	0.000
+ADD	node_440	node_439	f32	1.00	0.0347	0.000
+ADD	node_441	node_440	f32	1.00	0.0354	0.000
+ADD	node_4416	ffn_moe_weighted-32 (view)	f32	1.00	0.0340	0.000
+ADD	node_4417	node_4416	f32	1.00	0.0340	0.000
+ADD	node_4418	node_4417	f32	1.00	0.0355	0.000
+ADD	node_4419	node_4418	f32	1.00	0.0341	0.000
+ADD	node_442	node_441	f32	1.00	0.0360	0.000
+ADD	node_4420	node_4419	f32	1.00	0.0341	0.000
+ADD	node_4421	node_4420	f32	1.00	0.0344	0.000
+ADD	node_4487	alpha	f32	1.00	0.0345	0.000
+ADD	node_4547	ffn_moe_weighted-33 (view)	f32	1.00	0.0335	0.000
+ADD	node_4548	node_4547	f32	1.00	0.0350	0.000
+ADD	node_4549	node_4548	f32	1.00	0.0352	0.000
+ADD	node_4550	node_4549	f32	1.00	0.0341	0.000
+ADD	node_4551	node_4550	f32	1.00	0.0334	0.000
+ADD	node_4552	node_4551	f32	1.00	0.0345	0.000
+ADD	node_4618	alpha	f32	1.00	0.0339	0.000
+ADD	node_4678	ffn_moe_weighted-34 (view)	f32	1.00	0.0347	0.000
+ADD	node_4679	node_4678	f32	1.00	0.0340	0.000
+ADD	node_4680	node_4679	f32	1.00	0.0347	0.000
+ADD	node_4681	node_4680	f32	1.00	0.0344	0.000
+ADD	node_4682	node_4681	f32	1.00	0.0355	0.000
+ADD	node_4683	node_4682	f32	1.00	0.0357	0.000
+ADD	node_4720	 (reshaped) (view) (cont)	f32	1.00	0.0339	0.000
+ADD	node_4722	node_4720	f32	1.00	0.0348	0.000
+ADD	node_4724	node_4722	f32	1.00	0.0341	0.000
+ADD	node_480	 (reshaped) (view) (cont)	f32	1.00	0.0343	0.000
+ADD	node_4815	ffn_moe_weighted-35 (view)	f32	1.00	0.0330	0.000
+ADD	node_4816	node_4815	f32	1.00	0.0338	0.000
+ADD	node_4817	node_4816	f32	1.00	0.0342	0.000
+ADD	node_4818	node_4817	f32	1.00	0.0331	0.000
+ADD	node_4819	node_4818	f32	1.00	0.0325	0.000
+ADD	node_482	node_480	f32	1.00	0.0337	0.000
+ADD	node_4820	node_4819	f32	1.00	0.0362	0.000
+ADD	node_484	node_482	f32	1.00	0.0332	0.000
+ADD	node_4886	alpha	f32	1.00	0.0337	0.000
+ADD	node_4946	ffn_moe_weighted-36 (view)	f32	1.00	0.0327	0.000
+ADD	node_4947	node_4946	f32	1.00	0.0339	0.000
+ADD	node_4948	node_4947	f32	1.00	0.0348	0.000
+ADD	node_4949	node_4948	f32	1.00	0.0331	0.000
+ADD	node_4950	node_4949	f32	1.00	0.0336	0.000
+ADD	node_4951	node_4950	f32	1.00	0.0338	0.000
+ADD	node_5017	alpha	f32	1.00	0.0336	0.000
+ADD	node_5077	ffn_moe_weighted-37 (view)	f32	1.00	0.0338	0.000
+ADD	node_5078	node_5077	f32	1.00	0.0352	0.000
+ADD	node_5079	node_5078	f32	1.00	0.0357	0.000
+ADD	node_5080	node_5079	f32	1.00	0.0347	0.000
+ADD	node_5081	node_5080	f32	1.00	0.0344	0.000
+ADD	node_5082	node_5081	f32	1.00	0.0343	0.000
+ADD	node_5148	alpha	f32	1.00	0.0342	0.000
+ADD	node_5208	ffn_moe_weighted-38 (view)	f32	1.00	0.0336	0.000
+ADD	node_5209	node_5208	f32	1.00	0.0341	0.000
+ADD	node_5210	node_5209	f32	1.00	0.0347	0.000
+ADD	node_5211	node_5210	f32	1.00	0.0337	0.000
+ADD	node_5212	node_5211	f32	1.00	0.0334	0.000
+ADD	node_5213	node_5212	f32	1.00	0.0342	0.000
+ADD	node_5250	 (reshaped) (view) (cont)	f32	1.00	0.0342	0.000
+ADD	node_5252	node_5250	f32	1.00	0.0345	0.000
+ADD	node_5254	node_5252	f32	1.00	0.0343	0.000
+ADD	node_5350	ffn_moe_weighted-39 (view)	f32	1.00	0.0334	0.000
+ADD	node_5351	node_5350	f32	1.00	0.0338	0.000
+ADD	node_5352	node_5351	f32	1.00	0.0343	0.000
+ADD	node_5353	node_5352	f32	1.00	0.0345	0.000
+ADD	node_5354	node_5353	f32	1.00	0.0340	0.000
+ADD	node_5355	node_5354	f32	1.00	0.0349	0.000
+ADD	node_5383	 (reshaped) (view) (cont)	f32	1.00	0.0333	0.000
+ADD	node_5385	node_5383	f32	1.00	0.0330	0.000
+ADD	node_5387	node_5385	f32	1.00	0.0330	0.000
+ADD	node_575	ffn_moe_weighted-3 (view)	f32	1.00	0.0333	0.000
+ADD	node_576	node_575	f32	1.00	0.0341	0.000
+ADD	node_577	node_576	f32	1.00	0.0350	0.000
+ADD	node_578	node_577	f32	1.00	0.0340	0.000
+ADD	node_579	node_578	f32	1.00	0.0345	0.000
+ADD	node_580	node_579	f32	1.00	0.0349	0.000
+ADD	node_61	alpha	f32	1.00	0.0343	0.000
+ADD	node_646	alpha	f32	1.00	0.0334	0.000
+ADD	node_706	ffn_moe_weighted-4 (view)	f32	1.00	0.0344	0.000
+ADD	node_707	node_706	f32	1.00	0.0343	0.000
+ADD	node_708	node_707	f32	1.00	0.0347	0.000
+ADD	node_709	node_708	f32	1.00	0.0342	0.000
+ADD	node_710	node_709	f32	1.00	0.0347	0.000
+ADD	node_711	node_710	f32	1.00	0.0347	0.000
+ADD	node_777	alpha	f32	1.00	0.0349	0.000
+ADD	node_837	ffn_moe_weighted-5 (view)	f32	1.00	0.0351	0.000
+ADD	node_838	node_837	f32	1.00	0.0349	0.000
+ADD	node_839	node_838	f32	1.00	0.0356	0.000
+ADD	node_840	node_839	f32	1.00	0.0343	0.000
+ADD	node_841	node_840	f32	1.00	0.0427	0.000
+ADD	node_842	node_841	f32	1.00	0.0354	0.000
+ADD	node_908	alpha	f32	1.00	0.0350	0.000
+ADD	node_968	ffn_moe_weighted-6 (view)	f32	1.00	0.0350	0.000
+ADD	node_969	node_968	f32	1.00	0.0342	0.000
+ADD	node_970	node_969	f32	1.00	0.0344	0.000
+ADD	node_971	node_970	f32	1.00	0.0346	0.000
+ADD	node_972	node_971	f32	1.00	0.0381	0.000
+ADD	node_973	node_972	f32	1.00	0.0340	0.000
+ARGSORT	ffn_moe_argsort	ffn_moe_probs	f32	40.00	1.5518	0.000
+CLAMP	ffn_moe_weights_sum_clamped	ffn_moe_weights_sum	f32	40.00	0.3366	0.000
+CLAMP	node_167	node_166	f32	1.00	0.0084	0.000
+CONCAT	node_1000	indexer_k_raw	f32	1.00	0.0342	0.000
+CONCAT	node_1150	conv_state_at	f32	1.00	0.0418	0.000
+CONCAT	node_1281	conv_state_at	f32	1.00	0.0427	0.000
+CONCAT	node_1412	conv_state_at	f32	1.00	0.0427	0.000
+CONCAT	node_1530	indexer_k_raw	f32	1.00	0.0340	0.000
+CONCAT	node_1680	conv_state_at	f32	1.00	0.0407	0.000
+CONCAT	node_179	conv_state_at	f32	1.00	0.0436	0.000
+CONCAT	node_1811	conv_state_at	f32	1.00	0.0408	0.000
+CONCAT	node_1942	conv_state_at	f32	1.00	0.0431	0.000
+CONCAT	node_2060	indexer_k_raw	f32	1.00	0.0345	0.000
+CONCAT	node_220	conv_state_at	f32	1.00	0.0416	0.000
+CONCAT	node_2210	conv_state_at	f32	1.00	0.0430	0.000
+CONCAT	node_2341	conv_state_at	f32	1.00	0.0418	0.000
+CONCAT	node_2472	conv_state_at	f32	1.00	0.0422	0.000
+CONCAT	node_2590	indexer_k_raw	f32	1.00	0.0335	0.000
+CONCAT	node_2740	conv_state_at	f32	1.00	0.0423	0.000
+CONCAT	node_2871	conv_state_at	f32	1.00	0.0415	0.000
+CONCAT	node_3002	conv_state_at	f32	1.00	0.0430	0.000
+CONCAT	node_3120	indexer_k_raw	f32	1.00	0.0344	0.000
+CONCAT	node_3270	conv_state_at	f32	1.00	0.0472	0.000
+CONCAT	node_3401	conv_state_at	f32	1.00	0.0434	0.000
+CONCAT	node_35	conv_state_at	f32	1.00	0.0449	0.000
+CONCAT	node_351	conv_state_at	f32	1.00	0.0418	0.000
+CONCAT	node_3532	conv_state_at	f32	1.00	0.0431	0.000
+CONCAT	node_3650	indexer_k_raw	f32	1.00	0.0344	0.000
+CONCAT	node_3800	conv_state_at	f32	1.00	0.0418	0.000
+CONCAT	node_3931	conv_state_at	f32	1.00	0.0498	0.000
+CONCAT	node_4062	conv_state_at	f32	1.00	0.0421	0.000
+CONCAT	node_4180	indexer_k_raw	f32	1.00	0.0337	0.000
+CONCAT	node_4330	conv_state_at	f32	1.00	0.0411	0.000
+CONCAT	node_4461	conv_state_at	f32	1.00	0.0537	0.000
+CONCAT	node_4592	conv_state_at	f32	1.00	0.0419	0.000
+CONCAT	node_469	indexer_k_raw	f32	1.00	0.0428	0.000
+CONCAT	node_4710	indexer_k_raw	f32	1.00	0.0338	0.000
+CONCAT	node_4860	conv_state_at	f32	1.00	0.0417	0.000
+CONCAT	node_4991	conv_state_at	f32	1.00	0.0413	0.000
+CONCAT	node_5122	conv_state_at	f32	1.00	0.0421	0.000
+CONCAT	node_5240	indexer_k_raw	f32	1.00	0.0434	0.000
+CONCAT	node_620	conv_state_at	f32	1.00	0.0419	0.000
+CONCAT	node_751	conv_state_at	f32	1.00	0.0428	0.000
+CONCAT	node_882	conv_state_at	f32	1.00	0.0435	0.000
+CONT	 (permuted) (cont)	 (permuted)	f32	1.00	0.0331	0.000
+CONT	 (reshaped) (view) (cont)	 (reshaped) (view)	f32	11.00	0.3750	0.000
+CONT	gate_reshaped	Qcur_full-11 (view)	f32	1.00	0.0335	0.000
+CONT	gate_reshaped	Qcur_full-15 (view)	f32	1.00	0.0342	0.000
+CONT	gate_reshaped	Qcur_full-19 (view)	f32	1.00	0.0351	0.000
+CONT	gate_reshaped	Qcur_full-23 (view)	f32	1.00	0.0342	0.000
+CONT	gate_reshaped	Qcur_full-27 (view)	f32	1.00	0.0342	0.000
+CONT	gate_reshaped	Qcur_full-3 (view)	f32	1.00	0.0340	0.000
+CONT	gate_reshaped	Qcur_full-31 (view)	f32	1.00	0.0341	0.000
+CONT	gate_reshaped	Qcur_full-35 (view)	f32	1.00	0.0340	0.000
+CONT	gate_reshaped	Qcur_full-39 (view)	f32	1.00	0.0340	0.000
+CONT	gate_reshaped	Qcur_full-7 (view)	f32	1.00	0.0341	0.000
+CPY	cache_ple_r_l1 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0090	0.000
+CPY	cache_ple_r_l1 (view) (copy of  (view))	 (view)	f32	1.00	0.0440	0.000
+CPY	cache_ple_r_l1 (view) (copy of node_131 (view))	node_131 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l0 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0086	0.000
+CPY	cache_r_l0 (view) (copy of  (view))	 (view)	f32	1.00	0.0419	0.000
+CPY	cache_r_l0 (view) (copy of node_23 (view))	node_23 (view)	f32	1.00	0.0085	0.000
+CPY	cache_r_l1 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l1 (view) (copy of  (view))	 (view)	f32	1.00	0.0474	0.000
+CPY	cache_r_l1 (view) (copy of node_208 (view))	node_208 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l10 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l10 (view) (copy of  (view))	 (view)	f32	1.00	0.0399	0.000
+CPY	cache_r_l10 (view) (copy of node_1400 (view))	node_1400 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l12 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l12 (view) (copy of  (view))	 (view)	f32	1.00	0.0397	0.000
+CPY	cache_r_l12 (view) (copy of node_1668 (view))	node_1668 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l13 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l13 (view) (copy of  (view))	 (view)	f32	1.00	0.0399	0.000
+CPY	cache_r_l13 (view) (copy of node_1799 (view))	node_1799 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l14 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l14 (view) (copy of  (view))	 (view)	f32	1.00	0.0406	0.000
+CPY	cache_r_l14 (view) (copy of node_1930 (view))	node_1930 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l16 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l16 (view) (copy of  (view))	 (view)	f32	1.00	0.0403	0.000
+CPY	cache_r_l16 (view) (copy of node_2198 (view))	node_2198 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l17 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0084	0.000
+CPY	cache_r_l17 (view) (copy of  (view))	 (view)	f32	1.00	0.0401	0.000
+CPY	cache_r_l17 (view) (copy of node_2329 (view))	node_2329 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l18 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l18 (view) (copy of  (view))	 (view)	f32	1.00	0.0405	0.000
+CPY	cache_r_l18 (view) (copy of node_2460 (view))	node_2460 (view)	f32	1.00	0.0079	0.000
+CPY	cache_r_l2 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l2 (view) (copy of  (view))	 (view)	f32	1.00	0.0407	0.000
+CPY	cache_r_l2 (view) (copy of node_339 (view))	node_339 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l20 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l20 (view) (copy of  (view))	 (view)	f32	1.00	0.0407	0.000
+CPY	cache_r_l20 (view) (copy of node_2728 (view))	node_2728 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l21 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l21 (view) (copy of  (view))	 (view)	f32	1.00	0.0402	0.000
+CPY	cache_r_l21 (view) (copy of node_2859 (view))	node_2859 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l22 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l22 (view) (copy of  (view))	 (view)	f32	1.00	0.0419	0.000
+CPY	cache_r_l22 (view) (copy of node_2990 (view))	node_2990 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l24 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l24 (view) (copy of  (view))	 (view)	f32	1.00	0.0401	0.000
+CPY	cache_r_l24 (view) (copy of node_3258 (view))	node_3258 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l25 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l25 (view) (copy of  (view))	 (view)	f32	1.00	0.0407	0.000
+CPY	cache_r_l25 (view) (copy of node_3389 (view))	node_3389 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l26 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l26 (view) (copy of  (view))	 (view)	f32	1.00	0.0406	0.000
+CPY	cache_r_l26 (view) (copy of node_3520 (view))	node_3520 (view)	f32	1.00	0.0079	0.000
+CPY	cache_r_l28 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l28 (view) (copy of  (view))	 (view)	f32	1.00	0.0397	0.000
+CPY	cache_r_l28 (view) (copy of node_3788 (view))	node_3788 (view)	f32	1.00	0.0079	0.000
+CPY	cache_r_l29 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l29 (view) (copy of  (view))	 (view)	f32	1.00	0.0415	0.000
+CPY	cache_r_l29 (view) (copy of node_3919 (view))	node_3919 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l30 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0079	0.000
+CPY	cache_r_l30 (view) (copy of  (view))	 (view)	f32	1.00	0.0402	0.000
+CPY	cache_r_l30 (view) (copy of node_4050 (view))	node_4050 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l32 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l32 (view) (copy of  (view))	 (view)	f32	1.00	0.0399	0.000
+CPY	cache_r_l32 (view) (copy of node_4318 (view))	node_4318 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l33 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l33 (view) (copy of  (view))	 (view)	f32	1.00	0.0408	0.000
+CPY	cache_r_l33 (view) (copy of node_4449 (view))	node_4449 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l34 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0078	0.000
+CPY	cache_r_l34 (view) (copy of  (view))	 (view)	f32	1.00	0.0407	0.000
+CPY	cache_r_l34 (view) (copy of node_4580 (view))	node_4580 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l36 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l36 (view) (copy of  (view))	 (view)	f32	1.00	0.0395	0.000
+CPY	cache_r_l36 (view) (copy of node_4848 (view))	node_4848 (view)	f32	1.00	0.0079	0.000
+CPY	cache_r_l37 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_r_l37 (view) (copy of  (view))	 (view)	f32	1.00	0.0410	0.000
+CPY	cache_r_l37 (view) (copy of node_4979 (view))	node_4979 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l38 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l38 (view) (copy of  (view))	 (view)	f32	1.00	0.0405	0.000
+CPY	cache_r_l38 (view) (copy of node_5110 (view))	node_5110 (view)	f32	1.00	0.0078	0.000
+CPY	cache_r_l4 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0084	0.000
+CPY	cache_r_l4 (view) (copy of  (view))	 (view)	f32	1.00	0.0396	0.000
+CPY	cache_r_l4 (view) (copy of node_608 (view))	node_608 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l5 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l5 (view) (copy of  (view))	 (view)	f32	1.00	0.0403	0.000
+CPY	cache_r_l5 (view) (copy of node_739 (view))	node_739 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l6 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_r_l6 (view) (copy of  (view))	 (view)	f32	1.00	0.0439	0.000
+CPY	cache_r_l6 (view) (copy of node_870 (view))	node_870 (view)	f32	1.00	0.0083	0.000
+CPY	cache_r_l8 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l8 (view) (copy of  (view))	 (view)	f32	1.00	0.0412	0.000
+CPY	cache_r_l8 (view) (copy of node_1138 (view))	node_1138 (view)	f32	1.00	0.0082	0.000
+CPY	cache_r_l9 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0084	0.000
+CPY	cache_r_l9 (view) (copy of  (view))	 (view)	f32	1.00	0.0416	0.000
+CPY	cache_r_l9 (view) (copy of node_1269 (view))	node_1269 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l0 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0084	0.000
+CPY	cache_s_l0 (view) (copy of new_state-0)	new_state	f32	1.00	0.0649	0.000
+CPY	cache_s_l0 (view) (copy of node_42 (view))	node_42 (view)	f32	1.00	0.0089	0.000
+CPY	cache_s_l1 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l1 (view) (copy of new_state-1)	new_state	f32	1.00	0.0651	0.000
+CPY	cache_s_l1 (view) (copy of node_227 (view))	node_227 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l10 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l10 (view) (copy of new_state-10)	new_state	f32	1.00	0.0643	0.000
+CPY	cache_s_l10 (view) (copy of node_1419 (view))	node_1419 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l12 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l12 (view) (copy of new_state-12)	new_state	f32	1.00	0.0636	0.000
+CPY	cache_s_l12 (view) (copy of node_1687 (view))	node_1687 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l13 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l13 (view) (copy of new_state-13)	new_state	f32	1.00	0.0645	0.000
+CPY	cache_s_l13 (view) (copy of node_1818 (view))	node_1818 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l14 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l14 (view) (copy of new_state-14)	new_state	f32	1.00	0.0644	0.000
+CPY	cache_s_l14 (view) (copy of node_1949 (view))	node_1949 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l16 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l16 (view) (copy of new_state-16)	new_state	f32	1.00	0.0658	0.000
+CPY	cache_s_l16 (view) (copy of node_2217 (view))	node_2217 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l17 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l17 (view) (copy of new_state-17)	new_state	f32	1.00	0.0640	0.000
+CPY	cache_s_l17 (view) (copy of node_2348 (view))	node_2348 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l18 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l18 (view) (copy of new_state-18)	new_state	f32	1.00	0.0648	0.000
+CPY	cache_s_l18 (view) (copy of node_2479 (view))	node_2479 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l2 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l2 (view) (copy of new_state-2)	new_state	f32	1.00	0.0647	0.000
+CPY	cache_s_l2 (view) (copy of node_358 (view))	node_358 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l20 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0079	0.000
+CPY	cache_s_l20 (view) (copy of new_state-20)	new_state	f32	1.00	0.0728	0.000
+CPY	cache_s_l20 (view) (copy of node_2747 (view))	node_2747 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l21 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l21 (view) (copy of new_state-21)	new_state	f32	1.00	0.0653	0.000
+CPY	cache_s_l21 (view) (copy of node_2878 (view))	node_2878 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l22 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l22 (view) (copy of new_state-22)	new_state	f32	1.00	0.0645	0.000
+CPY	cache_s_l22 (view) (copy of node_3009 (view))	node_3009 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l24 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l24 (view) (copy of new_state-24)	new_state	f32	1.00	0.0643	0.000
+CPY	cache_s_l24 (view) (copy of node_3277 (view))	node_3277 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l25 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l25 (view) (copy of new_state-25)	new_state	f32	1.00	0.0777	0.000
+CPY	cache_s_l25 (view) (copy of node_3408 (view))	node_3408 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l26 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l26 (view) (copy of new_state-26)	new_state	f32	1.00	0.0770	0.000
+CPY	cache_s_l26 (view) (copy of node_3539 (view))	node_3539 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l28 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l28 (view) (copy of new_state-28)	new_state	f32	1.00	0.0649	0.000
+CPY	cache_s_l28 (view) (copy of node_3807 (view))	node_3807 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l29 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l29 (view) (copy of new_state-29)	new_state	f32	1.00	0.0653	0.000
+CPY	cache_s_l29 (view) (copy of node_3938 (view))	node_3938 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l30 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0079	0.000
+CPY	cache_s_l30 (view) (copy of new_state-30)	new_state	f32	1.00	0.0646	0.000
+CPY	cache_s_l30 (view) (copy of node_4069 (view))	node_4069 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l32 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l32 (view) (copy of new_state-32)	new_state	f32	1.00	0.0651	0.000
+CPY	cache_s_l32 (view) (copy of node_4337 (view))	node_4337 (view)	f32	1.00	0.0080	0.000
+CPY	cache_s_l33 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l33 (view) (copy of new_state-33)	new_state	f32	1.00	0.0637	0.000
+CPY	cache_s_l33 (view) (copy of node_4468 (view))	node_4468 (view)	f32	1.00	0.0078	0.000
+CPY	cache_s_l34 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l34 (view) (copy of new_state-34)	new_state	f32	1.00	0.0640	0.000
+CPY	cache_s_l34 (view) (copy of node_4599 (view))	node_4599 (view)	f32	1.00	0.0084	0.000
+CPY	cache_s_l36 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0084	0.000
+CPY	cache_s_l36 (view) (copy of new_state-36)	new_state	f32	1.00	0.0644	0.000
+CPY	cache_s_l36 (view) (copy of node_4867 (view))	node_4867 (view)	f32	1.00	0.0078	0.000
+CPY	cache_s_l37 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0079	0.000
+CPY	cache_s_l37 (view) (copy of new_state-37)	new_state	f32	1.00	0.0646	0.000
+CPY	cache_s_l37 (view) (copy of node_4998 (view))	node_4998 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l38 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0079	0.000
+CPY	cache_s_l38 (view) (copy of new_state-38)	new_state	f32	1.00	0.0640	0.000
+CPY	cache_s_l38 (view) (copy of node_5129 (view))	node_5129 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l4 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l4 (view) (copy of new_state-4)	new_state	f32	1.00	0.0647	0.000
+CPY	cache_s_l4 (view) (copy of node_627 (view))	node_627 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l5 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0078	0.000
+CPY	cache_s_l5 (view) (copy of new_state-5)	new_state	f32	1.00	0.0649	0.000
+CPY	cache_s_l5 (view) (copy of node_758 (view))	node_758 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l6 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0082	0.000
+CPY	cache_s_l6 (view) (copy of new_state-6)	new_state	f32	1.00	0.0648	0.000
+CPY	cache_s_l6 (view) (copy of node_889 (view))	node_889 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l8 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0081	0.000
+CPY	cache_s_l8 (view) (copy of new_state-8)	new_state	f32	1.00	0.0645	0.000
+CPY	cache_s_l8 (view) (copy of node_1157 (view))	node_1157 (view)	f32	1.00	0.0084	0.000
+CPY	cache_s_l9 (reshaped) (view) (copy of  (view))	 (view)	f32	1.00	0.0083	0.000
+CPY	cache_s_l9 (view) (copy of new_state-9)	new_state	f32	1.00	0.0641	0.000
+CPY	cache_s_l9 (view) (copy of node_1288 (view))	node_1288 (view)	f32	1.00	0.0082	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-0 (reshaped)	f32	1.00	0.0354	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-1 (reshaped)	f32	1.00	0.0350	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-10 (reshaped)	f32	1.00	0.0343	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-11 (reshaped)	f32	1.00	0.0337	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-12 (reshaped)	f32	1.00	0.0344	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-13 (reshaped)	f32	1.00	0.0352	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-14 (reshaped)	f32	1.00	0.0347	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-15 (reshaped)	f32	1.00	0.0354	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-16 (reshaped)	f32	1.00	0.0348	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-17 (reshaped)	f32	1.00	0.0355	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-18 (reshaped)	f32	1.00	0.0393	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-19 (reshaped)	f32	1.00	0.0341	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-2 (reshaped)	f32	1.00	0.0342	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-20 (reshaped)	f32	1.00	0.0345	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-21 (reshaped)	f32	1.00	0.0363	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-22 (reshaped)	f32	1.00	0.0349	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-23 (reshaped)	f32	1.00	0.0339	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-24 (reshaped)	f32	1.00	0.0342	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-25 (reshaped)	f32	1.00	0.0353	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-26 (reshaped)	f32	1.00	0.0342	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-27 (reshaped)	f32	1.00	0.0340	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-28 (reshaped)	f32	1.00	0.0349	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-29 (reshaped)	f32	1.00	0.0343	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-3 (reshaped)	f32	1.00	0.0342	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-30 (reshaped)	f32	1.00	0.0349	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-31 (reshaped)	f32	1.00	0.0339	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-32 (reshaped)	f32	1.00	0.0348	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-33 (reshaped)	f32	1.00	0.0345	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-34 (reshaped)	f32	1.00	0.0336	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-35 (reshaped)	f32	1.00	0.0345	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-36 (reshaped)	f32	1.00	0.0340	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-37 (reshaped)	f32	1.00	0.0331	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-38 (reshaped)	f32	1.00	0.0345	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-39 (reshaped)	f32	1.00	0.0335	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-4 (reshaped)	f32	1.00	0.0345	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-5 (reshaped)	f32	1.00	0.0348	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-6 (reshaped)	f32	1.00	0.0344	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-7 (reshaped)	f32	1.00	0.0344	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-8 (reshaped)	f32	1.00	0.0334	0.000
+DIV	ffn_moe_weights_norm	ffn_moe_weights-9 (reshaped)	f32	1.00	0.0354	0.000
+DSV4_HC_POST	hc_combine	attn_output	f32	9.00	0.3477	0.000
+DSV4_HC_POST	hc_combine	linear_attn_out	f32	30.00	1.1806	0.000
+DSV4_HC_POST	hc_combine	node_5305	f32	1.00	0.0379	0.000
+DSV4_HC_POST	l_last	ffn_out	f32	40.00	1.5556	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-0 (reshaped)	f32	2.00	0.0793	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-1 (reshaped)	f32	2.00	0.0754	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-10 (reshaped)	f32	2.00	0.0775	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-11 (reshaped)	f32	2.00	0.0758	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-12 (reshaped)	f32	2.00	0.0757	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-13 (reshaped)	f32	2.00	0.0774	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-14 (reshaped)	f32	2.00	0.0774	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-15 (reshaped)	f32	2.00	0.0769	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-16 (reshaped)	f32	2.00	0.0767	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-17 (reshaped)	f32	2.00	0.0775	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-18 (reshaped)	f32	2.00	0.0794	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-19 (reshaped)	f32	2.00	0.0768	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-2 (reshaped)	f32	2.00	0.0779	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-20 (reshaped)	f32	2.00	0.0775	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-21 (reshaped)	f32	2.00	0.0783	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-22 (reshaped)	f32	2.00	0.0790	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-23 (reshaped)	f32	2.00	0.0775	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-24 (reshaped)	f32	2.00	0.0781	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-25 (reshaped)	f32	2.00	0.0778	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-26 (reshaped)	f32	2.00	0.0772	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-27 (reshaped)	f32	2.00	0.0769	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-28 (reshaped)	f32	2.00	0.0798	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-29 (reshaped)	f32	2.00	0.0782	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-3 (reshaped)	f32	2.00	0.0809	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-30 (reshaped)	f32	2.00	0.0779	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-31 (reshaped)	f32	2.00	0.0763	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-32 (reshaped)	f32	2.00	0.0783	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-33 (reshaped)	f32	2.00	0.0770	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-34 (reshaped)	f32	2.00	0.0766	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-35 (reshaped)	f32	2.00	0.0762	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-36 (reshaped)	f32	2.00	0.0739	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-37 (reshaped)	f32	2.00	0.0771	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-38 (reshaped)	f32	2.00	0.0774	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-39 (reshaped)	f32	2.00	0.0749	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-4 (reshaped)	f32	2.00	0.0765	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-5 (reshaped)	f32	2.00	0.0772	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-6 (reshaped)	f32	2.00	0.0783	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-7 (reshaped)	f32	2.00	0.0761	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-8 (reshaped)	f32	2.00	0.0769	0.000
+DSV4_HC_PRE	hc_mixed	hc_norm-9 (reshaped)	f32	2.00	0.0768	0.000
+DUP	node_4	inp_mixed_embd	f32	1.00	0.0413	0.000
+FILL	cache_ple_r_l1 (reshaped) (view) (view)	cache_ple_r_l1 (reshaped) (view)	f32	1.00	0.0085	0.000
+FILL	cache_r_l0 (reshaped) (view) (view)	cache_r_l0 (reshaped) (view)	f32	1.00	0.0087	0.000
+FILL	cache_r_l1 (reshaped) (view) (view)	cache_r_l1 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_r_l10 (reshaped) (view) (view)	cache_r_l10 (reshaped) (view)	f32	1.00	0.0084	0.000
+FILL	cache_r_l12 (reshaped) (view) (view)	cache_r_l12 (reshaped) (view)	f32	1.00	0.0084	0.000
+FILL	cache_r_l13 (reshaped) (view) (view)	cache_r_l13 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l14 (reshaped) (view) (view)	cache_r_l14 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l16 (reshaped) (view) (view)	cache_r_l16 (reshaped) (view)	f32	1.00	0.0084	0.000
+FILL	cache_r_l17 (reshaped) (view) (view)	cache_r_l17 (reshaped) (view)	f32	1.00	0.0084	0.000
+FILL	cache_r_l18 (reshaped) (view) (view)	cache_r_l18 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l2 (reshaped) (view) (view)	cache_r_l2 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l20 (reshaped) (view) (view)	cache_r_l20 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_r_l21 (reshaped) (view) (view)	cache_r_l21 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_r_l22 (reshaped) (view) (view)	cache_r_l22 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_r_l24 (reshaped) (view) (view)	cache_r_l24 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_r_l25 (reshaped) (view) (view)	cache_r_l25 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l26 (reshaped) (view) (view)	cache_r_l26 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l28 (reshaped) (view) (view)	cache_r_l28 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l29 (reshaped) (view) (view)	cache_r_l29 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l30 (reshaped) (view) (view)	cache_r_l30 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_r_l32 (reshaped) (view) (view)	cache_r_l32 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l33 (reshaped) (view) (view)	cache_r_l33 (reshaped) (view)	f32	1.00	0.0083	0.000
+FILL	cache_r_l34 (reshaped) (view) (view)	cache_r_l34 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l36 (reshaped) (view) (view)	cache_r_l36 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l37 (reshaped) (view) (view)	cache_r_l37 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l38 (reshaped) (view) (view)	cache_r_l38 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_r_l4 (reshaped) (view) (view)	cache_r_l4 (reshaped) (view)	f32	1.00	0.0084	0.000
+FILL	cache_r_l5 (reshaped) (view) (view)	cache_r_l5 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_r_l6 (reshaped) (view) (view)	cache_r_l6 (reshaped) (view)	f32	1.00	0.0084	0.000
+FILL	cache_r_l8 (reshaped) (view) (view)	cache_r_l8 (reshaped) (view)	f32	1.00	0.0085	0.000
+FILL	cache_r_l9 (reshaped) (view) (view)	cache_r_l9 (reshaped) (view)	f32	1.00	0.0083	0.000
+FILL	cache_s_l0 (reshaped) (view) (view)	cache_s_l0 (reshaped) (view)	f32	1.00	0.0083	0.000
+FILL	cache_s_l1 (reshaped) (view) (view)	cache_s_l1 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_s_l10 (reshaped) (view) (view)	cache_s_l10 (reshaped) (view)	f32	1.00	0.0079	0.000
+FILL	cache_s_l12 (reshaped) (view) (view)	cache_s_l12 (reshaped) (view)	f32	1.00	0.0078	0.000
+FILL	cache_s_l13 (reshaped) (view) (view)	cache_s_l13 (reshaped) (view)	f32	1.00	0.0083	0.000
+FILL	cache_s_l14 (reshaped) (view) (view)	cache_s_l14 (reshaped) (view)	f32	1.00	0.0084	0.000
+FILL	cache_s_l16 (reshaped) (view) (view)	cache_s_l16 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_s_l17 (reshaped) (view) (view)	cache_s_l17 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_s_l18 (reshaped) (view) (view)	cache_s_l18 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_s_l2 (reshaped) (view) (view)	cache_s_l2 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_s_l20 (reshaped) (view) (view)	cache_s_l20 (reshaped) (view)	f32	1.00	0.0079	0.000
+FILL	cache_s_l21 (reshaped) (view) (view)	cache_s_l21 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_s_l22 (reshaped) (view) (view)	cache_s_l22 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_s_l24 (reshaped) (view) (view)	cache_s_l24 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_s_l25 (reshaped) (view) (view)	cache_s_l25 (reshaped) (view)	f32	1.00	0.0078	0.000
+FILL	cache_s_l26 (reshaped) (view) (view)	cache_s_l26 (reshaped) (view)	f32	1.00	0.0077	0.000
+FILL	cache_s_l28 (reshaped) (view) (view)	cache_s_l28 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_s_l29 (reshaped) (view) (view)	cache_s_l29 (reshaped) (view)	f32	1.00	0.0079	0.000
+FILL	cache_s_l30 (reshaped) (view) (view)	cache_s_l30 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_s_l32 (reshaped) (view) (view)	cache_s_l32 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_s_l33 (reshaped) (view) (view)	cache_s_l33 (reshaped) (view)	f32	1.00	0.0079	0.000
+FILL	cache_s_l34 (reshaped) (view) (view)	cache_s_l34 (reshaped) (view)	f32	1.00	0.0079	0.000
+FILL	cache_s_l36 (reshaped) (view) (view)	cache_s_l36 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_s_l37 (reshaped) (view) (view)	cache_s_l37 (reshaped) (view)	f32	1.00	0.0079	0.000
+FILL	cache_s_l38 (reshaped) (view) (view)	cache_s_l38 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	cache_s_l4 (reshaped) (view) (view)	cache_s_l4 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_s_l5 (reshaped) (view) (view)	cache_s_l5 (reshaped) (view)	f32	1.00	0.0081	0.000
+FILL	cache_s_l6 (reshaped) (view) (view)	cache_s_l6 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_s_l8 (reshaped) (view) (view)	cache_s_l8 (reshaped) (view)	f32	1.00	0.0082	0.000
+FILL	cache_s_l9 (reshaped) (view) (view)	cache_s_l9 (reshaped) (view)	f32	1.00	0.0080	0.000
+FILL	node_1045	leaf_210	f16	1.00	0.0340	0.000
+FILL	node_1053	leaf_213	f32	1.00	0.0331	0.000
+FILL	node_1529	leaf_299	f32	1.00	0.0345	0.000
+FILL	node_1575	leaf_309	f16	1.00	0.0345	0.000
+FILL	node_1583	leaf_312	f32	1.00	0.0344	0.000
+FILL	node_2059	leaf_398	f32	1.00	0.0347	0.000
+FILL	node_2105	leaf_408	f16	1.00	0.0343	0.000
+FILL	node_2113	leaf_411	f32	1.00	0.0344	0.000
+FILL	node_2589	leaf_497	f32	1.00	0.0341	0.000
+FILL	node_2635	leaf_507	f16	1.00	0.0334	0.000
+FILL	node_2643	leaf_510	f32	1.00	0.0332	0.000
+FILL	node_3119	leaf_596	f32	1.00	0.0341	0.000
+FILL	node_3165	leaf_606	f16	1.00	0.0347	0.000
+FILL	node_3173	leaf_609	f32	1.00	0.0332	0.000
+FILL	node_3649	leaf_695	f32	1.00	0.0349	0.000
+FILL	node_3695	leaf_705	f16	1.00	0.0335	0.000
+FILL	node_3703	leaf_708	f32	1.00	0.0418	0.000
+FILL	node_4179	leaf_794	f32	1.00	0.0342	0.000
+FILL	node_4225	leaf_804	f16	1.00	0.0335	0.000
+FILL	node_4233	leaf_807	f32	1.00	0.0337	0.000
+FILL	node_468	leaf_94	f32	1.00	0.0357	0.000
+FILL	node_4709	leaf_893	f32	1.00	0.0343	0.000
+FILL	node_4755	leaf_903	f16	1.00	0.0338	0.000
+FILL	node_4763	leaf_906	f32	1.00	0.0334	0.000
+FILL	node_515	leaf_111	f16	1.00	0.0341	0.000
+FILL	node_523	leaf_114	f32	1.00	0.0328	0.000
+FILL	node_5239	leaf_992	f32	1.00	0.0343	0.000
+FILL	node_5285	leaf_1002	f16	1.00	0.0333	0.000
+FILL	node_5293	leaf_1005	f32	1.00	0.0335	0.000
+FILL	node_999	leaf_200	f32	1.00	0.0352	0.000
+FLASH_ATTN_EXT	node_1058	Qcur-7 (view) (permuted)	f32	1.00	0.0583	0.000
+FLASH_ATTN_EXT	node_1588	Qcur-11 (view) (permuted)	f32	1.00	0.0568	0.000
+FLASH_ATTN_EXT	node_2118	Qcur-15 (view) (permuted)	f32	1.00	0.0578	0.000
+FLASH_ATTN_EXT	node_2648	Qcur-19 (view) (permuted)	f32	1.00	0.0620	0.000
+FLASH_ATTN_EXT	node_3178	Qcur-23 (view) (permuted)	f32	1.00	0.0576	0.000
+FLASH_ATTN_EXT	node_3708	Qcur-27 (view) (permuted)	f32	1.00	0.0582	0.000
+FLASH_ATTN_EXT	node_4238	Qcur-31 (view) (permuted)	f32	1.00	0.0575	0.000
+FLASH_ATTN_EXT	node_4768	Qcur-35 (view) (permuted)	f32	1.00	0.0569	0.000
+FLASH_ATTN_EXT	node_528	Qcur-3 (view) (permuted)	f32	1.00	0.0569	0.000
+FLASH_ATTN_EXT	node_5298	Qcur-39 (view) (permuted)	f32	1.00	0.0570	0.000
+GATED_DELTA_NET	node_1183	q_conv_predelta	f32	1.00	0.1043	0.000
+GATED_DELTA_NET	node_1314	q_conv_predelta	f32	1.00	0.1069	0.000
+GATED_DELTA_NET	node_1445	q_conv_predelta	f32	1.00	0.1060	0.000
+GATED_DELTA_NET	node_1713	q_conv_predelta	f32	1.00	0.1056	0.000
+GATED_DELTA_NET	node_1844	q_conv_predelta	f32	1.00	0.1075	0.000
+GATED_DELTA_NET	node_1975	q_conv_predelta	f32	1.00	0.1058	0.000
+GATED_DELTA_NET	node_2243	q_conv_predelta	f32	1.00	0.1060	0.000
+GATED_DELTA_NET	node_2374	q_conv_predelta	f32	1.00	0.1052	0.000
+GATED_DELTA_NET	node_2505	q_conv_predelta	f32	1.00	0.1058	0.000
+GATED_DELTA_NET	node_253	q_conv_predelta	f32	1.00	0.1060	0.000
+GATED_DELTA_NET	node_2773	q_conv_predelta	f32	1.00	0.1064	0.000
+GATED_DELTA_NET	node_2904	q_conv_predelta	f32	1.00	0.1065	0.000
+GATED_DELTA_NET	node_3035	q_conv_predelta	f32	1.00	0.1064	0.000
+GATED_DELTA_NET	node_3303	q_conv_predelta	f32	1.00	0.1064	0.000
+GATED_DELTA_NET	node_3434	q_conv_predelta	f32	1.00	0.1136	0.000
+GATED_DELTA_NET	node_3565	q_conv_predelta	f32	1.00	0.1076	0.000
+GATED_DELTA_NET	node_3833	q_conv_predelta	f32	1.00	0.1066	0.000
+GATED_DELTA_NET	node_384	q_conv_predelta	f32	1.00	0.1057	0.000
+GATED_DELTA_NET	node_3964	q_conv_predelta	f32	1.00	0.1098	0.000
+GATED_DELTA_NET	node_4095	q_conv_predelta	f32	1.00	0.1059	0.000
+GATED_DELTA_NET	node_4363	q_conv_predelta	f32	1.00	0.1053	0.000
+GATED_DELTA_NET	node_4494	q_conv_predelta	f32	1.00	0.1065	0.000
+GATED_DELTA_NET	node_4625	q_conv_predelta	f32	1.00	0.1055	0.000
+GATED_DELTA_NET	node_4893	q_conv_predelta	f32	1.00	0.1048	0.000
+GATED_DELTA_NET	node_5024	q_conv_predelta	f32	1.00	0.1073	0.000
+GATED_DELTA_NET	node_5155	q_conv_predelta	f32	1.00	0.1053	0.000
+GATED_DELTA_NET	node_653	q_conv_predelta	f32	1.00	0.1075	0.000
+GATED_DELTA_NET	node_68	q_conv_predelta	f32	1.00	0.1226	0.000
+GATED_DELTA_NET	node_784	q_conv_predelta	f32	1.00	0.1064	0.000
+GATED_DELTA_NET	node_915	q_conv_predelta	f32	1.00	0.1062	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-0 (reshaped)	f32	1.00	0.0100	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-1 (reshaped)	f32	1.00	0.0098	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-10 (reshaped)	f32	1.00	0.0095	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-11 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-12 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-13 (reshaped)	f32	1.00	0.0094	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-14 (reshaped)	f32	1.00	0.0093	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-15 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-16 (reshaped)	f32	1.00	0.0092	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-17 (reshaped)	f32	1.00	0.0092	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-18 (reshaped)	f32	1.00	0.0089	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-19 (reshaped)	f32	1.00	0.0088	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-2 (reshaped)	f32	1.00	0.0094	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-20 (reshaped)	f32	1.00	0.0089	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-21 (reshaped)	f32	1.00	0.0092	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-22 (reshaped)	f32	1.00	0.0089	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-23 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-24 (reshaped)	f32	1.00	0.0093	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-25 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-26 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-27 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-28 (reshaped)	f32	1.00	0.0089	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-29 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-3 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-30 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-31 (reshaped)	f32	1.00	0.0089	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-32 (reshaped)	f32	1.00	0.0088	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-33 (reshaped)	f32	1.00	0.0088	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-34 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-35 (reshaped)	f32	1.00	0.0089	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-36 (reshaped)	f32	1.00	0.0091	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-37 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-38 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-39 (reshaped)	f32	1.00	0.0089	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-4 (reshaped)	f32	1.00	0.0092	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-5 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-6 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-7 (reshaped)	f32	1.00	0.0090	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-8 (reshaped)	f32	1.00	0.0093	0.000
+GET_ROWS	ffn_moe_weights	ffn_moe_probs-9 (reshaped)	f32	1.00	0.0092	0.000
+GET_ROWS	model.input_embed	token_embd.weight	q4_K	1.00	0.0139	0.001
+GET_ROWS	node_1005	cache_idx_k_l7 (view)	f16	1.00	0.0083	0.001
+GET_ROWS	node_1051	cache_idx_k_l7 (view)	f16	1.00	0.0097	0.016
+GET_ROWS	node_1138	cache_r_l8 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_1157	cache_s_l8 (reshaped)	f32	1.00	0.0078	0.000
+GET_ROWS	node_1269	cache_r_l9 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_1288	cache_s_l9 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_131	cache_ple_r_l1 (reshaped)	f32	1.00	0.0086	0.000
+GET_ROWS	node_1400	cache_r_l10 (reshaped)	f32	1.00	0.0084	0.000
+GET_ROWS	node_1419	cache_s_l10 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_1535	cache_idx_k_l11 (view)	f16	1.00	0.0087	0.001
+GET_ROWS	node_1581	cache_idx_k_l11 (view)	f16	1.00	0.0095	0.016
+GET_ROWS	node_1668	cache_r_l12 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_1687	cache_s_l12 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_1799	cache_r_l13 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_1818	cache_s_l13 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_1930	cache_r_l14 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_1949	cache_s_l14 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_2065	cache_idx_k_l15 (view)	f16	1.00	0.0084	0.001
+GET_ROWS	node_208	cache_r_l1 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_2111	cache_idx_k_l15 (view)	f16	1.00	0.0097	0.016
+GET_ROWS	node_2198	cache_r_l16 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_2217	cache_s_l16 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_227	cache_s_l1 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_23	cache_r_l0 (reshaped)	f32	1.00	0.0085	0.000
+GET_ROWS	node_2329	cache_r_l17 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_2348	cache_s_l17 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_2460	cache_r_l18 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_2479	cache_s_l18 (reshaped)	f32	1.00	0.0078	0.000
+GET_ROWS	node_2595	cache_idx_k_l19 (view)	f16	1.00	0.0084	0.001
+GET_ROWS	node_2641	cache_idx_k_l19 (view)	f16	1.00	0.0095	0.016
+GET_ROWS	node_2728	cache_r_l20 (reshaped)	f32	1.00	0.0084	0.000
+GET_ROWS	node_2747	cache_s_l20 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_2859	cache_r_l21 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_2878	cache_s_l21 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_2990	cache_r_l22 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_3	token_embd.weight	q4_K	1.00	0.0094	0.001
+GET_ROWS	node_3009	cache_s_l22 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_3125	cache_idx_k_l23 (view)	f16	1.00	0.0087	0.001
+GET_ROWS	node_3171	cache_idx_k_l23 (view)	f16	1.00	0.0096	0.016
+GET_ROWS	node_3258	cache_r_l24 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_3277	cache_s_l24 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_3389	cache_r_l25 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_339	cache_r_l2 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_3408	cache_s_l25 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_3520	cache_r_l26 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_3539	cache_s_l26 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_358	cache_s_l2 (reshaped)	f32	1.00	0.0077	0.000
+GET_ROWS	node_3655	cache_idx_k_l27 (view)	f16	1.00	0.0084	0.001
+GET_ROWS	node_3701	cache_idx_k_l27 (view)	f16	1.00	0.0097	0.016
+GET_ROWS	node_3788	cache_r_l28 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_3807	cache_s_l28 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_3919	cache_r_l29 (reshaped)	f32	1.00	0.0081	0.000
+GET_ROWS	node_3938	cache_s_l29 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_4050	cache_r_l30 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_4069	cache_s_l30 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_4185	cache_idx_k_l31 (view)	f16	1.00	0.0086	0.001
+GET_ROWS	node_42	cache_s_l0 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_4231	cache_idx_k_l31 (view)	f16	1.00	0.0095	0.016
+GET_ROWS	node_4318	cache_r_l32 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_4337	cache_s_l32 (reshaped)	f32	1.00	0.0084	0.000
+GET_ROWS	node_4449	cache_r_l33 (reshaped)	f32	1.00	0.0084	0.000
+GET_ROWS	node_4468	cache_s_l33 (reshaped)	f32	1.00	0.0078	0.000
+GET_ROWS	node_4580	cache_r_l34 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_4599	cache_s_l34 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_4715	cache_idx_k_l35 (view)	f16	1.00	0.0086	0.001
+GET_ROWS	node_475	cache_idx_k_l3 (view)	f16	1.00	0.0086	0.001
+GET_ROWS	node_4761	cache_idx_k_l35 (view)	f16	1.00	0.0098	0.016
+GET_ROWS	node_4848	cache_r_l36 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_4867	cache_s_l36 (reshaped)	f32	1.00	0.0079	0.000
+GET_ROWS	node_4979	cache_r_l37 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_4998	cache_s_l37 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_5110	cache_r_l38 (reshaped)	f32	1.00	0.0080	0.000
+GET_ROWS	node_5129	cache_s_l38 (reshaped)	f32	1.00	0.0078	0.000
+GET_ROWS	node_521	cache_idx_k_l3 (view)	f16	1.00	0.0097	0.016
+GET_ROWS	node_5245	cache_idx_k_l39 (view)	f16	1.00	0.0087	0.001
+GET_ROWS	node_5291	cache_idx_k_l39 (view)	f16	1.00	0.0099	0.016
+GET_ROWS	node_5305	attn_output	f32	1.00	0.0087	0.008
+GET_ROWS	node_5307	l_last-38 (reshaped)	f32	1.00	0.0088	0.033
+GET_ROWS	node_5310	hc_inject	f32	1.00	0.0083	0.000
+GET_ROWS	node_608	cache_r_l4 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_627	cache_s_l4 (reshaped)	f32	1.00	0.0082	0.000
+GET_ROWS	node_739	cache_r_l5 (reshaped)	f32	1.00	0.0084	0.000
+GET_ROWS	node_758	cache_s_l5 (reshaped)	f32	1.00	0.0084	0.000
+GET_ROWS	node_870	cache_r_l6 (reshaped)	f32	1.00	0.0083	0.000
+GET_ROWS	node_889	cache_s_l6 (reshaped)	f32	1.00	0.0084	0.000
+HOST after the last node				1.00	0.0281	0.000
+HOST before the 1st node (+ that node)				1.00	0.1742	0.001
+IM2COL	node_184	leaf_43	f32	1.00	0.0689	0.000
+LIGHTNING_INDEXER	indexer_score	indexer_q	f32	10.00	0.3462	0.000
+MUL	Kcur_normed	norm	f32	10.00	0.3392	0.000
+MUL	Qcur_normed	norm	f32	10.00	0.3604	0.000
+MUL	attn_gated	attn_pregate	f32	10.00	0.3431	0.000
+MUL	ffn_moe_weighted	ffn_moe_down	f32	40.00	1.7295	0.000
+MUL	ffn_shexp_gated	ffn_shexp	f32	40.00	1.4222	0.000
+MUL	gate	a_softplus	f32	30.00	1.0317	0.000
+MUL	node_1017	norm	f32	1.00	0.0347	0.000
+MUL	node_1049	norm	f32	1.00	0.0338	0.000
+MUL	node_1070	node_1069	f32	1.00	0.0354	0.000
+MUL	node_1125	node_1124	f32	1.00	0.0346	0.000
+MUL	node_1189	norm	f32	1.00	0.0338	0.000
+MUL	node_1193	node_1189	f32	1.00	0.0341	0.000
+MUL	node_1201	node_1200	f32	1.00	0.0347	0.000
+MUL	node_1256	node_1255	f32	1.00	0.0351	0.000
+MUL	node_1320	norm	f32	1.00	0.0343	0.000
+MUL	node_1324	node_1320	f32	1.00	0.0350	0.000
+MUL	node_1332	node_1331	f32	1.00	0.0353	0.000
+MUL	node_1387	node_1386	f32	1.00	0.0358	0.000
+MUL	node_1451	norm	f32	1.00	0.0350	0.000
+MUL	node_1455	node_1451	f32	1.00	0.0352	0.000
+MUL	node_146	node_145	f32	1.00	0.0357	0.000
+MUL	node_1463	node_1462	f32	1.00	0.0350	0.000
+MUL	node_1518	node_1517	f32	1.00	0.0345	0.000
+MUL	node_1547	norm	f32	1.00	0.0347	0.000
+MUL	node_1579	norm	f32	1.00	0.0343	0.000
+MUL	node_1600	node_1599	f32	1.00	0.0339	0.000
+MUL	node_161	node_160	f32	1.00	0.0344	0.000
+MUL	node_162	node_146	f32	1.00	0.0348	0.000
+MUL	node_1655	node_1654	f32	1.00	0.0342	0.000
+MUL	node_169	node_165	f32	1.00	0.0332	0.000
+MUL	node_1719	norm	f32	1.00	0.0340	0.000
+MUL	node_1723	node_1719	f32	1.00	0.0347	0.000
+MUL	node_1731	node_1730	f32	1.00	0.0348	0.000
+MUL	node_175	node_174	f32	1.00	0.0341	0.000
+MUL	node_1786	node_1785	f32	1.00	0.0347	0.000
+MUL	node_1850	norm	f32	1.00	0.0334	0.000
+MUL	node_1854	node_1850	f32	1.00	0.0344	0.000
+MUL	node_1862	node_1861	f32	1.00	0.0360	0.000
+MUL	node_1917	node_1916	f32	1.00	0.0353	0.000
+MUL	node_195	node_194	f32	1.00	0.0335	0.000
+MUL	node_1981	norm	f32	1.00	0.0352	0.000
+MUL	node_1985	node_1981	f32	1.00	0.0459	0.000
+MUL	node_1993	node_1992	f32	1.00	0.0349	0.000
+MUL	node_2048	node_2047	f32	1.00	0.0351	0.000
+MUL	node_2077	norm	f32	1.00	0.0347	0.000
+MUL	node_2109	norm	f32	1.00	0.0443	0.000
+MUL	node_2130	node_2129	f32	1.00	0.0351	0.000
+MUL	node_2185	node_2184	f32	1.00	0.0338	0.000
+MUL	node_2249	norm	f32	1.00	0.0348	0.000
+MUL	node_2253	node_2249	f32	1.00	0.0350	0.000
+MUL	node_2261	node_2260	f32	1.00	0.0356	0.000
+MUL	node_2316	node_2315	f32	1.00	0.0350	0.000
+MUL	node_2380	norm	f32	1.00	0.0344	0.000
+MUL	node_2384	node_2380	f32	1.00	0.0349	0.000
+MUL	node_2392	node_2391	f32	1.00	0.0352	0.000
+MUL	node_2447	node_2446	f32	1.00	0.0354	0.000
+MUL	node_2511	norm	f32	1.00	0.0354	0.000
+MUL	node_2515	node_2511	f32	1.00	0.0347	0.000
+MUL	node_2523	node_2522	f32	1.00	0.0357	0.000
+MUL	node_2578	node_2577	f32	1.00	0.0339	0.000
+MUL	node_259	norm	f32	1.00	0.0341	0.000
+MUL	node_2607	norm	f32	1.00	0.0337	0.000
+MUL	node_263	node_259	f32	1.00	0.0340	0.000
+MUL	node_2639	norm	f32	1.00	0.0340	0.000
+MUL	node_2660	node_2659	f32	1.00	0.0350	0.000
+MUL	node_271	node_270	f32	1.00	0.0353	0.000
+MUL	node_2715	node_2714	f32	1.00	0.0350	0.000
+MUL	node_2779	norm	f32	1.00	0.0357	0.000
+MUL	node_2783	node_2779	f32	1.00	0.0362	0.000
+MUL	node_2791	node_2790	f32	1.00	0.0358	0.000
+MUL	node_2846	node_2845	f32	1.00	0.0344	0.000
+MUL	node_2910	norm	f32	1.00	0.0353	0.000
+MUL	node_2914	node_2910	f32	1.00	0.0354	0.000
+MUL	node_2922	node_2921	f32	1.00	0.0359	0.000
+MUL	node_2977	node_2976	f32	1.00	0.0363	0.000
+MUL	node_3041	norm	f32	1.00	0.0351	0.000
+MUL	node_3045	node_3041	f32	1.00	0.0361	0.000
+MUL	node_3053	node_3052	f32	1.00	0.0354	0.000
+MUL	node_3108	node_3107	f32	1.00	0.0347	0.000
+MUL	node_3137	norm	f32	1.00	0.0363	0.000
+MUL	node_3169	norm	f32	1.00	0.0338	0.000
+MUL	node_3190	node_3189	f32	1.00	0.0345	0.000
+MUL	node_3245	node_3244	f32	1.00	0.0348	0.000
+MUL	node_326	node_325	f32	1.00	0.0353	0.000
+MUL	node_3309	norm	f32	1.00	0.0343	0.000
+MUL	node_3313	node_3309	f32	1.00	0.0355	0.000
+MUL	node_3321	node_3320	f32	1.00	0.0421	0.000
+MUL	node_3376	node_3375	f32	1.00	0.0351	0.000
+MUL	node_3440	norm	f32	1.00	0.0351	0.000
+MUL	node_3444	node_3440	f32	1.00	0.0352	0.000
+MUL	node_3452	node_3451	f32	1.00	0.0353	0.000
+MUL	node_3507	node_3506	f32	1.00	0.0488	0.000
+MUL	node_3571	norm	f32	1.00	0.0352	0.000
+MUL	node_3575	node_3571	f32	1.00	0.0353	0.000
+MUL	node_3583	node_3582	f32	1.00	0.0354	0.000
+MUL	node_3638	node_3637	f32	1.00	0.0346	0.000
+MUL	node_3667	norm	f32	1.00	0.0347	0.000
+MUL	node_3699	norm	f32	1.00	0.0338	0.000
+MUL	node_3720	node_3719	f32	1.00	0.0347	0.000
+MUL	node_3775	node_3774	f32	1.00	0.0348	0.000
+MUL	node_3839	norm	f32	1.00	0.0347	0.000
+MUL	node_3843	node_3839	f32	1.00	0.0354	0.000
+MUL	node_3851	node_3850	f32	1.00	0.0359	0.000
+MUL	node_390	norm	f32	1.00	0.0341	0.000
+MUL	node_3906	node_3905	f32	1.00	0.0348	0.000
+MUL	node_394	node_390	f32	1.00	0.0342	0.000
+MUL	node_3970	norm	f32	1.00	0.0345	0.000
+MUL	node_3974	node_3970	f32	1.00	0.0359	0.000
+MUL	node_3982	node_3981	f32	1.00	0.0352	0.000
+MUL	node_402	node_401	f32	1.00	0.0350	0.000
+MUL	node_4037	node_4036	f32	1.00	0.0344	0.000
+MUL	node_4101	norm	f32	1.00	0.0345	0.000
+MUL	node_4105	node_4101	f32	1.00	0.0352	0.000
+MUL	node_4113	node_4112	f32	1.00	0.0355	0.000
+MUL	node_4168	node_4167	f32	1.00	0.0362	0.000
+MUL	node_4197	norm	f32	1.00	0.0339	0.000
+MUL	node_4229	norm	f32	1.00	0.0345	0.000
+MUL	node_4250	node_4249	f32	1.00	0.0354	0.000
+MUL	node_4305	node_4304	f32	1.00	0.0348	0.000
+MUL	node_4369	norm	f32	1.00	0.0351	0.000
+MUL	node_4373	node_4369	f32	1.00	0.0350	0.000
+MUL	node_4381	node_4380	f32	1.00	0.0360	0.000
+MUL	node_4436	node_4435	f32	1.00	0.0354	0.000
+MUL	node_4500	norm	f32	1.00	0.0353	0.000
+MUL	node_4504	node_4500	f32	1.00	0.0349	0.000
+MUL	node_4512	node_4511	f32	1.00	0.0355	0.000
+MUL	node_4567	node_4566	f32	1.00	0.0348	0.000
+MUL	node_457	node_456	f32	1.00	0.0361	0.000
+MUL	node_4631	norm	f32	1.00	0.0340	0.000
+MUL	node_4635	node_4631	f32	1.00	0.0349	0.000
+MUL	node_4643	node_4642	f32	1.00	0.0350	0.000
+MUL	node_4698	node_4697	f32	1.00	0.0340	0.000
+MUL	node_4727	norm	f32	1.00	0.0349	0.000
+MUL	node_4759	norm	f32	1.00	0.0328	0.000
+MUL	node_4780	node_4779	f32	1.00	0.0354	0.000
+MUL	node_4835	node_4834	f32	1.00	0.0344	0.000
+MUL	node_487	norm	f32	1.00	0.0345	0.000
+MUL	node_4899	norm	f32	1.00	0.0337	0.000
+MUL	node_4903	node_4899	f32	1.00	0.0338	0.000
+MUL	node_4911	node_4910	f32	1.00	0.0350	0.000
+MUL	node_4966	node_4965	f32	1.00	0.0352	0.000
+MUL	node_5030	norm	f32	1.00	0.0346	0.000
+MUL	node_5034	node_5030	f32	1.00	0.0342	0.000
+MUL	node_5042	node_5041	f32	1.00	0.0353	0.000
+MUL	node_5097	node_5096	f32	1.00	0.0351	0.000
+MUL	node_5161	norm	f32	1.00	0.0341	0.000
+MUL	node_5165	node_5161	f32	1.00	0.0345	0.000
+MUL	node_5173	node_5172	f32	1.00	0.0348	0.000
+MUL	node_519	norm	f32	1.00	0.0338	0.000
+MUL	node_5228	node_5227	f32	1.00	0.0341	0.000
+MUL	node_5257	norm	f32	1.00	0.0348	0.000
+MUL	node_5289	norm	f32	1.00	0.0337	0.000
+MUL	node_5315	node_5314	f32	1.00	0.0343	0.000
+MUL	node_5371	node_5370	f32	1.00	0.0349	0.000
+MUL	node_5378	hc_norm	f32	1.00	0.0337	0.000
+MUL	node_540	node_539	f32	1.00	0.0353	0.000
+MUL	node_595	node_594	f32	1.00	0.0345	0.000
+MUL	node_659	norm	f32	1.00	0.0345	0.000
+MUL	node_663	node_659	f32	1.00	0.0350	0.000
+MUL	node_671	node_670	f32	1.00	0.0355	0.000
+MUL	node_726	node_725	f32	1.00	0.0355	0.000
+MUL	node_74	norm	f32	1.00	0.0353	0.000
+MUL	node_78	node_74	f32	1.00	0.0355	0.000
+MUL	node_790	norm	f32	1.00	0.0349	0.000
+MUL	node_794	node_790	f32	1.00	0.0347	0.000
+MUL	node_802	node_801	f32	1.00	0.0354	0.000
+MUL	node_857	node_856	f32	1.00	0.0358	0.000
+MUL	node_86	node_85	f32	1.00	0.0365	0.000
+MUL	node_9	node_8	f32	1.00	0.0387	0.000
+MUL	node_921	norm	f32	1.00	0.0347	0.000
+MUL	node_925	node_921	f32	1.00	0.0355	0.000
+MUL	node_933	node_932	f32	1.00	0.0493	0.000
+MUL	node_988	node_987	f32	1.00	0.0357	0.000
+MUL	ple_gated_value	node_142	f32	1.00	0.0379	0.000
+MUL_MAT	Kcur	attn_k.weight	q4_K	10.00	0.4707	5.898
+MUL_MAT	Qcur_full	attn_q.weight	q4_K	10.00	1.6552	94.372
+MUL_MAT	Vcur	attn_v.weight	q4_K	4.00	0.1811	2.359
+MUL_MAT	Vcur	attn_v.weight	q6_K	6.00	0.2914	5.161
+MUL_MAT	attn_output	attn_output.weight	q4_K	10.00	0.9611	47.186
+MUL_MAT	beta_alpha	ssm_beta_alpha.weight	bf16	30.00	1.1848	7.864
+MUL_MAT	ffn_gate	ffn_gate_shexp.weight	q4_K	40.00	1.8763	23.593
+MUL_MAT	ffn_moe_logits	ffn_gate_inp.weight	f32	40.00	2.4474	83.886
+MUL_MAT	ffn_shexp	ffn_down_shexp.weight	q4_K	20.00	1.0435	11.796
+MUL_MAT	ffn_shexp	ffn_down_shexp.weight	q6_K	20.00	1.1103	17.203
+MUL_MAT	ffn_up	ffn_up_shexp.weight	q4_K	40.00	1.8811	23.593
+MUL_MAT	hc_gate	hc_attn_up.weight	bf16	40.00	4.2217	167.772
+MUL_MAT	hc_gate	hc_ffn_up.weight	bf16	40.00	4.2258	167.772
+MUL_MAT	hc_gate	output_hc_up.weight	bf16	1.00	0.1053	4.194
+MUL_MAT	indexer_k_raw	indexer.k_proj.weight	bf16	10.00	0.4236	5.243
+MUL_MAT	linear_attn_out	ssm_out.weight	q4_K	30.00	2.9830	141.558
+MUL_MAT	linear_attn_qkvz	attn_qkv_gate.weight	q4_K	16.00	3.5609	226.492
+MUL_MAT	linear_attn_qkvz	attn_qkv_gate.weight	q6_K	14.00	4.1119	289.014
+MUL_MAT	node_1046	indexer.q_proj.weight	bf16	1.00	0.0603	2.097
+MUL_MAT	node_1073	hc_ffn_down_inject.weight	bf16	1.00	0.0864	4.260
+MUL_MAT	node_1128	hc_attn_down_inject.weight	bf16	1.00	0.0853	4.260
+MUL_MAT	node_12	hc_attn_down_inject.weight	bf16	1.00	0.0895	4.260
+MUL_MAT	node_1204	hc_ffn_down_inject.weight	bf16	1.00	0.0869	4.260
+MUL_MAT	node_1259	hc_attn_down_inject.weight	bf16	1.00	0.0861	4.260
+MUL_MAT	node_1335	hc_ffn_down_inject.weight	bf16	1.00	0.0873	4.260
+MUL_MAT	node_1390	hc_attn_down_inject.weight	bf16	1.00	0.0884	4.260
+MUL_MAT	node_140	ple_value.weight	q4_K	1.00	0.0717	2.359
+MUL_MAT	node_143	ple_key.weight	q4_K	1.00	0.1658	9.437
+MUL_MAT	node_1466	hc_ffn_down_inject.weight	bf16	1.00	0.0867	4.260
+MUL_MAT	node_1521	hc_attn_down_inject.weight	bf16	1.00	0.0861	4.260
+MUL_MAT	node_1576	indexer.q_proj.weight	bf16	1.00	0.0605	2.097
+MUL_MAT	node_1603	hc_ffn_down_inject.weight	bf16	1.00	0.0849	4.260
+MUL_MAT	node_1658	hc_attn_down_inject.weight	bf16	1.00	0.0903	4.260
+MUL_MAT	node_1734	hc_ffn_down_inject.weight	bf16	1.00	0.0933	4.260
+MUL_MAT	node_1789	hc_attn_down_inject.weight	bf16	1.00	0.0854	4.260
+MUL_MAT	node_186	ple_conv1d.weight	bf16	1.00	0.0954	0.066
+MUL_MAT	node_1865	hc_ffn_down_inject.weight	bf16	1.00	0.0874	4.260
+MUL_MAT	node_1920	hc_attn_down_inject.weight	bf16	1.00	0.0872	4.260
+MUL_MAT	node_198	hc_attn_down_inject.weight	bf16	1.00	0.0857	4.260
+MUL_MAT	node_1996	hc_ffn_down_inject.weight	bf16	1.00	0.0867	4.260
+MUL_MAT	node_2051	hc_attn_down_inject.weight	bf16	1.00	0.0857	4.260
+MUL_MAT	node_2106	indexer.q_proj.weight	bf16	1.00	0.0598	2.097
+MUL_MAT	node_2133	hc_ffn_down_inject.weight	bf16	1.00	0.0886	4.260
+MUL_MAT	node_2188	hc_attn_down_inject.weight	bf16	1.00	0.0846	4.260
+MUL_MAT	node_2264	hc_ffn_down_inject.weight	bf16	1.00	0.0876	4.260
+MUL_MAT	node_2319	hc_attn_down_inject.weight	bf16	1.00	0.0863	4.260
+MUL_MAT	node_2395	hc_ffn_down_inject.weight	bf16	1.00	0.0890	4.260
+MUL_MAT	node_2450	hc_attn_down_inject.weight	bf16	1.00	0.0854	4.260
+MUL_MAT	node_2526	hc_ffn_down_inject.weight	bf16	1.00	0.0876	4.260
+MUL_MAT	node_2581	hc_attn_down_inject.weight	bf16	1.00	0.0853	4.260
+MUL_MAT	node_2636	indexer.q_proj.weight	bf16	1.00	0.0602	2.097
+MUL_MAT	node_2663	hc_ffn_down_inject.weight	bf16	1.00	0.0925	4.260
+MUL_MAT	node_2718	hc_attn_down_inject.weight	bf16	1.00	0.0888	4.260
+MUL_MAT	node_274	hc_ffn_down_inject.weight	bf16	1.00	0.0880	4.260
+MUL_MAT	node_2794	hc_ffn_down_inject.weight	bf16	1.00	0.0874	4.260
+MUL_MAT	node_2849	hc_attn_down_inject.weight	bf16	1.00	0.0856	4.260
+MUL_MAT	node_2925	hc_ffn_down_inject.weight	bf16	1.00	0.0879	4.260
+MUL_MAT	node_2980	hc_attn_down_inject.weight	bf16	1.00	0.0865	4.260
+MUL_MAT	node_3056	hc_ffn_down_inject.weight	bf16	1.00	0.0880	4.260
+MUL_MAT	node_3111	hc_attn_down_inject.weight	bf16	1.00	0.0852	4.260
+MUL_MAT	node_3166	indexer.q_proj.weight	bf16	1.00	0.0602	2.097
+MUL_MAT	node_3193	hc_ffn_down_inject.weight	bf16	1.00	0.0863	4.260
+MUL_MAT	node_3248	hc_attn_down_inject.weight	bf16	1.00	0.0865	4.260
+MUL_MAT	node_329	hc_attn_down_inject.weight	bf16	1.00	0.0869	4.260
+MUL_MAT	node_3324	hc_ffn_down_inject.weight	bf16	1.00	0.0886	4.260
+MUL_MAT	node_3379	hc_attn_down_inject.weight	bf16	1.00	0.0878	4.260
+MUL_MAT	node_3455	hc_ffn_down_inject.weight	bf16	1.00	0.0877	4.260
+MUL_MAT	node_3510	hc_attn_down_inject.weight	bf16	1.00	0.0871	4.260
+MUL_MAT	node_3586	hc_ffn_down_inject.weight	bf16	1.00	0.0871	4.260
+MUL_MAT	node_3641	hc_attn_down_inject.weight	bf16	1.00	0.0851	4.260
+MUL_MAT	node_3696	indexer.q_proj.weight	bf16	1.00	0.0602	2.097
+MUL_MAT	node_3723	hc_ffn_down_inject.weight	bf16	1.00	0.0849	4.260
+MUL_MAT	node_3778	hc_attn_down_inject.weight	bf16	1.00	0.0846	4.260
+MUL_MAT	node_3854	hc_ffn_down_inject.weight	bf16	1.00	0.0886	4.260
+MUL_MAT	node_3909	hc_attn_down_inject.weight	bf16	1.00	0.0854	4.260
+MUL_MAT	node_3985	hc_ffn_down_inject.weight	bf16	1.00	0.0873	4.260
+MUL_MAT	node_4040	hc_attn_down_inject.weight	bf16	1.00	0.0864	4.260
+MUL_MAT	node_405	hc_ffn_down_inject.weight	bf16	1.00	0.0871	4.260
+MUL_MAT	node_4116	hc_ffn_down_inject.weight	bf16	1.00	0.0916	4.260
+MUL_MAT	node_4171	hc_attn_down_inject.weight	bf16	1.00	0.0863	4.260
+MUL_MAT	node_4226	indexer.q_proj.weight	bf16	1.00	0.0736	2.097
+MUL_MAT	node_4253	hc_ffn_down_inject.weight	bf16	1.00	0.0849	4.260
+MUL_MAT	node_4308	hc_attn_down_inject.weight	bf16	1.00	0.0848	4.260
+MUL_MAT	node_4384	hc_ffn_down_inject.weight	bf16	1.00	0.0879	4.260
+MUL_MAT	node_4439	hc_attn_down_inject.weight	bf16	1.00	0.0856	4.260
+MUL_MAT	node_4515	hc_ffn_down_inject.weight	bf16	1.00	0.0869	4.260
+MUL_MAT	node_4570	hc_attn_down_inject.weight	bf16	1.00	0.0858	4.260
+MUL_MAT	node_460	hc_attn_down_inject.weight	bf16	1.00	0.0891	4.260
+MUL_MAT	node_4646	hc_ffn_down_inject.weight	bf16	1.00	0.0914	4.260
+MUL_MAT	node_4701	hc_attn_down_inject.weight	bf16	1.00	0.0854	4.260
+MUL_MAT	node_4756	indexer.q_proj.weight	bf16	1.00	0.0629	2.097
+MUL_MAT	node_4783	hc_ffn_down_inject.weight	bf16	1.00	0.0862	4.260
+MUL_MAT	node_4838	hc_attn_down_inject.weight	bf16	1.00	0.0869	4.260
+MUL_MAT	node_4914	hc_ffn_down_inject.weight	bf16	1.00	0.0876	4.260
+MUL_MAT	node_4969	hc_attn_down_inject.weight	bf16	1.00	0.0876	4.260
+MUL_MAT	node_5045	hc_ffn_down_inject.weight	bf16	1.00	0.0875	4.260
+MUL_MAT	node_5100	hc_attn_down_inject.weight	bf16	1.00	0.0866	4.260
+MUL_MAT	node_516	indexer.q_proj.weight	bf16	1.00	0.0604	2.097
+MUL_MAT	node_5176	hc_ffn_down_inject.weight	bf16	1.00	0.0873	4.260
+MUL_MAT	node_5231	hc_attn_down_inject.weight	bf16	1.00	0.0852	4.260
+MUL_MAT	node_5286	indexer.q_proj.weight	bf16	1.00	0.0652	2.097
+MUL_MAT	node_5318	hc_ffn_down_inject.weight	bf16	1.00	0.0857	4.260
+MUL_MAT	node_5373	output_hc_down.weight	bf16	1.00	0.0859	4.194
+MUL_MAT	node_543	hc_ffn_down_inject.weight	bf16	1.00	0.0853	4.260
+MUL_MAT	node_598	hc_attn_down_inject.weight	bf16	1.00	0.0854	4.260
+MUL_MAT	node_674	hc_ffn_down_inject.weight	bf16	1.00	0.0877	4.260
+MUL_MAT	node_729	hc_attn_down_inject.weight	bf16	1.00	0.0867	4.260
+MUL_MAT	node_805	hc_ffn_down_inject.weight	bf16	1.00	0.0878	4.260
+MUL_MAT	node_860	hc_attn_down_inject.weight	bf16	1.00	0.0871	4.260
+MUL_MAT	node_89	hc_ffn_down_inject.weight	bf16	1.00	0.0883	4.260
+MUL_MAT	node_936	hc_ffn_down_inject.weight	bf16	1.00	0.0878	4.260
+MUL_MAT	node_991	hc_attn_down_inject.weight	bf16	1.00	0.0868	4.260
+MUL_MAT	result_output	output.weight	q6_K	1.00	4.8476	417.178
+MUL_MAT	shared_expert_gate	ffn_gate_inp_shexp.weight	f32	40.00	1.4264	0.328
+MUL_MAT_ID	ffn_moe_down	ffn_down_exps.weight	q4_K	20.00	2.3359	94.372
+MUL_MAT_ID	ffn_moe_down	ffn_down_exps.weight	q6_K	20.00	2.9352	137.626
+MUL_MAT_ID	ffn_moe_gate	ffn_gate_exps.weight	q4_K	40.00	4.3791	188.744
+MUL_MAT_ID	ffn_moe_up	ffn_up_exps.weight	q4_K	40.00	4.3634	188.744
+PERMUTE	 (permuted)	node_186	f32	1.00	0.0083	0.000
+PERMUTE	Qcur-11 (view) (permuted)	Qcur-11 (view)	f32	1.00	0.0083	0.000
+PERMUTE	Qcur-15 (view) (permuted)	Qcur-15 (view)	f32	1.00	0.0083	0.000
+PERMUTE	Qcur-19 (view) (permuted)	Qcur-19 (view)	f32	1.00	0.0082	0.000
+PERMUTE	Qcur-23 (view) (permuted)	Qcur-23 (view)	f32	1.00	0.0082	0.000
+PERMUTE	Qcur-27 (view) (permuted)	Qcur-27 (view)	f32	1.00	0.0083	0.000
+PERMUTE	Qcur-3 (view) (permuted)	Qcur-3 (view)	f32	1.00	0.0084	0.000
+PERMUTE	Qcur-31 (view) (permuted)	Qcur-31 (view)	f32	1.00	0.0083	0.000
+PERMUTE	Qcur-35 (view) (permuted)	Qcur-35 (view)	f32	1.00	0.0080	0.000
+PERMUTE	Qcur-39 (view) (permuted)	Qcur-39 (view)	f32	1.00	0.0081	0.000
+PERMUTE	Qcur-7 (view) (permuted)	Qcur-7 (view)	f32	1.00	0.0083	0.000
+PERMUTE	cache_k_l11 (view) (permuted)	cache_k_l11 (view)	f16	1.00	0.0086	0.000
+PERMUTE	cache_k_l15 (view) (permuted)	cache_k_l15 (view)	f16	1.00	0.0080	0.000
+PERMUTE	cache_k_l19 (view) (permuted)	cache_k_l19 (view)	f16	1.00	0.0086	0.000
+PERMUTE	cache_k_l23 (view) (permuted)	cache_k_l23 (view)	f16	1.00	0.0079	0.000
+PERMUTE	cache_k_l27 (view) (permuted)	cache_k_l27 (view)	f16	1.00	0.0080	0.000
+PERMUTE	cache_k_l3 (view) (permuted)	cache_k_l3 (view)	f16	1.00	0.0082	0.000
+PERMUTE	cache_k_l31 (view) (permuted)	cache_k_l31 (view)	f16	1.00	0.0084	0.000
+PERMUTE	cache_k_l35 (view) (permuted)	cache_k_l35 (view)	f16	1.00	0.0078	0.000
+PERMUTE	cache_k_l39 (view) (permuted)	cache_k_l39 (view)	f16	1.00	0.0083	0.000
+PERMUTE	cache_k_l7 (view) (permuted)	cache_k_l7 (view)	f16	1.00	0.0083	0.000
+PERMUTE	cache_v_l11 (view) (permuted)	cache_v_l11 (view)	f16	1.00	0.0083	0.000
+PERMUTE	cache_v_l15 (view) (permuted)	cache_v_l15 (view)	f16	1.00	0.0084	0.000
+PERMUTE	cache_v_l19 (view) (permuted)	cache_v_l19 (view)	f16	1.00	0.0081	0.000
+PERMUTE	cache_v_l23 (view) (permuted)	cache_v_l23 (view)	f16	1.00	0.0080	0.000
+PERMUTE	cache_v_l27 (view) (permuted)	cache_v_l27 (view)	f16	1.00	0.0083	0.000
+PERMUTE	cache_v_l3 (view) (permuted)	cache_v_l3 (view)	f16	1.00	0.0084	0.000
+PERMUTE	cache_v_l31 (view) (permuted)	cache_v_l31 (view)	f16	1.00	0.0078	0.000
+PERMUTE	cache_v_l35 (view) (permuted)	cache_v_l35 (view)	f16	1.00	0.0082	0.000
+PERMUTE	cache_v_l39 (view) (permuted)	cache_v_l39 (view)	f16	1.00	0.0080	0.000
+PERMUTE	cache_v_l7 (view) (permuted)	cache_v_l7 (view)	f16	1.00	0.0081	0.000
+REPEAT	hc_init	model.input_embed (reshaped)	f32	1.00	0.0106	0.000
+REPEAT	node_142	 (reshaped)	f32	1.00	0.0094	0.000
+RESHAPE	 (permuted) (cont) (reshaped)	 (permuted) (cont)	f32	1.00	0.0084	0.000
+RESHAPE	 (reshaped)	leaf_97	i32	1.00	0.0082	0.000
+RESHAPE	 (reshaped)	node_1000	f32	1.00	0.0086	0.000
+RESHAPE	 (reshaped)	node_1005	f32	1.00	0.0087	0.000
+RESHAPE	 (reshaped)	node_1017	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_1046	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_140	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_143	f32	1.00	0.0094	0.000
+RESHAPE	 (reshaped)	node_1530	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_1535	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_1547	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_1576	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_175	f32	1.00	0.0084	0.000
+RESHAPE	 (reshaped)	node_184	f32	1.00	0.0084	0.000
+RESHAPE	 (reshaped)	node_2060	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_2065	f32	1.00	0.0082	0.000
+RESHAPE	 (reshaped)	node_2077	f32	1.00	0.0080	0.000
+RESHAPE	 (reshaped)	node_2106	f32	1.00	0.0084	0.000
+RESHAPE	 (reshaped)	node_2590	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_2595	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_2607	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_2636	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_3120	f32	1.00	0.0086	0.000
+RESHAPE	 (reshaped)	node_3125	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_3137	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_3166	f32	1.00	0.0079	0.000
+RESHAPE	 (reshaped)	node_3650	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_3655	f32	1.00	0.0084	0.000
+RESHAPE	 (reshaped)	node_3667	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_3696	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_4180	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_4185	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_4197	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_4226	f32	1.00	0.0080	0.000
+RESHAPE	 (reshaped)	node_469	f32	1.00	0.0086	0.000
+RESHAPE	 (reshaped)	node_4710	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_4715	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_4727	f32	1.00	0.0086	0.000
+RESHAPE	 (reshaped)	node_475	f32	1.00	0.0081	0.000
+RESHAPE	 (reshaped)	node_4756	f32	1.00	0.0086	0.000
+RESHAPE	 (reshaped)	node_487	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_516	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_5240	f32	1.00	0.0085	0.000
+RESHAPE	 (reshaped)	node_5245	f32	1.00	0.0086	0.000
+RESHAPE	 (reshaped)	node_5257	f32	1.00	0.0083	0.000
+RESHAPE	 (reshaped)	node_5286	f32	1.00	0.0084	0.000
+RESHAPE	 (reshaped)	node_5307	f32	1.00	0.0079	0.000
+RESHAPE	 (reshaped)	node_5378	f32	1.00	0.0086	0.000
+RESHAPE	 (reshaped) (reshaped)	 (reshaped)	f32	1.00	0.0079	0.000
+RESHAPE	Kcur-11 (reshaped)	Kcur	f32	1.00	0.0080	0.000
+RESHAPE	Kcur-15 (reshaped)	Kcur	f32	1.00	0.0080	0.000
+RESHAPE	Kcur-19 (reshaped)	Kcur	f32	1.00	0.0081	0.000
+RESHAPE	Kcur-23 (reshaped)	Kcur	f32	1.00	0.0078	0.000
+RESHAPE	Kcur-27 (reshaped)	Kcur	f32	1.00	0.0080	0.000
+RESHAPE	Kcur-3 (reshaped)	Kcur	f32	1.00	0.0084	0.000
+RESHAPE	Kcur-31 (reshaped)	Kcur	f32	1.00	0.0078	0.000
+RESHAPE	Kcur-35 (reshaped)	Kcur	f32	1.00	0.0080	0.000
+RESHAPE	Kcur-39 (reshaped)	Kcur	f32	1.00	0.0083	0.000
+RESHAPE	Kcur-7 (reshaped)	Kcur	f32	1.00	0.0083	0.000
+RESHAPE	Vcur	Vcur	f32	10.00	0.0821	0.000
+RESHAPE	attn_pregate	node_1058	f32	1.00	0.0086	0.000
+RESHAPE	attn_pregate	node_1588	f32	1.00	0.0082	0.000
+RESHAPE	attn_pregate	node_2118	f32	1.00	0.0085	0.000
+RESHAPE	attn_pregate	node_2648	f32	1.00	0.0086	0.000
+RESHAPE	attn_pregate	node_3178	f32	1.00	0.0085	0.000
+RESHAPE	attn_pregate	node_3708	f32	1.00	0.0085	0.000
+RESHAPE	attn_pregate	node_4238	f32	1.00	0.0084	0.000
+RESHAPE	attn_pregate	node_4768	f32	1.00	0.0084	0.000
+RESHAPE	attn_pregate	node_528	f32	1.00	0.0086	0.000
+RESHAPE	attn_pregate	node_5298	f32	1.00	0.0086	0.000
+RESHAPE	cache_ple_r_l1 (reshaped)	cache_ple_r_l1	f32	1.00	0.0089	0.000
+RESHAPE	cache_r_l0 (reshaped)	cache_r_l0	f32	1.00	0.0089	0.000
+RESHAPE	cache_r_l1 (reshaped)	cache_r_l1	f32	1.00	0.0084	0.000
+RESHAPE	cache_r_l10 (reshaped)	cache_r_l10	f32	1.00	0.0083	0.000
+RESHAPE	cache_r_l12 (reshaped)	cache_r_l12	f32	1.00	0.0081	0.000
+RESHAPE	cache_r_l13 (reshaped)	cache_r_l13	f32	1.00	0.0083	0.000
+RESHAPE	cache_r_l14 (reshaped)	cache_r_l14	f32	1.00	0.0082	0.000
+RESHAPE	cache_r_l16 (reshaped)	cache_r_l16	f32	1.00	0.0085	0.000
+RESHAPE	cache_r_l17 (reshaped)	cache_r_l17	f32	1.00	0.0082	0.000
+RESHAPE	cache_r_l18 (reshaped)	cache_r_l18	f32	1.00	0.0085	0.000
+RESHAPE	cache_r_l2 (reshaped)	cache_r_l2	f32	1.00	0.0084	0.000
+RESHAPE	cache_r_l20 (reshaped)	cache_r_l20	f32	1.00	0.0084	0.000
+RESHAPE	cache_r_l21 (reshaped)	cache_r_l21	f32	1.00	0.0082	0.000
+RESHAPE	cache_r_l22 (reshaped)	cache_r_l22	f32	1.00	0.0081	0.000
+RESHAPE	cache_r_l24 (reshaped)	cache_r_l24	f32	1.00	0.0081	0.000
+RESHAPE	cache_r_l25 (reshaped)	cache_r_l25	f32	1.00	0.0082	0.000
+RESHAPE	cache_r_l26 (reshaped)	cache_r_l26	f32	1.00	0.0083	0.000
+RESHAPE	cache_r_l28 (reshaped)	cache_r_l28	f32	1.00	0.0081	0.000
+RESHAPE	cache_r_l29 (reshaped)	cache_r_l29	f32	1.00	0.0083	0.000
+RESHAPE	cache_r_l30 (reshaped)	cache_r_l30	f32	1.00	0.0081	0.000
+RESHAPE	cache_r_l32 (reshaped)	cache_r_l32	f32	1.00	0.0080	0.000
+RESHAPE	cache_r_l33 (reshaped)	cache_r_l33	f32	1.00	0.0081	0.000
+RESHAPE	cache_r_l34 (reshaped)	cache_r_l34	f32	1.00	0.0081	0.000
+RESHAPE	cache_r_l36 (reshaped)	cache_r_l36	f32	1.00	0.0083	0.000
+RESHAPE	cache_r_l37 (reshaped)	cache_r_l37	f32	1.00	0.0082	0.000
+RESHAPE	cache_r_l38 (reshaped)	cache_r_l38	f32	1.00	0.0084	0.000
+RESHAPE	cache_r_l4 (reshaped)	cache_r_l4	f32	1.00	0.0084	0.000
+RESHAPE	cache_r_l5 (reshaped)	cache_r_l5	f32	1.00	0.0084	0.000
+RESHAPE	cache_r_l6 (reshaped)	cache_r_l6	f32	1.00	0.0083	0.000
+RESHAPE	cache_r_l8 (reshaped)	cache_r_l8	f32	1.00	0.0084	0.000
+RESHAPE	cache_r_l9 (reshaped)	cache_r_l9	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l0 (reshaped)	cache_s_l0	f32	1.00	0.0086	0.000
+RESHAPE	cache_s_l1 (reshaped)	cache_s_l1	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l10 (reshaped)	cache_s_l10	f32	1.00	0.0082	0.000
+RESHAPE	cache_s_l12 (reshaped)	cache_s_l12	f32	1.00	0.0084	0.000
+RESHAPE	cache_s_l13 (reshaped)	cache_s_l13	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l14 (reshaped)	cache_s_l14	f32	1.00	0.0082	0.000
+RESHAPE	cache_s_l16 (reshaped)	cache_s_l16	f32	1.00	0.0086	0.000
+RESHAPE	cache_s_l17 (reshaped)	cache_s_l17	f32	1.00	0.0082	0.000
+RESHAPE	cache_s_l18 (reshaped)	cache_s_l18	f32	1.00	0.0085	0.000
+RESHAPE	cache_s_l2 (reshaped)	cache_s_l2	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l20 (reshaped)	cache_s_l20	f32	1.00	0.0085	0.000
+RESHAPE	cache_s_l21 (reshaped)	cache_s_l21	f32	1.00	0.0081	0.000
+RESHAPE	cache_s_l22 (reshaped)	cache_s_l22	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l24 (reshaped)	cache_s_l24	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l25 (reshaped)	cache_s_l25	f32	1.00	0.0080	0.000
+RESHAPE	cache_s_l26 (reshaped)	cache_s_l26	f32	1.00	0.0082	0.000
+RESHAPE	cache_s_l28 (reshaped)	cache_s_l28	f32	1.00	0.0082	0.000
+RESHAPE	cache_s_l29 (reshaped)	cache_s_l29	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l30 (reshaped)	cache_s_l30	f32	1.00	0.0084	0.000
+RESHAPE	cache_s_l32 (reshaped)	cache_s_l32	f32	1.00	0.0084	0.000
+RESHAPE	cache_s_l33 (reshaped)	cache_s_l33	f32	1.00	0.0084	0.000
+RESHAPE	cache_s_l34 (reshaped)	cache_s_l34	f32	1.00	0.0084	0.000
+RESHAPE	cache_s_l36 (reshaped)	cache_s_l36	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l37 (reshaped)	cache_s_l37	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l38 (reshaped)	cache_s_l38	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l4 (reshaped)	cache_s_l4	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l5 (reshaped)	cache_s_l5	f32	1.00	0.0082	0.000
+RESHAPE	cache_s_l6 (reshaped)	cache_s_l6	f32	1.00	0.0084	0.000
+RESHAPE	cache_s_l8 (reshaped)	cache_s_l8	f32	1.00	0.0083	0.000
+RESHAPE	cache_s_l9 (reshaped)	cache_s_l9	f32	1.00	0.0084	0.000
+RESHAPE	conv_state_at	cache_ple_r_l1 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l0 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	conv_state_at	cache_r_l1 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l10 (reshaped) (view)	f32	1.00	0.0083	0.000
+RESHAPE	conv_state_at	cache_r_l12 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	conv_state_at	cache_r_l13 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l14 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l16 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l17 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l18 (reshaped) (view)	f32	1.00	0.0083	0.000
+RESHAPE	conv_state_at	cache_r_l2 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	conv_state_at	cache_r_l20 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	conv_state_at	cache_r_l21 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	conv_state_at	cache_r_l22 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l24 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	conv_state_at	cache_r_l25 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l26 (reshaped) (view)	f32	1.00	0.0084	0.000
+RESHAPE	conv_state_at	cache_r_l28 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	conv_state_at	cache_r_l29 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l30 (reshaped) (view)	f32	1.00	0.0083	0.000
+RESHAPE	conv_state_at	cache_r_l32 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	conv_state_at	cache_r_l33 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l34 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	conv_state_at	cache_r_l36 (reshaped) (view)	f32	1.00	0.0079	0.000
+RESHAPE	conv_state_at	cache_r_l37 (reshaped) (view)	f32	1.00	0.0079	0.000
+RESHAPE	conv_state_at	cache_r_l38 (reshaped) (view)	f32	1.00	0.0077	0.000
+RESHAPE	conv_state_at	cache_r_l4 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	conv_state_at	cache_r_l5 (reshaped) (view)	f32	1.00	0.0085	0.000
+RESHAPE	conv_state_at	cache_r_l6 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	conv_state_at	cache_r_l8 (reshaped) (view)	f32	1.00	0.0078	0.000
+RESHAPE	conv_state_at	cache_r_l9 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_probs-0 (reshaped)	ffn_moe_probs	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_probs-1 (reshaped)	ffn_moe_probs	f32	1.00	0.0081	0.000
+RESHAPE	ffn_moe_probs-10 (reshaped)	ffn_moe_probs	f32	1.00	0.0079	0.000
+RESHAPE	ffn_moe_probs-11 (reshaped)	ffn_moe_probs	f32	1.00	0.0078	0.000
+RESHAPE	ffn_moe_probs-12 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-13 (reshaped)	ffn_moe_probs	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_probs-14 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-15 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-16 (reshaped)	ffn_moe_probs	f32	1.00	0.0078	0.000
+RESHAPE	ffn_moe_probs-17 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-18 (reshaped)	ffn_moe_probs	f32	1.00	0.0079	0.000
+RESHAPE	ffn_moe_probs-19 (reshaped)	ffn_moe_probs	f32	1.00	0.0081	0.000
+RESHAPE	ffn_moe_probs-2 (reshaped)	ffn_moe_probs	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_probs-20 (reshaped)	ffn_moe_probs	f32	1.00	0.0081	0.000
+RESHAPE	ffn_moe_probs-21 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-22 (reshaped)	ffn_moe_probs	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_probs-23 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-24 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-25 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-26 (reshaped)	ffn_moe_probs	f32	1.00	0.0079	0.000
+RESHAPE	ffn_moe_probs-27 (reshaped)	ffn_moe_probs	f32	1.00	0.0076	0.000
+RESHAPE	ffn_moe_probs-28 (reshaped)	ffn_moe_probs	f32	1.00	0.0078	0.000
+RESHAPE	ffn_moe_probs-29 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-3 (reshaped)	ffn_moe_probs	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_probs-30 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-31 (reshaped)	ffn_moe_probs	f32	1.00	0.0077	0.000
+RESHAPE	ffn_moe_probs-32 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-33 (reshaped)	ffn_moe_probs	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_probs-34 (reshaped)	ffn_moe_probs	f32	1.00	0.0078	0.000
+RESHAPE	ffn_moe_probs-35 (reshaped)	ffn_moe_probs	f32	1.00	0.0077	0.000
+RESHAPE	ffn_moe_probs-36 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-37 (reshaped)	ffn_moe_probs	f32	1.00	0.0081	0.000
+RESHAPE	ffn_moe_probs-38 (reshaped)	ffn_moe_probs	f32	1.00	0.0077	0.000
+RESHAPE	ffn_moe_probs-39 (reshaped)	ffn_moe_probs	f32	1.00	0.0076	0.000
+RESHAPE	ffn_moe_probs-4 (reshaped)	ffn_moe_probs	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_probs-5 (reshaped)	ffn_moe_probs	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_probs-6 (reshaped)	ffn_moe_probs	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_probs-7 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_probs-8 (reshaped)	ffn_moe_probs	f32	1.00	0.0081	0.000
+RESHAPE	ffn_moe_probs-9 (reshaped)	ffn_moe_probs	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_weights-0 (reshaped)	ffn_moe_weights	f32	1.00	0.0087	0.000
+RESHAPE	ffn_moe_weights-1 (reshaped)	ffn_moe_weights	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights-10 (reshaped)	ffn_moe_weights	f32	1.00	0.0087	0.000
+RESHAPE	ffn_moe_weights-11 (reshaped)	ffn_moe_weights	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights-12 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights-13 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights-14 (reshaped)	ffn_moe_weights	f32	1.00	0.0087	0.000
+RESHAPE	ffn_moe_weights-15 (reshaped)	ffn_moe_weights	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights-16 (reshaped)	ffn_moe_weights	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_weights-17 (reshaped)	ffn_moe_weights	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_weights-18 (reshaped)	ffn_moe_weights	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights-19 (reshaped)	ffn_moe_weights	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_weights-2 (reshaped)	ffn_moe_weights	f32	1.00	0.0089	0.000
+RESHAPE	ffn_moe_weights-20 (reshaped)	ffn_moe_weights	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_weights-21 (reshaped)	ffn_moe_weights	f32	1.00	0.0088	0.000
+RESHAPE	ffn_moe_weights-22 (reshaped)	ffn_moe_weights	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_weights-23 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights-24 (reshaped)	ffn_moe_weights	f32	1.00	0.0079	0.000
+RESHAPE	ffn_moe_weights-25 (reshaped)	ffn_moe_weights	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights-26 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights-27 (reshaped)	ffn_moe_weights	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights-28 (reshaped)	ffn_moe_weights	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_weights-29 (reshaped)	ffn_moe_weights	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights-3 (reshaped)	ffn_moe_weights	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights-30 (reshaped)	ffn_moe_weights	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights-31 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights-32 (reshaped)	ffn_moe_weights	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_weights-33 (reshaped)	ffn_moe_weights	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_weights-34 (reshaped)	ffn_moe_weights	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_weights-35 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights-36 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights-37 (reshaped)	ffn_moe_weights	f32	1.00	0.0080	0.000
+RESHAPE	ffn_moe_weights-38 (reshaped)	ffn_moe_weights	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights-39 (reshaped)	ffn_moe_weights	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights-4 (reshaped)	ffn_moe_weights	f32	1.00	0.0091	0.000
+RESHAPE	ffn_moe_weights-5 (reshaped)	ffn_moe_weights	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights-6 (reshaped)	ffn_moe_weights	f32	1.00	0.0088	0.000
+RESHAPE	ffn_moe_weights-7 (reshaped)	ffn_moe_weights	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_weights-8 (reshaped)	ffn_moe_weights	f32	1.00	0.0082	0.000
+RESHAPE	ffn_moe_weights-9 (reshaped)	ffn_moe_weights	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights_norm-0 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0090	0.000
+RESHAPE	ffn_moe_weights_norm-1 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0088	0.000
+RESHAPE	ffn_moe_weights_norm-10 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-11 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-12 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights_norm-13 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-14 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-15 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-16 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-17 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-18 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-19 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-2 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-20 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-21 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights_norm-22 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-23 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-24 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-25 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-26 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-27 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-28 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0083	0.000
+RESHAPE	ffn_moe_weights_norm-29 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-3 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-30 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-31 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-32 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-33 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0090	0.000
+RESHAPE	ffn_moe_weights_norm-34 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-35 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0088	0.000
+RESHAPE	ffn_moe_weights_norm-36 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-37 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-38 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-39 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0084	0.000
+RESHAPE	ffn_moe_weights_norm-4 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0088	0.000
+RESHAPE	ffn_moe_weights_norm-5 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	ffn_moe_weights_norm-6 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-7 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-8 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0085	0.000
+RESHAPE	ffn_moe_weights_norm-9 (reshaped)	ffn_moe_weights_norm	f32	1.00	0.0086	0.000
+RESHAPE	final_output	node_1193	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_1324	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_1455	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_1723	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_1854	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_1985	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_2253	f32	1.00	0.0083	0.000
+RESHAPE	final_output	node_2384	f32	1.00	0.0083	0.000
+RESHAPE	final_output	node_2515	f32	1.00	0.0083	0.000
+RESHAPE	final_output	node_263	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_2783	f32	1.00	0.0086	0.000
+RESHAPE	final_output	node_2914	f32	1.00	0.0087	0.000
+RESHAPE	final_output	node_3045	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_3313	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_3444	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_3575	f32	1.00	0.0083	0.000
+RESHAPE	final_output	node_3843	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_394	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_3974	f32	1.00	0.0083	0.000
+RESHAPE	final_output	node_4105	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_4373	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_4504	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_4635	f32	1.00	0.0083	0.000
+RESHAPE	final_output	node_4903	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_5034	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_5165	f32	1.00	0.0084	0.000
+RESHAPE	final_output	node_663	f32	1.00	0.0086	0.000
+RESHAPE	final_output	node_78	f32	1.00	0.0088	0.000
+RESHAPE	final_output	node_794	f32	1.00	0.0085	0.000
+RESHAPE	final_output	node_925	f32	1.00	0.0087	0.000
+RESHAPE	gate-0 (reshaped)	gate	f32	1.00	0.0086	0.000
+RESHAPE	gate-1 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-10 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-12 (reshaped)	gate	f32	1.00	0.0082	0.000
+RESHAPE	gate-13 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-14 (reshaped)	gate	f32	1.00	0.0085	0.000
+RESHAPE	gate-16 (reshaped)	gate	f32	1.00	0.0085	0.000
+RESHAPE	gate-17 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-18 (reshaped)	gate	f32	1.00	0.0085	0.000
+RESHAPE	gate-2 (reshaped)	gate	f32	1.00	0.0084	0.000
+RESHAPE	gate-20 (reshaped)	gate	f32	1.00	0.0082	0.000
+RESHAPE	gate-21 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-22 (reshaped)	gate	f32	1.00	0.0084	0.000
+RESHAPE	gate-24 (reshaped)	gate	f32	1.00	0.0086	0.000
+RESHAPE	gate-25 (reshaped)	gate	f32	1.00	0.0085	0.000
+RESHAPE	gate-26 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-28 (reshaped)	gate	f32	1.00	0.0084	0.000
+RESHAPE	gate-29 (reshaped)	gate	f32	1.00	0.0086	0.000
+RESHAPE	gate-30 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-32 (reshaped)	gate	f32	1.00	0.0085	0.000
+RESHAPE	gate-33 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-34 (reshaped)	gate	f32	1.00	0.0084	0.000
+RESHAPE	gate-36 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-37 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-38 (reshaped)	gate	f32	1.00	0.0084	0.000
+RESHAPE	gate-4 (reshaped)	gate	f32	1.00	0.0086	0.000
+RESHAPE	gate-5 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	gate-6 (reshaped)	gate	f32	1.00	0.0086	0.000
+RESHAPE	gate-8 (reshaped)	gate	f32	1.00	0.0085	0.000
+RESHAPE	gate-9 (reshaped)	gate	f32	1.00	0.0083	0.000
+RESHAPE	h_nextn	l_last	f32	1.00	0.0083	0.000
+RESHAPE	hc_gate-0 (reshaped)	hc_gate	f32	2.00	0.0168	0.000
+RESHAPE	hc_gate-1 (reshaped)	hc_gate	f32	2.00	0.0165	0.000
+RESHAPE	hc_gate-10 (reshaped)	hc_gate	f32	2.00	0.0166	0.000
+RESHAPE	hc_gate-11 (reshaped)	hc_gate	f32	2.00	0.0163	0.000
+RESHAPE	hc_gate-12 (reshaped)	hc_gate	f32	2.00	0.0161	0.000
+RESHAPE	hc_gate-13 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-14 (reshaped)	hc_gate	f32	2.00	0.0158	0.000
+RESHAPE	hc_gate-15 (reshaped)	hc_gate	f32	2.00	0.0163	0.000
+RESHAPE	hc_gate-16 (reshaped)	hc_gate	f32	2.00	0.0160	0.000
+RESHAPE	hc_gate-17 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-18 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-19 (reshaped)	hc_gate	f32	2.00	0.0160	0.000
+RESHAPE	hc_gate-2 (reshaped)	hc_gate	f32	2.00	0.0166	0.000
+RESHAPE	hc_gate-20 (reshaped)	hc_gate	f32	2.00	0.0159	0.000
+RESHAPE	hc_gate-21 (reshaped)	hc_gate	f32	2.00	0.0159	0.000
+RESHAPE	hc_gate-22 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-23 (reshaped)	hc_gate	f32	2.00	0.0160	0.000
+RESHAPE	hc_gate-24 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-25 (reshaped)	hc_gate	f32	2.00	0.0161	0.000
+RESHAPE	hc_gate-26 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-27 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-28 (reshaped)	hc_gate	f32	2.00	0.0161	0.000
+RESHAPE	hc_gate-29 (reshaped)	hc_gate	f32	2.00	0.0157	0.000
+RESHAPE	hc_gate-3 (reshaped)	hc_gate	f32	2.00	0.0165	0.000
+RESHAPE	hc_gate-30 (reshaped)	hc_gate	f32	2.00	0.0160	0.000
+RESHAPE	hc_gate-31 (reshaped)	hc_gate	f32	2.00	0.0156	0.000
+RESHAPE	hc_gate-32 (reshaped)	hc_gate	f32	2.00	0.0163	0.000
+RESHAPE	hc_gate-33 (reshaped)	hc_gate	f32	2.00	0.0160	0.000
+RESHAPE	hc_gate-34 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-35 (reshaped)	hc_gate	f32	2.00	0.0161	0.000
+RESHAPE	hc_gate-36 (reshaped)	hc_gate	f32	2.00	0.0159	0.000
+RESHAPE	hc_gate-37 (reshaped)	hc_gate	f32	2.00	0.0164	0.000
+RESHAPE	hc_gate-38 (reshaped)	hc_gate	f32	2.00	0.0165	0.000
+RESHAPE	hc_gate-39 (reshaped)	hc_gate	f32	2.00	0.0165	0.000
+RESHAPE	hc_gate-4 (reshaped)	hc_gate	f32	2.00	0.0163	0.000
+RESHAPE	hc_gate-5 (reshaped)	hc_gate	f32	2.00	0.0162	0.000
+RESHAPE	hc_gate-6 (reshaped)	hc_gate	f32	2.00	0.0164	0.000
+RESHAPE	hc_gate-7 (reshaped)	hc_gate	f32	2.00	0.0163	0.000
+RESHAPE	hc_gate-8 (reshaped)	hc_gate	f32	2.00	0.0161	0.000
+RESHAPE	hc_gate-9 (reshaped)	hc_gate	f32	2.00	0.0161	0.000
+RESHAPE	hc_mixed-0 (reshaped)	hc_mixed	f32	1.00	0.0081	0.000
+RESHAPE	hc_mixed-1 (reshaped)	hc_mixed	f32	1.00	0.0080	0.000
+RESHAPE	hc_mixed-10 (reshaped)	hc_mixed	f32	1.00	0.0083	0.000
+RESHAPE	hc_mixed-11 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-12 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-13 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-14 (reshaped)	hc_mixed	f32	1.00	0.0080	0.000
+RESHAPE	hc_mixed-15 (reshaped)	hc_mixed	f32	1.00	0.0078	0.000
+RESHAPE	hc_mixed-16 (reshaped)	hc_mixed	f32	1.00	0.0081	0.000
+RESHAPE	hc_mixed-17 (reshaped)	hc_mixed	f32	1.00	0.0081	0.000
+RESHAPE	hc_mixed-18 (reshaped)	hc_mixed	f32	1.00	0.0080	0.000
+RESHAPE	hc_mixed-19 (reshaped)	hc_mixed	f32	1.00	0.0083	0.000
+RESHAPE	hc_mixed-2 (reshaped)	hc_mixed	f32	1.00	0.0081	0.000
+RESHAPE	hc_mixed-20 (reshaped)	hc_mixed	f32	1.00	0.0079	0.000
+RESHAPE	hc_mixed-21 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-22 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-23 (reshaped)	hc_mixed	f32	1.00	0.0081	0.000
+RESHAPE	hc_mixed-24 (reshaped)	hc_mixed	f32	1.00	0.0079	0.000
+RESHAPE	hc_mixed-25 (reshaped)	hc_mixed	f32	1.00	0.0079	0.000
+RESHAPE	hc_mixed-26 (reshaped)	hc_mixed	f32	1.00	0.0080	0.000
+RESHAPE	hc_mixed-27 (reshaped)	hc_mixed	f32	1.00	0.0079	0.000
+RESHAPE	hc_mixed-28 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-29 (reshaped)	hc_mixed	f32	1.00	0.0083	0.000
+RESHAPE	hc_mixed-3 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-30 (reshaped)	hc_mixed	f32	1.00	0.0083	0.000
+RESHAPE	hc_mixed-31 (reshaped)	hc_mixed	f32	1.00	0.0079	0.000
+RESHAPE	hc_mixed-32 (reshaped)	hc_mixed	f32	1.00	0.0079	0.000
+RESHAPE	hc_mixed-33 (reshaped)	hc_mixed	f32	1.00	0.0080	0.000
+RESHAPE	hc_mixed-34 (reshaped)	hc_mixed	f32	1.00	0.0084	0.000
+RESHAPE	hc_mixed-35 (reshaped)	hc_mixed	f32	1.00	0.0080	0.000
+RESHAPE	hc_mixed-36 (reshaped)	hc_mixed	f32	1.00	0.0087	0.000
+RESHAPE	hc_mixed-37 (reshaped)	hc_mixed	f32	1.00	0.0077	0.000
+RESHAPE	hc_mixed-38 (reshaped)	hc_mixed	f32	1.00	0.0080	0.000
+RESHAPE	hc_mixed-39 (reshaped)	hc_mixed	f32	1.00	0.0079	0.000
+RESHAPE	hc_mixed-4 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-5 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-6 (reshaped)	hc_mixed	f32	1.00	0.0085	0.000
+RESHAPE	hc_mixed-7 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_mixed-8 (reshaped)	hc_mixed	f32	1.00	0.0081	0.000
+RESHAPE	hc_mixed-9 (reshaped)	hc_mixed	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_1070	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_1125	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_1201	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_1256	f32	1.00	0.0083	0.000
+RESHAPE	hc_norm	node_1332	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_1387	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_1463	f32	1.00	0.0078	0.000
+RESHAPE	hc_norm	node_1518	f32	1.00	0.0085	0.000
+RESHAPE	hc_norm	node_1600	f32	1.00	0.0083	0.000
+RESHAPE	hc_norm	node_1655	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_1731	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_1786	f32	1.00	0.0079	0.000
+RESHAPE	hc_norm	node_1862	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_1917	f32	1.00	0.0083	0.000
+RESHAPE	hc_norm	node_195	f32	1.00	0.0085	0.000
+RESHAPE	hc_norm	node_1993	f32	1.00	0.0084	0.000
+RESHAPE	hc_norm	node_2048	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_2130	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_2185	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_2261	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_2316	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_2392	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_2447	f32	1.00	0.0079	0.000
+RESHAPE	hc_norm	node_2523	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_2578	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_2660	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_271	f32	1.00	0.0083	0.000
+RESHAPE	hc_norm	node_2715	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_2791	f32	1.00	0.0078	0.000
+RESHAPE	hc_norm	node_2846	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_2922	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_2977	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_3053	f32	1.00	0.0079	0.000
+RESHAPE	hc_norm	node_3108	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_3190	f32	1.00	0.0079	0.000
+RESHAPE	hc_norm	node_3245	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_326	f32	1.00	0.0085	0.000
+RESHAPE	hc_norm	node_3321	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_3376	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_3452	f32	1.00	0.0077	0.000
+RESHAPE	hc_norm	node_3507	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_3583	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_3638	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_3720	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_3775	f32	1.00	0.0083	0.000
+RESHAPE	hc_norm	node_3851	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_3906	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_3982	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_402	f32	1.00	0.0083	0.000
+RESHAPE	hc_norm	node_4037	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_4113	f32	1.00	0.0079	0.000
+RESHAPE	hc_norm	node_4168	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_4250	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_4305	f32	1.00	0.0084	0.000
+RESHAPE	hc_norm	node_4381	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_4436	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_4512	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_4567	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_457	f32	1.00	0.0085	0.000
+RESHAPE	hc_norm	node_4643	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_4698	f32	1.00	0.0083	0.000
+RESHAPE	hc_norm	node_4780	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_4835	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_4911	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_4966	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_5042	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_5097	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_5173	f32	1.00	0.0079	0.000
+RESHAPE	hc_norm	node_5228	f32	1.00	0.0084	0.000
+RESHAPE	hc_norm	node_5315	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_5371	f32	1.00	0.0085	0.000
+RESHAPE	hc_norm	node_540	f32	1.00	0.0087	0.000
+RESHAPE	hc_norm	node_595	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_671	f32	1.00	0.0080	0.000
+RESHAPE	hc_norm	node_726	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_802	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm	node_857	f32	1.00	0.0084	0.000
+RESHAPE	hc_norm	node_86	f32	1.00	0.0084	0.000
+RESHAPE	hc_norm	node_9	f32	1.00	0.0093	0.000
+RESHAPE	hc_norm	node_933	f32	1.00	0.0081	0.000
+RESHAPE	hc_norm	node_988	f32	1.00	0.0082	0.000
+RESHAPE	hc_norm-0 (reshaped)	hc_norm	f32	2.00	0.0174	0.000
+RESHAPE	hc_norm-1 (reshaped)	hc_norm	f32	2.00	0.0156	0.000
+RESHAPE	hc_norm-10 (reshaped)	hc_norm	f32	2.00	0.0166	0.000
+RESHAPE	hc_norm-11 (reshaped)	hc_norm	f32	2.00	0.0159	0.000
+RESHAPE	hc_norm-12 (reshaped)	hc_norm	f32	2.00	0.0161	0.000
+RESHAPE	hc_norm-13 (reshaped)	hc_norm	f32	2.00	0.0160	0.000
+RESHAPE	hc_norm-14 (reshaped)	hc_norm	f32	2.00	0.0165	0.000
+RESHAPE	hc_norm-15 (reshaped)	hc_norm	f32	2.00	0.0161	0.000
+RESHAPE	hc_norm-16 (reshaped)	hc_norm	f32	2.00	0.0167	0.000
+RESHAPE	hc_norm-17 (reshaped)	hc_norm	f32	2.00	0.0164	0.000
+RESHAPE	hc_norm-18 (reshaped)	hc_norm	f32	2.00	0.0165	0.000
+RESHAPE	hc_norm-19 (reshaped)	hc_norm	f32	2.00	0.0166	0.000
+RESHAPE	hc_norm-2 (reshaped)	hc_norm	f32	2.00	0.0162	0.000
+RESHAPE	hc_norm-20 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-21 (reshaped)	hc_norm	f32	2.00	0.0160	0.000
+RESHAPE	hc_norm-22 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-23 (reshaped)	hc_norm	f32	2.00	0.0159	0.000
+RESHAPE	hc_norm-24 (reshaped)	hc_norm	f32	2.00	0.0164	0.000
+RESHAPE	hc_norm-25 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-26 (reshaped)	hc_norm	f32	2.00	0.0162	0.000
+RESHAPE	hc_norm-27 (reshaped)	hc_norm	f32	2.00	0.0165	0.000
+RESHAPE	hc_norm-28 (reshaped)	hc_norm	f32	2.00	0.0156	0.000
+RESHAPE	hc_norm-29 (reshaped)	hc_norm	f32	2.00	0.0160	0.000
+RESHAPE	hc_norm-3 (reshaped)	hc_norm	f32	2.00	0.0166	0.000
+RESHAPE	hc_norm-30 (reshaped)	hc_norm	f32	2.00	0.0156	0.000
+RESHAPE	hc_norm-31 (reshaped)	hc_norm	f32	2.00	0.0157	0.000
+RESHAPE	hc_norm-32 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-33 (reshaped)	hc_norm	f32	2.00	0.0157	0.000
+RESHAPE	hc_norm-34 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-35 (reshaped)	hc_norm	f32	2.00	0.0162	0.000
+RESHAPE	hc_norm-36 (reshaped)	hc_norm	f32	2.00	0.0166	0.000
+RESHAPE	hc_norm-37 (reshaped)	hc_norm	f32	2.00	0.0162	0.000
+RESHAPE	hc_norm-38 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-39 (reshaped)	hc_norm	f32	2.00	0.0164	0.000
+RESHAPE	hc_norm-4 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-5 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-6 (reshaped)	hc_norm	f32	2.00	0.0165	0.000
+RESHAPE	hc_norm-7 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	hc_norm-8 (reshaped)	hc_norm	f32	2.00	0.0166	0.000
+RESHAPE	hc_norm-9 (reshaped)	hc_norm	f32	2.00	0.0163	0.000
+RESHAPE	indexer_k	node_1051	f32	1.00	0.0079	0.000
+RESHAPE	indexer_k	node_1581	f32	1.00	0.0081	0.000
+RESHAPE	indexer_k	node_2111	f32	1.00	0.0081	0.000
+RESHAPE	indexer_k	node_2641	f32	1.00	0.0080	0.000
+RESHAPE	indexer_k	node_3171	f32	1.00	0.0078	0.000
+RESHAPE	indexer_k	node_3701	f32	1.00	0.0079	0.000
+RESHAPE	indexer_k	node_4231	f32	1.00	0.0078	0.000
+RESHAPE	indexer_k	node_4761	f32	1.00	0.0078	0.000
+RESHAPE	indexer_k	node_521	f32	1.00	0.0084	0.000
+RESHAPE	indexer_k	node_5291	f32	1.00	0.0076	0.000
+RESHAPE	indexer_pool_k_new	node_1019	f32	1.00	0.0085	0.000
+RESHAPE	indexer_pool_k_new	node_1549	f32	1.00	0.0083	0.000
+RESHAPE	indexer_pool_k_new	node_2079	f32	1.00	0.0085	0.000
+RESHAPE	indexer_pool_k_new	node_2609	f32	1.00	0.0083	0.000
+RESHAPE	indexer_pool_k_new	node_3139	f32	1.00	0.0084	0.000
+RESHAPE	indexer_pool_k_new	node_3669	f32	1.00	0.0084	0.000
+RESHAPE	indexer_pool_k_new	node_4199	f32	1.00	0.0085	0.000
+RESHAPE	indexer_pool_k_new	node_4729	f32	1.00	0.0084	0.000
+RESHAPE	indexer_pool_k_new	node_489	f32	1.00	0.0084	0.000
+RESHAPE	indexer_pool_k_new	node_5259	f32	1.00	0.0086	0.000
+RESHAPE	kq_mask_qsa	indexer_sel	f16	10.00	0.0824	0.000
+RESHAPE	l_last-0 (reshaped)	l_last	f32	1.00	0.0083	0.000
+RESHAPE	l_last-38 (reshaped)	l_last	f32	1.00	0.0079	0.000
+RESHAPE	model.input_embed (reshaped)	model.input_embed	f32	1.00	0.0093	0.000
+RESHAPE	node_179 (reshaped)	node_179	f32	1.00	0.0083	0.000
+RESHAPE	ple_conv_out	node_190	f32	1.00	0.0092	0.000
+RESHAPE	ple_embd	node_0	f32	1.00	0.0103	0.000
+RESHAPE	ple_gated_value-1 (reshaped)	ple_gated_value	f32	1.00	0.0089	0.000
+RESHAPE	ple_gated_value-1 (reshaped) (reshaped)	ple_gated_value-1 (reshaped)	f32	1.00	0.0085	0.000
+RESHAPE	state_predelta	cache_s_l0 (reshaped) (view)	f32	1.00	0.0085	0.000
+RESHAPE	state_predelta	cache_s_l1 (reshaped) (view)	f32	1.00	0.0079	0.000
+RESHAPE	state_predelta	cache_s_l10 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l12 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l13 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l14 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	state_predelta	cache_s_l16 (reshaped) (view)	f32	1.00	0.0079	0.000
+RESHAPE	state_predelta	cache_s_l17 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	state_predelta	cache_s_l18 (reshaped) (view)	f32	1.00	0.0078	0.000
+RESHAPE	state_predelta	cache_s_l2 (reshaped) (view)	f32	1.00	0.0079	0.000
+RESHAPE	state_predelta	cache_s_l20 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	state_predelta	cache_s_l21 (reshaped) (view)	f32	1.00	0.0077	0.000
+RESHAPE	state_predelta	cache_s_l22 (reshaped) (view)	f32	1.00	0.0078	0.000
+RESHAPE	state_predelta	cache_s_l24 (reshaped) (view)	f32	1.00	0.0082	0.000
+RESHAPE	state_predelta	cache_s_l25 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l26 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l28 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l29 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	state_predelta	cache_s_l30 (reshaped) (view)	f32	1.00	0.0078	0.000
+RESHAPE	state_predelta	cache_s_l32 (reshaped) (view)	f32	1.00	0.0079	0.000
+RESHAPE	state_predelta	cache_s_l33 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	state_predelta	cache_s_l34 (reshaped) (view)	f32	1.00	0.0077	0.000
+RESHAPE	state_predelta	cache_s_l36 (reshaped) (view)	f32	1.00	0.0078	0.000
+RESHAPE	state_predelta	cache_s_l37 (reshaped) (view)	f32	1.00	0.0078	0.000
+RESHAPE	state_predelta	cache_s_l38 (reshaped) (view)	f32	1.00	0.0076	0.000
+RESHAPE	state_predelta	cache_s_l4 (reshaped) (view)	f32	1.00	0.0080	0.000
+RESHAPE	state_predelta	cache_s_l5 (reshaped) (view)	f32	1.00	0.0079	0.000
+RESHAPE	state_predelta	cache_s_l6 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l8 (reshaped) (view)	f32	1.00	0.0081	0.000
+RESHAPE	state_predelta	cache_s_l9 (reshaped) (view)	f32	1.00	0.0082	0.000
+RMS_NORM	node_1069	hc_combine	f32	1.00	0.0356	0.000
+RMS_NORM	node_1124	l_last	f32	1.00	0.0422	0.000
+RMS_NORM	node_1168	q_conv	f32	1.00	0.0363	0.000
+RMS_NORM	node_1171	k_conv	f32	1.00	0.0343	0.000
+RMS_NORM	node_1200	hc_combine	f32	1.00	0.0355	0.000
+RMS_NORM	node_1255	l_last	f32	1.00	0.0355	0.000
+RMS_NORM	node_1299	q_conv	f32	1.00	0.0347	0.000
+RMS_NORM	node_1302	k_conv	f32	1.00	0.0345	0.000
+RMS_NORM	node_1331	hc_combine	f32	1.00	0.0371	0.000
+RMS_NORM	node_1386	l_last	f32	1.00	0.0369	0.000
+RMS_NORM	node_1430	q_conv	f32	1.00	0.0352	0.000
+RMS_NORM	node_1433	k_conv	f32	1.00	0.0386	0.000
+RMS_NORM	node_145	 (reshaped)	f32	1.00	0.0364	0.000
+RMS_NORM	node_1462	hc_combine	f32	1.00	0.0354	0.000
+RMS_NORM	node_1517	l_last	f32	1.00	0.0360	0.000
+RMS_NORM	node_1599	hc_combine	f32	1.00	0.0350	0.000
+RMS_NORM	node_160	l_last-0 (reshaped)	f32	1.00	0.0353	0.000
+RMS_NORM	node_1654	l_last	f32	1.00	0.0359	0.000
+RMS_NORM	node_1698	q_conv	f32	1.00	0.0345	0.000
+RMS_NORM	node_1701	k_conv	f32	1.00	0.0339	0.000
+RMS_NORM	node_1730	hc_combine	f32	1.00	0.0346	0.000
+RMS_NORM	node_174	ple_gated_value-1 (reshaped) (reshaped)	f32	1.00	0.0351	0.000
+RMS_NORM	node_1785	l_last	f32	1.00	0.0362	0.000
+RMS_NORM	node_1829	q_conv	f32	1.00	0.0339	0.000
+RMS_NORM	node_1832	k_conv	f32	1.00	0.0337	0.000
+RMS_NORM	node_1861	hc_combine	f32	1.00	0.0403	0.000
+RMS_NORM	node_1916	l_last	f32	1.00	0.0353	0.000
+RMS_NORM	node_194	node_193	f32	1.00	0.0358	0.000
+RMS_NORM	node_1960	q_conv	f32	1.00	0.0341	0.000
+RMS_NORM	node_1963	k_conv	f32	1.00	0.0340	0.000
+RMS_NORM	node_1992	hc_combine	f32	1.00	0.0355	0.000
+RMS_NORM	node_2047	l_last	f32	1.00	0.0356	0.000
+RMS_NORM	node_2129	hc_combine	f32	1.00	0.0358	0.000
+RMS_NORM	node_2184	l_last	f32	1.00	0.0348	0.000
+RMS_NORM	node_2228	q_conv	f32	1.00	0.0363	0.000
+RMS_NORM	node_2231	k_conv	f32	1.00	0.0343	0.000
+RMS_NORM	node_2260	hc_combine	f32	1.00	0.0368	0.000
+RMS_NORM	node_2315	l_last	f32	1.00	0.0381	0.000
+RMS_NORM	node_2359	q_conv	f32	1.00	0.0349	0.000
+RMS_NORM	node_2362	k_conv	f32	1.00	0.0347	0.000
+RMS_NORM	node_238	q_conv	f32	1.00	0.0343	0.000
+RMS_NORM	node_2391	hc_combine	f32	1.00	0.0360	0.000
+RMS_NORM	node_241	k_conv	f32	1.00	0.0339	0.000
+RMS_NORM	node_2446	l_last	f32	1.00	0.0358	0.000
+RMS_NORM	node_2490	q_conv	f32	1.00	0.0350	0.000
+RMS_NORM	node_2493	k_conv	f32	1.00	0.0349	0.000
+RMS_NORM	node_2522	hc_combine	f32	1.00	0.0360	0.000
+RMS_NORM	node_2577	l_last	f32	1.00	0.0345	0.000
+RMS_NORM	node_2659	hc_combine	f32	1.00	0.0356	0.000
+RMS_NORM	node_270	hc_combine	f32	1.00	0.0352	0.000
+RMS_NORM	node_2714	l_last	f32	1.00	0.0360	0.000
+RMS_NORM	node_2758	q_conv	f32	1.00	0.0354	0.000
+RMS_NORM	node_2761	k_conv	f32	1.00	0.0349	0.000
+RMS_NORM	node_2790	hc_combine	f32	1.00	0.0360	0.000
+RMS_NORM	node_2845	l_last	f32	1.00	0.0352	0.000
+RMS_NORM	node_2889	q_conv	f32	1.00	0.0359	0.000
+RMS_NORM	node_2892	k_conv	f32	1.00	0.0347	0.000
+RMS_NORM	node_2921	hc_combine	f32	1.00	0.0365	0.000
+RMS_NORM	node_2976	l_last	f32	1.00	0.0368	0.000
+RMS_NORM	node_3020	q_conv	f32	1.00	0.0357	0.000
+RMS_NORM	node_3023	k_conv	f32	1.00	0.0348	0.000
+RMS_NORM	node_3052	hc_combine	f32	1.00	0.0365	0.000
+RMS_NORM	node_3107	l_last	f32	1.00	0.0348	0.000
+RMS_NORM	node_3189	hc_combine	f32	1.00	0.0348	0.000
+RMS_NORM	node_3244	l_last	f32	1.00	0.0351	0.000
+RMS_NORM	node_325	l_last	f32	1.00	0.0356	0.000
+RMS_NORM	node_3288	q_conv	f32	1.00	0.0346	0.000
+RMS_NORM	node_3291	k_conv	f32	1.00	0.0338	0.000
+RMS_NORM	node_3320	hc_combine	f32	1.00	0.0355	0.000
+RMS_NORM	node_3375	l_last	f32	1.00	0.0362	0.000
+RMS_NORM	node_3419	q_conv	f32	1.00	0.0351	0.000
+RMS_NORM	node_3422	k_conv	f32	1.00	0.0346	0.000
+RMS_NORM	node_3451	hc_combine	f32	1.00	0.0355	0.000
+RMS_NORM	node_3506	l_last	f32	1.00	0.0358	0.000
+RMS_NORM	node_3550	q_conv	f32	1.00	0.0370	0.000
+RMS_NORM	node_3553	k_conv	f32	1.00	0.0352	0.000
+RMS_NORM	node_3582	hc_combine	f32	1.00	0.0360	0.000
+RMS_NORM	node_3637	l_last	f32	1.00	0.0358	0.000
+RMS_NORM	node_369	q_conv	f32	1.00	0.0345	0.000
+RMS_NORM	node_3719	hc_combine	f32	1.00	0.0351	0.000
+RMS_NORM	node_372	k_conv	f32	1.00	0.0343	0.000
+RMS_NORM	node_3774	l_last	f32	1.00	0.0347	0.000
+RMS_NORM	node_3818	q_conv	f32	1.00	0.0351	0.000
+RMS_NORM	node_3821	k_conv	f32	1.00	0.0350	0.000
+RMS_NORM	node_3850	hc_combine	f32	1.00	0.0366	0.000
+RMS_NORM	node_3905	l_last	f32	1.00	0.0355	0.000
+RMS_NORM	node_3949	q_conv	f32	1.00	0.0362	0.000
+RMS_NORM	node_3952	k_conv	f32	1.00	0.0348	0.000
+RMS_NORM	node_3981	hc_combine	f32	1.00	0.0364	0.000
+RMS_NORM	node_401	hc_combine	f32	1.00	0.0360	0.000
+RMS_NORM	node_4036	l_last	f32	1.00	0.0352	0.000
+RMS_NORM	node_4080	q_conv	f32	1.00	0.0397	0.000
+RMS_NORM	node_4083	k_conv	f32	1.00	0.0344	0.000
+RMS_NORM	node_4112	hc_combine	f32	1.00	0.0353	0.000
+RMS_NORM	node_4167	l_last	f32	1.00	0.0355	0.000
+RMS_NORM	node_4249	hc_combine	f32	1.00	0.0362	0.000
+RMS_NORM	node_4304	l_last	f32	1.00	0.0354	0.000
+RMS_NORM	node_4348	q_conv	f32	1.00	0.0348	0.000
+RMS_NORM	node_4351	k_conv	f32	1.00	0.0341	0.000
+RMS_NORM	node_4380	hc_combine	f32	1.00	0.0362	0.000
+RMS_NORM	node_4435	l_last	f32	1.00	0.0354	0.000
+RMS_NORM	node_4479	q_conv	f32	1.00	0.0350	0.000
+RMS_NORM	node_4482	k_conv	f32	1.00	0.0341	0.000
+RMS_NORM	node_4511	hc_combine	f32	1.00	0.0353	0.000
+RMS_NORM	node_456	l_last	f32	1.00	0.0359	0.000
+RMS_NORM	node_4566	l_last	f32	1.00	0.0351	0.000
+RMS_NORM	node_4610	q_conv	f32	1.00	0.0368	0.000
+RMS_NORM	node_4613	k_conv	f32	1.00	0.0345	0.000
+RMS_NORM	node_4642	hc_combine	f32	1.00	0.0348	0.000
+RMS_NORM	node_4697	l_last	f32	1.00	0.0345	0.000
+RMS_NORM	node_4779	hc_combine	f32	1.00	0.0355	0.000
+RMS_NORM	node_4834	l_last	f32	1.00	0.0351	0.000
+RMS_NORM	node_4878	q_conv	f32	1.00	0.0338	0.000
+RMS_NORM	node_4881	k_conv	f32	1.00	0.0334	0.000
+RMS_NORM	node_4910	hc_combine	f32	1.00	0.0438	0.000
+RMS_NORM	node_4965	l_last	f32	1.00	0.0354	0.000
+RMS_NORM	node_5009	q_conv	f32	1.00	0.0353	0.000
+RMS_NORM	node_5012	k_conv	f32	1.00	0.0347	0.000
+RMS_NORM	node_5041	hc_combine	f32	1.00	0.0354	0.000
+RMS_NORM	node_5096	l_last	f32	1.00	0.0352	0.000
+RMS_NORM	node_5140	q_conv	f32	1.00	0.0353	0.000
+RMS_NORM	node_5143	k_conv	f32	1.00	0.0342	0.000
+RMS_NORM	node_5172	hc_combine	f32	1.00	0.0363	0.000
+RMS_NORM	node_5227	l_last	f32	1.00	0.0346	0.000
+RMS_NORM	node_53	q_conv	f32	1.00	0.0360	0.000
+RMS_NORM	node_5314	hc_combine	f32	1.00	0.0347	0.000
+RMS_NORM	node_5370	l_last	f32	1.00	0.0349	0.000
+RMS_NORM	node_539	hc_combine	f32	1.00	0.0357	0.000
+RMS_NORM	node_56	k_conv	f32	1.00	0.0358	0.000
+RMS_NORM	node_594	l_last	f32	1.00	0.0350	0.000
+RMS_NORM	node_638	q_conv	f32	1.00	0.0357	0.000
+RMS_NORM	node_641	k_conv	f32	1.00	0.0358	0.000
+RMS_NORM	node_670	hc_combine	f32	1.00	0.0370	0.000
+RMS_NORM	node_725	l_last	f32	1.00	0.0355	0.000
+RMS_NORM	node_769	q_conv	f32	1.00	0.0347	0.000
+RMS_NORM	node_772	k_conv	f32	1.00	0.0350	0.000
+RMS_NORM	node_8	hc_init	f32	1.00	0.0397	0.000
+RMS_NORM	node_801	hc_combine	f32	1.00	0.0356	0.000
+RMS_NORM	node_85	hc_combine	f32	1.00	0.0374	0.000
+RMS_NORM	node_856	l_last	f32	1.00	0.0366	0.000
+RMS_NORM	node_900	q_conv	f32	1.00	0.0358	0.000
+RMS_NORM	node_903	k_conv	f32	1.00	0.0350	0.000
+RMS_NORM	node_932	hc_combine	f32	1.00	0.0367	0.000
+RMS_NORM	node_987	l_last	f32	1.00	0.0362	0.000
+RMS_NORM	norm	 (reshaped)	f32	10.00	0.3414	0.000
+RMS_NORM	norm	Kcur-11 (reshaped)	f32	1.00	0.0340	0.000
+RMS_NORM	norm	Kcur-15 (reshaped)	f32	1.00	0.0341	0.000
+RMS_NORM	norm	Kcur-19 (reshaped)	f32	1.00	0.0340	0.000
+RMS_NORM	norm	Kcur-23 (reshaped)	f32	1.00	0.0336	0.000
+RMS_NORM	norm	Kcur-27 (reshaped)	f32	1.00	0.0342	0.000
+RMS_NORM	norm	Kcur-3 (reshaped)	f32	1.00	0.0351	0.000
+RMS_NORM	norm	Kcur-31 (reshaped)	f32	1.00	0.0347	0.000
+RMS_NORM	norm	Kcur-35 (reshaped)	f32	1.00	0.0327	0.000
+RMS_NORM	norm	Kcur-39 (reshaped)	f32	1.00	0.0336	0.000
+RMS_NORM	norm	Kcur-7 (reshaped)	f32	1.00	0.0342	0.000
+RMS_NORM	norm	Qcur_reshaped	f32	10.00	0.3525	0.000
+RMS_NORM	norm	attn_output	f32	30.00	1.0788	0.000
+RMS_NORM	norm	node_1015	f32	1.00	0.0344	0.000
+RMS_NORM	norm	node_1545	f32	1.00	0.0341	0.000
+RMS_NORM	norm	node_2075	f32	1.00	0.0336	0.000
+RMS_NORM	norm	node_2605	f32	1.00	0.0337	0.000
+RMS_NORM	norm	node_3135	f32	1.00	0.0341	0.000
+RMS_NORM	norm	node_3665	f32	1.00	0.0349	0.000
+RMS_NORM	norm	node_4195	f32	1.00	0.0338	0.000
+RMS_NORM	norm	node_4725	f32	1.00	0.0346	0.000
+RMS_NORM	norm	node_485	f32	1.00	0.0340	0.000
+RMS_NORM	norm	node_5255	f32	1.00	0.0336	0.000
+ROPE	Kcur	Kcur_normed	f32	10.00	0.3507	0.000
+ROPE	Qcur	Qcur_normed	f32	10.00	0.3778	0.000
+ROPE	indexer_q	node_1049	f32	1.00	0.0345	0.000
+ROPE	indexer_q	node_1579	f32	1.00	0.0356	0.000
+ROPE	indexer_q	node_2109	f32	1.00	0.0347	0.000
+ROPE	indexer_q	node_2639	f32	1.00	0.0346	0.000
+ROPE	indexer_q	node_3169	f32	1.00	0.0340	0.000
+ROPE	indexer_q	node_3699	f32	1.00	0.0344	0.000
+ROPE	indexer_q	node_4229	f32	1.00	0.0346	0.000
+ROPE	indexer_q	node_4759	f32	1.00	0.0338	0.000
+ROPE	indexer_q	node_519	f32	1.00	0.0347	0.000
+ROPE	indexer_q	node_5289	f32	1.00	0.0346	0.000
+ROPE	node_1019	 (reshaped)	f32	1.00	0.0342	0.000
+ROPE	node_1549	 (reshaped)	f32	1.00	0.0346	0.000
+ROPE	node_2079	 (reshaped)	f32	1.00	0.0336	0.000
+ROPE	node_2609	 (reshaped)	f32	1.00	0.0341	0.000
+ROPE	node_3139	 (reshaped)	f32	1.00	0.0340	0.000
+ROPE	node_3669	 (reshaped)	f32	1.00	0.0349	0.000
+ROPE	node_4199	 (reshaped)	f32	1.00	0.0334	0.000
+ROPE	node_4729	 (reshaped)	f32	1.00	0.0341	0.000
+ROPE	node_489	 (reshaped)	f32	1.00	0.0350	0.000
+ROPE	node_5259	 (reshaped)	f32	1.00	0.0343	0.000
+SCALE	k_conv_predelta	node_1171	f32	1.00	0.0088	0.000
+SCALE	k_conv_predelta	node_1302	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_1433	f32	1.00	0.0089	0.000
+SCALE	k_conv_predelta	node_1701	f32	1.00	0.0086	0.000
+SCALE	k_conv_predelta	node_1832	f32	1.00	0.0091	0.000
+SCALE	k_conv_predelta	node_1963	f32	1.00	0.0089	0.000
+SCALE	k_conv_predelta	node_2231	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_2362	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_241	f32	1.00	0.0090	0.000
+SCALE	k_conv_predelta	node_2493	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_2761	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_2892	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_3023	f32	1.00	0.0086	0.000
+SCALE	k_conv_predelta	node_3291	f32	1.00	0.0088	0.000
+SCALE	k_conv_predelta	node_3422	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_3553	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_372	f32	1.00	0.0088	0.000
+SCALE	k_conv_predelta	node_3821	f32	1.00	0.0085	0.000
+SCALE	k_conv_predelta	node_3952	f32	1.00	0.0090	0.000
+SCALE	k_conv_predelta	node_4083	f32	1.00	0.0087	0.000
+SCALE	k_conv_predelta	node_4351	f32	1.00	0.0089	0.000
+SCALE	k_conv_predelta	node_4482	f32	1.00	0.0088	0.000
+SCALE	k_conv_predelta	node_4613	f32	1.00	0.0088	0.000
+SCALE	k_conv_predelta	node_4881	f32	1.00	0.0088	0.000
+SCALE	k_conv_predelta	node_5012	f32	1.00	0.0089	0.000
+SCALE	k_conv_predelta	node_5143	f32	1.00	0.0090	0.000
+SCALE	k_conv_predelta	node_56	f32	1.00	0.0091	0.000
+SCALE	k_conv_predelta	node_641	f32	1.00	0.0089	0.000
+SCALE	k_conv_predelta	node_772	f32	1.00	0.0088	0.000
+SCALE	k_conv_predelta	node_903	f32	1.00	0.0085	0.000
+SCALE	node_1015	node_1014	f32	1.00	0.0086	0.000
+SCALE	node_1067	node_1066	f32	1.00	0.0081	0.000
+SCALE	node_1074	node_1073	f32	1.00	0.0090	0.000
+SCALE	node_1122	node_1121	f32	1.00	0.0085	0.000
+SCALE	node_1129	node_1128	f32	1.00	0.0089	0.000
+SCALE	node_1198	node_1197	f32	1.00	0.0079	0.000
+SCALE	node_1205	node_1204	f32	1.00	0.0087	0.000
+SCALE	node_1253	node_1252	f32	1.00	0.0080	0.000
+SCALE	node_1260	node_1259	f32	1.00	0.0089	0.000
+SCALE	node_13	node_12	f32	1.00	0.0098	0.000
+SCALE	node_1329	node_1328	f32	1.00	0.0077	0.000
+SCALE	node_1336	node_1335	f32	1.00	0.0086	0.000
+SCALE	node_1384	node_1383	f32	1.00	0.0083	0.000
+SCALE	node_1391	node_1390	f32	1.00	0.0087	0.000
+SCALE	node_1460	node_1459	f32	1.00	0.0081	0.000
+SCALE	node_1467	node_1466	f32	1.00	0.0085	0.000
+SCALE	node_1515	node_1514	f32	1.00	0.0083	0.000
+SCALE	node_1522	node_1521	f32	1.00	0.0085	0.000
+SCALE	node_1545	node_1544	f32	1.00	0.0087	0.000
+SCALE	node_157	node_156	f32	1.00	0.0085	0.000
+SCALE	node_1597	node_1596	f32	1.00	0.0082	0.000
+SCALE	node_1604	node_1603	f32	1.00	0.0085	0.000
+SCALE	node_164	node_163	f32	1.00	0.0083	0.000
+SCALE	node_1652	node_1651	f32	1.00	0.0083	0.000
+SCALE	node_1659	node_1658	f32	1.00	0.0085	0.000
+SCALE	node_1728	node_1727	f32	1.00	0.0080	0.000
+SCALE	node_1735	node_1734	f32	1.00	0.0084	0.000
+SCALE	node_1783	node_1782	f32	1.00	0.0079	0.000
+SCALE	node_1790	node_1789	f32	1.00	0.0087	0.000
+SCALE	node_1859	node_1858	f32	1.00	0.0080	0.000
+SCALE	node_1866	node_1865	f32	1.00	0.0083	0.000
+SCALE	node_1914	node_1913	f32	1.00	0.0082	0.000
+SCALE	node_1921	node_1920	f32	1.00	0.0087	0.000
+SCALE	node_199	node_198	f32	1.00	0.0088	0.000
+SCALE	node_1990	node_1989	f32	1.00	0.0079	0.000
+SCALE	node_1997	node_1996	f32	1.00	0.0083	0.000
+SCALE	node_2045	node_2044	f32	1.00	0.0081	0.000
+SCALE	node_2052	node_2051	f32	1.00	0.0086	0.000
+SCALE	node_2075	node_2074	f32	1.00	0.0086	0.000
+SCALE	node_2127	node_2126	f32	1.00	0.0083	0.000
+SCALE	node_2134	node_2133	f32	1.00	0.0085	0.000
+SCALE	node_2182	node_2181	f32	1.00	0.0080	0.000
+SCALE	node_2189	node_2188	f32	1.00	0.0083	0.000
+SCALE	node_2258	node_2257	f32	1.00	0.0081	0.000
+SCALE	node_2265	node_2264	f32	1.00	0.0087	0.000
+SCALE	node_2313	node_2312	f32	1.00	0.0084	0.000
+SCALE	node_2320	node_2319	f32	1.00	0.0087	0.000
+SCALE	node_2389	node_2388	f32	1.00	0.0081	0.000
+SCALE	node_2396	node_2395	f32	1.00	0.0086	0.000
+SCALE	node_2444	node_2443	f32	1.00	0.0081	0.000
+SCALE	node_2451	node_2450	f32	1.00	0.0085	0.000
+SCALE	node_2520	node_2519	f32	1.00	0.0080	0.000
+SCALE	node_2527	node_2526	f32	1.00	0.0085	0.000
+SCALE	node_2575	node_2574	f32	1.00	0.0081	0.000
+SCALE	node_2582	node_2581	f32	1.00	0.0084	0.000
+SCALE	node_2605	node_2604	f32	1.00	0.0084	0.000
+SCALE	node_2657	node_2656	f32	1.00	0.0079	0.000
+SCALE	node_2664	node_2663	f32	1.00	0.0084	0.000
+SCALE	node_268	node_267	f32	1.00	0.0080	0.000
+SCALE	node_2712	node_2711	f32	1.00	0.0081	0.000
+SCALE	node_2719	node_2718	f32	1.00	0.0084	0.000
+SCALE	node_275	node_274	f32	1.00	0.0089	0.000
+SCALE	node_2788	node_2787	f32	1.00	0.0080	0.000
+SCALE	node_2795	node_2794	f32	1.00	0.0084	0.000
+SCALE	node_2843	node_2842	f32	1.00	0.0080	0.000
+SCALE	node_2850	node_2849	f32	1.00	0.0084	0.000
+SCALE	node_2919	node_2918	f32	1.00	0.0081	0.000
+SCALE	node_2926	node_2925	f32	1.00	0.0085	0.000
+SCALE	node_2974	node_2973	f32	1.00	0.0079	0.000
+SCALE	node_2981	node_2980	f32	1.00	0.0084	0.000
+SCALE	node_3050	node_3049	f32	1.00	0.0081	0.000
+SCALE	node_3057	node_3056	f32	1.00	0.0082	0.000
+SCALE	node_3105	node_3104	f32	1.00	0.0078	0.000
+SCALE	node_3112	node_3111	f32	1.00	0.0083	0.000
+SCALE	node_3135	node_3134	f32	1.00	0.0086	0.000
+SCALE	node_3187	node_3186	f32	1.00	0.0079	0.000
+SCALE	node_3194	node_3193	f32	1.00	0.0084	0.000
+SCALE	node_323	node_322	f32	1.00	0.0081	0.000
+SCALE	node_3242	node_3241	f32	1.00	0.0081	0.000
+SCALE	node_3249	node_3248	f32	1.00	0.0087	0.000
+SCALE	node_330	node_329	f32	1.00	0.0093	0.000
+SCALE	node_3318	node_3317	f32	1.00	0.0082	0.000
+SCALE	node_3325	node_3324	f32	1.00	0.0086	0.000
+SCALE	node_3373	node_3372	f32	1.00	0.0079	0.000
+SCALE	node_3380	node_3379	f32	1.00	0.0086	0.000
+SCALE	node_3449	node_3448	f32	1.00	0.0080	0.000
+SCALE	node_3456	node_3455	f32	1.00	0.0086	0.000
+SCALE	node_3504	node_3503	f32	1.00	0.0080	0.000
+SCALE	node_3511	node_3510	f32	1.00	0.0086	0.000
+SCALE	node_3580	node_3579	f32	1.00	0.0080	0.000
+SCALE	node_3587	node_3586	f32	1.00	0.0083	0.000
+SCALE	node_3635	node_3634	f32	1.00	0.0083	0.000
+SCALE	node_3642	node_3641	f32	1.00	0.0084	0.000
+SCALE	node_3665	node_3664	f32	1.00	0.0084	0.000
+SCALE	node_3717	node_3716	f32	1.00	0.0081	0.000
+SCALE	node_3724	node_3723	f32	1.00	0.0085	0.000
+SCALE	node_3772	node_3771	f32	1.00	0.0080	0.000
+SCALE	node_3779	node_3778	f32	1.00	0.0084	0.000
+SCALE	node_3848	node_3847	f32	1.00	0.0080	0.000
+SCALE	node_3855	node_3854	f32	1.00	0.0084	0.000
+SCALE	node_3903	node_3902	f32	1.00	0.0080	0.000
+SCALE	node_3910	node_3909	f32	1.00	0.0085	0.000
+SCALE	node_3979	node_3978	f32	1.00	0.0083	0.000
+SCALE	node_3986	node_3985	f32	1.00	0.0085	0.000
+SCALE	node_399	node_398	f32	1.00	0.0081	0.000
+SCALE	node_4034	node_4033	f32	1.00	0.0081	0.000
+SCALE	node_4041	node_4040	f32	1.00	0.0087	0.000
+SCALE	node_406	node_405	f32	1.00	0.0093	0.000
+SCALE	node_4110	node_4109	f32	1.00	0.0080	0.000
+SCALE	node_4117	node_4116	f32	1.00	0.0087	0.000
+SCALE	node_4165	node_4164	f32	1.00	0.0081	0.000
+SCALE	node_4172	node_4171	f32	1.00	0.0087	0.000
+SCALE	node_4195	node_4194	f32	1.00	0.0085	0.000
+SCALE	node_4247	node_4246	f32	1.00	0.0079	0.000
+SCALE	node_4254	node_4253	f32	1.00	0.0083	0.000
+SCALE	node_4302	node_4301	f32	1.00	0.0081	0.000
+SCALE	node_4309	node_4308	f32	1.00	0.0089	0.000
+SCALE	node_4378	node_4377	f32	1.00	0.0081	0.000
+SCALE	node_4385	node_4384	f32	1.00	0.0083	0.000
+SCALE	node_4433	node_4432	f32	1.00	0.0079	0.000
+SCALE	node_4440	node_4439	f32	1.00	0.0086	0.000
+SCALE	node_4509	node_4508	f32	1.00	0.0082	0.000
+SCALE	node_4516	node_4515	f32	1.00	0.0086	0.000
+SCALE	node_454	node_453	f32	1.00	0.0085	0.000
+SCALE	node_4564	node_4563	f32	1.00	0.0079	0.000
+SCALE	node_4571	node_4570	f32	1.00	0.0088	0.000
+SCALE	node_461	node_460	f32	1.00	0.0090	0.000
+SCALE	node_4640	node_4639	f32	1.00	0.0077	0.000
+SCALE	node_4647	node_4646	f32	1.00	0.0085	0.000
+SCALE	node_4695	node_4694	f32	1.00	0.0079	0.000
+SCALE	node_4702	node_4701	f32	1.00	0.0087	0.000
+SCALE	node_4725	node_4724	f32	1.00	0.0085	0.000
+SCALE	node_4777	node_4776	f32	1.00	0.0083	0.000
+SCALE	node_4784	node_4783	f32	1.00	0.0084	0.000
+SCALE	node_4832	node_4831	f32	1.00	0.0081	0.000
+SCALE	node_4839	node_4838	f32	1.00	0.0087	0.000
+SCALE	node_485	node_484	f32	1.00	0.0087	0.000
+SCALE	node_4908	node_4907	f32	1.00	0.0079	0.000
+SCALE	node_4915	node_4914	f32	1.00	0.0085	0.000
+SCALE	node_4963	node_4962	f32	1.00	0.0081	0.000
+SCALE	node_4970	node_4969	f32	1.00	0.0090	0.000
+SCALE	node_5039	node_5038	f32	1.00	0.0078	0.000
+SCALE	node_5046	node_5045	f32	1.00	0.0089	0.000
+SCALE	node_5094	node_5093	f32	1.00	0.0078	0.000
+SCALE	node_5101	node_5100	f32	1.00	0.0086	0.000
+SCALE	node_5170	node_5169	f32	1.00	0.0081	0.000
+SCALE	node_5177	node_5176	f32	1.00	0.0086	0.000
+SCALE	node_5225	node_5224	f32	1.00	0.0080	0.000
+SCALE	node_5232	node_5231	f32	1.00	0.0087	0.000
+SCALE	node_5255	node_5254	f32	1.00	0.0089	0.000
+SCALE	node_5312	node_5311	f32	1.00	0.0079	0.000
+SCALE	node_5319	node_5318	f32	1.00	0.0087	0.000
+SCALE	node_5367	node_5366	f32	1.00	0.0081	0.000
+SCALE	node_537	node_536	f32	1.00	0.0081	0.000
+SCALE	node_5374	node_5373	f32	1.00	0.0087	0.000
+SCALE	node_544	node_543	f32	1.00	0.0090	0.000
+SCALE	node_592	node_591	f32	1.00	0.0083	0.000
+SCALE	node_599	node_598	f32	1.00	0.0086	0.000
+SCALE	node_668	node_667	f32	1.00	0.0081	0.000
+SCALE	node_675	node_674	f32	1.00	0.0090	0.000
+SCALE	node_723	node_722	f32	1.00	0.0079	0.000
+SCALE	node_730	node_729	f32	1.00	0.0086	0.000
+SCALE	node_799	node_798	f32	1.00	0.0080	0.000
+SCALE	node_806	node_805	f32	1.00	0.0091	0.000
+SCALE	node_83	node_82	f32	1.00	0.0081	0.000
+SCALE	node_854	node_853	f32	1.00	0.0081	0.000
+SCALE	node_861	node_860	f32	1.00	0.0085	0.000
+SCALE	node_90	node_89	f32	1.00	0.0088	0.000
+SCALE	node_930	node_929	f32	1.00	0.0079	0.000
+SCALE	node_937	node_936	f32	1.00	0.0088	0.000
+SCALE	node_985	node_984	f32	1.00	0.0080	0.000
+SCALE	node_992	node_991	f32	1.00	0.0084	0.000
+SCALE	q_conv_predelta	node_1168	f32	1.00	0.0090	0.000
+SCALE	q_conv_predelta	node_1299	f32	1.00	0.0086	0.000
+SCALE	q_conv_predelta	node_1430	f32	1.00	0.0088	0.000
+SCALE	q_conv_predelta	node_1698	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_1829	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_1960	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_2228	f32	1.00	0.0089	0.000
+SCALE	q_conv_predelta	node_2359	f32	1.00	0.0088	0.000
+SCALE	q_conv_predelta	node_238	f32	1.00	0.0088	0.000
+SCALE	q_conv_predelta	node_2490	f32	1.00	0.0086	0.000
+SCALE	q_conv_predelta	node_2758	f32	1.00	0.0085	0.000
+SCALE	q_conv_predelta	node_2889	f32	1.00	0.0090	0.000
+SCALE	q_conv_predelta	node_3020	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_3288	f32	1.00	0.0086	0.000
+SCALE	q_conv_predelta	node_3419	f32	1.00	0.0085	0.000
+SCALE	q_conv_predelta	node_3550	f32	1.00	0.0085	0.000
+SCALE	q_conv_predelta	node_369	f32	1.00	0.0090	0.000
+SCALE	q_conv_predelta	node_3818	f32	1.00	0.0086	0.000
+SCALE	q_conv_predelta	node_3949	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_4080	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_4348	f32	1.00	0.0086	0.000
+SCALE	q_conv_predelta	node_4479	f32	1.00	0.0086	0.000
+SCALE	q_conv_predelta	node_4610	f32	1.00	0.0085	0.000
+SCALE	q_conv_predelta	node_4878	f32	1.00	0.0089	0.000
+SCALE	q_conv_predelta	node_5009	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_5140	f32	1.00	0.0088	0.000
+SCALE	q_conv_predelta	node_53	f32	1.00	0.0090	0.000
+SCALE	q_conv_predelta	node_638	f32	1.00	0.0089	0.000
+SCALE	q_conv_predelta	node_769	f32	1.00	0.0087	0.000
+SCALE	q_conv_predelta	node_900	f32	1.00	0.0088	0.000
+SCALE	result_norm	node_5387	f32	1.00	0.0087	0.000
+SET_ROWS	 (view)	node_3	f32	1.00	0.0383	0.000
+SET_ROWS	cache_idx_k_l11 (view)	 (reshaped) (view)	f32	1.00	0.0333	0.000
+SET_ROWS	cache_idx_k_l11 (view) (view)	indexer_pool_k_new	f32	1.00	0.0352	0.000
+SET_ROWS	cache_idx_k_l15 (view)	 (reshaped) (view)	f32	1.00	0.0342	0.000
+SET_ROWS	cache_idx_k_l15 (view) (view)	indexer_pool_k_new	f32	1.00	0.0335	0.000
+SET_ROWS	cache_idx_k_l19 (view)	 (reshaped) (view)	f32	1.00	0.0335	0.000
+SET_ROWS	cache_idx_k_l19 (view) (view)	indexer_pool_k_new	f32	1.00	0.0334	0.000
+SET_ROWS	cache_idx_k_l23 (view)	 (reshaped) (view)	f32	1.00	0.0335	0.000
+SET_ROWS	cache_idx_k_l23 (view) (view)	indexer_pool_k_new	f32	1.00	0.0338	0.000
+SET_ROWS	cache_idx_k_l27 (view)	 (reshaped) (view)	f32	1.00	0.0342	0.000
+SET_ROWS	cache_idx_k_l27 (view) (view)	indexer_pool_k_new	f32	1.00	0.0341	0.000
+SET_ROWS	cache_idx_k_l3 (view)	 (reshaped) (view)	f32	1.00	0.0337	0.000
+SET_ROWS	cache_idx_k_l3 (view) (view)	indexer_pool_k_new	f32	1.00	0.0349	0.000
+SET_ROWS	cache_idx_k_l31 (view)	 (reshaped) (view)	f32	1.00	0.0345	0.000
+SET_ROWS	cache_idx_k_l31 (view) (view)	indexer_pool_k_new	f32	1.00	0.0332	0.000
+SET_ROWS	cache_idx_k_l35 (view)	 (reshaped) (view)	f32	1.00	0.0342	0.000
+SET_ROWS	cache_idx_k_l35 (view) (view)	indexer_pool_k_new	f32	1.00	0.0343	0.000
+SET_ROWS	cache_idx_k_l39 (view)	 (reshaped) (view)	f32	1.00	0.0336	0.000
+SET_ROWS	cache_idx_k_l39 (view) (view)	indexer_pool_k_new	f32	1.00	0.0342	0.000
+SET_ROWS	cache_idx_k_l7 (view)	 (reshaped) (view)	f32	1.00	0.0334	0.000
+SET_ROWS	cache_idx_k_l7 (view) (view)	indexer_pool_k_new	f32	1.00	0.0355	0.000
+SET_ROWS	cache_k_l11 (view)	Kcur-11 (view)	f32	1.00	0.0339	0.000
+SET_ROWS	cache_k_l15 (view)	Kcur-15 (view)	f32	1.00	0.0345	0.000
+SET_ROWS	cache_k_l19 (view)	Kcur-19 (view)	f32	1.00	0.0336	0.000
+SET_ROWS	cache_k_l23 (view)	Kcur-23 (view)	f32	1.00	0.0334	0.000
+SET_ROWS	cache_k_l27 (view)	Kcur-27 (view)	f32	1.00	0.0338	0.000
+SET_ROWS	cache_k_l3 (view)	Kcur-3 (view)	f32	1.00	0.0341	0.000
+SET_ROWS	cache_k_l31 (view)	Kcur-31 (view)	f32	1.00	0.0336	0.000
+SET_ROWS	cache_k_l35 (view)	Kcur-35 (view)	f32	1.00	0.0333	0.000
+SET_ROWS	cache_k_l39 (view)	Kcur-39 (view)	f32	1.00	0.0336	0.000
+SET_ROWS	cache_k_l7 (view)	Kcur-7 (view)	f32	1.00	0.0340	0.000
+SET_ROWS	cache_v_l11 (view)	Vcur-11 (view)	f32	1.00	0.0335	0.000
+SET_ROWS	cache_v_l15 (view)	Vcur-15 (view)	f32	1.00	0.0350	0.000
+SET_ROWS	cache_v_l19 (view)	Vcur-19 (view)	f32	1.00	0.0340	0.000
+SET_ROWS	cache_v_l23 (view)	Vcur-23 (view)	f32	1.00	0.0336	0.000
+SET_ROWS	cache_v_l27 (view)	Vcur-27 (view)	f32	1.00	0.0336	0.000
+SET_ROWS	cache_v_l3 (view)	Vcur-3 (view)	f32	1.00	0.0340	0.000
+SET_ROWS	cache_v_l31 (view)	Vcur-31 (view)	f32	1.00	0.0338	0.000
+SET_ROWS	cache_v_l35 (view)	Vcur-35 (view)	f32	1.00	0.0334	0.000
+SET_ROWS	cache_v_l39 (view)	Vcur-39 (view)	f32	1.00	0.0328	0.000
+SET_ROWS	cache_v_l7 (view)	Vcur-7 (view)	f32	1.00	0.0335	0.000
+SGN	node_165	node_164	f32	1.00	0.0089	0.000
+SIGMOID	beta_sigmoid	beta	f32	30.00	0.2472	0.000
+SIGMOID	gate_sigmoid	gate_reshaped	f32	10.00	0.1416	0.000
+SIGMOID	node_1066	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_1121	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_1192	z-8 (view)	f32	1.00	0.0135	0.000
+SIGMOID	node_1197	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_1252	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_1323	z-9 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_1328	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_1383	hc_inject	f32	1.00	0.0087	0.000
+SIGMOID	node_1454	z-10 (view)	f32	1.00	0.0131	0.000
+SIGMOID	node_1459	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_1514	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_156	hc_inject	f32	1.00	0.0092	0.000
+SIGMOID	node_1596	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_1651	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_1722	z-12 (view)	f32	1.00	0.0133	0.000
+SIGMOID	node_1727	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_1782	hc_inject	f32	1.00	0.0080	0.000
+SIGMOID	node_1853	z-13 (view)	f32	1.00	0.0132	0.000
+SIGMOID	node_1858	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_1913	hc_inject	f32	1.00	0.0081	0.000
+SIGMOID	node_1984	z-14 (view)	f32	1.00	0.0133	0.000
+SIGMOID	node_1989	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_2044	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_2126	hc_inject	f32	1.00	0.0090	0.000
+SIGMOID	node_2181	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_2252	z-16 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_2257	hc_inject	f32	1.00	0.0086	0.000
+SIGMOID	node_2312	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_2383	z-17 (view)	f32	1.00	0.0128	0.000
+SIGMOID	node_2388	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_2443	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_2514	z-18 (view)	f32	1.00	0.0132	0.000
+SIGMOID	node_2519	hc_inject	f32	1.00	0.0086	0.000
+SIGMOID	node_2574	hc_inject	f32	1.00	0.0081	0.000
+SIGMOID	node_262	z-1 (view)	f32	1.00	0.0131	0.000
+SIGMOID	node_2656	hc_inject	f32	1.00	0.0087	0.000
+SIGMOID	node_267	hc_inject	f32	1.00	0.0087	0.000
+SIGMOID	node_2711	hc_inject	f32	1.00	0.0081	0.000
+SIGMOID	node_2782	z-20 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_2787	hc_inject	f32	1.00	0.0086	0.000
+SIGMOID	node_2842	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_2913	z-21 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_2918	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_2973	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_3044	z-22 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_3049	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_3104	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_3186	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_322	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_3241	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_3312	z-24 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_3317	hc_inject	f32	1.00	0.0088	0.000
+SIGMOID	node_3372	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_3443	z-25 (view)	f32	1.00	0.0131	0.000
+SIGMOID	node_3448	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_3503	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_3574	z-26 (view)	f32	1.00	0.0131	0.000
+SIGMOID	node_3579	hc_inject	f32	1.00	0.0086	0.000
+SIGMOID	node_3634	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_3716	hc_inject	f32	1.00	0.0087	0.000
+SIGMOID	node_3771	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_3842	z-28 (view)	f32	1.00	0.0133	0.000
+SIGMOID	node_3847	hc_inject	f32	1.00	0.0086	0.000
+SIGMOID	node_3902	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_393	z-2 (view)	f32	1.00	0.0134	0.000
+SIGMOID	node_3973	z-29 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_3978	hc_inject	f32	1.00	0.0087	0.000
+SIGMOID	node_398	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_4033	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_4104	z-30 (view)	f32	1.00	0.0129	0.000
+SIGMOID	node_4109	hc_inject	f32	1.00	0.0087	0.000
+SIGMOID	node_4164	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_4246	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_4301	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_4372	z-32 (view)	f32	1.00	0.0132	0.000
+SIGMOID	node_4377	hc_inject	f32	1.00	0.0089	0.000
+SIGMOID	node_4432	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_4503	z-33 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_4508	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_453	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_4563	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_4634	z-34 (view)	f32	1.00	0.0129	0.000
+SIGMOID	node_4639	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_4694	hc_inject	f32	1.00	0.0082	0.000
+SIGMOID	node_4776	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_4831	hc_inject	f32	1.00	0.0081	0.000
+SIGMOID	node_4902	z-36 (view)	f32	1.00	0.0130	0.000
+SIGMOID	node_4907	hc_inject	f32	1.00	0.0091	0.000
+SIGMOID	node_4962	hc_inject	f32	1.00	0.0081	0.000
+SIGMOID	node_5033	z-37 (view)	f32	1.00	0.0129	0.000
+SIGMOID	node_5038	hc_inject	f32	1.00	0.0088	0.000
+SIGMOID	node_5093	hc_inject	f32	1.00	0.0078	0.000
+SIGMOID	node_5164	z-38 (view)	f32	1.00	0.0134	0.000
+SIGMOID	node_5169	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_5224	hc_inject	f32	1.00	0.0081	0.000
+SIGMOID	node_5311	node_5310	f32	1.00	0.0080	0.000
+SIGMOID	node_536	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_5366	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_5377	hc_gate	f32	1.00	0.0197	0.000
+SIGMOID	node_591	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_662	z-4 (view)	f32	1.00	0.0133	0.000
+SIGMOID	node_667	hc_inject	f32	1.00	0.0085	0.000
+SIGMOID	node_722	hc_inject	f32	1.00	0.0080	0.000
+SIGMOID	node_77	z-0 (view)	f32	1.00	0.0136	0.000
+SIGMOID	node_793	z-5 (view)	f32	1.00	0.0132	0.000
+SIGMOID	node_798	hc_inject	f32	1.00	0.0087	0.000
+SIGMOID	node_82	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_853	hc_inject	f32	1.00	0.0083	0.000
+SIGMOID	node_924	z-6 (view)	f32	1.00	0.0136	0.000
+SIGMOID	node_929	hc_inject	f32	1.00	0.0084	0.000
+SIGMOID	node_984	hc_inject	f32	1.00	0.0081	0.000
+SIGMOID	ple_gate	node_169	f32	1.00	0.0088	0.000
+SIGMOID	shared_expert_gate_sigmoid	shared_expert_gate	f32	40.00	0.3479	0.000
+SILU	conv_output_silu	conv_output_raw	f32	30.00	1.0587	0.000
+SILU	node_1076	 (view)	f32	1.00	0.0342	0.000
+SILU	node_1131	 (view)	f32	1.00	0.0334	0.000
+SILU	node_1207	 (view)	f32	1.00	0.0329	0.000
+SILU	node_1262	 (view)	f32	1.00	0.0344	0.000
+SILU	node_1338	 (view)	f32	1.00	0.0336	0.000
+SILU	node_1393	 (view)	f32	1.00	0.0349	0.000
+SILU	node_1469	 (view)	f32	1.00	0.0340	0.000
+SILU	node_15	 (view)	f32	1.00	0.0362	0.000
+SILU	node_1524	 (view)	f32	1.00	0.0334	0.000
+SILU	node_1606	 (view)	f32	1.00	0.0332	0.000
+SILU	node_1661	 (view)	f32	1.00	0.0332	0.000
+SILU	node_1737	 (view)	f32	1.00	0.0337	0.000
+SILU	node_1792	 (view)	f32	1.00	0.0338	0.000
+SILU	node_1868	 (view)	f32	1.00	0.0341	0.000
+SILU	node_190	 (permuted) (cont) (reshaped)	f32	1.00	0.0346	0.000
+SILU	node_1923	 (view)	f32	1.00	0.0347	0.000
+SILU	node_1999	 (view)	f32	1.00	0.0340	0.000
+SILU	node_201	 (view)	f32	1.00	0.0330	0.000
+SILU	node_2054	 (view)	f32	1.00	0.0333	0.000
+SILU	node_2136	 (view)	f32	1.00	0.0333	0.000
+SILU	node_2191	 (view)	f32	1.00	0.0333	0.000
+SILU	node_2267	 (view)	f32	1.00	0.0349	0.000
+SILU	node_2322	 (view)	f32	1.00	0.0339	0.000
+SILU	node_2398	 (view)	f32	1.00	0.0349	0.000
+SILU	node_2453	 (view)	f32	1.00	0.0342	0.000
+SILU	node_2529	 (view)	f32	1.00	0.0344	0.000
+SILU	node_2584	 (view)	f32	1.00	0.0335	0.000
+SILU	node_2666	 (view)	f32	1.00	0.0337	0.000
+SILU	node_2721	 (view)	f32	1.00	0.0337	0.000
+SILU	node_277	 (view)	f32	1.00	0.0339	0.000
+SILU	node_2797	 (view)	f32	1.00	0.0344	0.000
+SILU	node_2852	 (view)	f32	1.00	0.0342	0.000
+SILU	node_2928	 (view)	f32	1.00	0.0359	0.000
+SILU	node_2983	 (view)	f32	1.00	0.0340	0.000
+SILU	node_3059	 (view)	f32	1.00	0.0350	0.000
+SILU	node_3114	 (view)	f32	1.00	0.0340	0.000
+SILU	node_3196	 (view)	f32	1.00	0.0342	0.000
+SILU	node_3251	 (view)	f32	1.00	0.0344	0.000
+SILU	node_332	 (view)	f32	1.00	0.0347	0.000
+SILU	node_3327	 (view)	f32	1.00	0.0352	0.000
+SILU	node_3382	 (view)	f32	1.00	0.0346	0.000
+SILU	node_3458	 (view)	f32	1.00	0.0348	0.000
+SILU	node_3513	 (view)	f32	1.00	0.0352	0.000
+SILU	node_3589	 (view)	f32	1.00	0.0347	0.000
+SILU	node_3644	 (view)	f32	1.00	0.0342	0.000
+SILU	node_3726	 (view)	f32	1.00	0.0332	0.000
+SILU	node_3781	 (view)	f32	1.00	0.0332	0.000
+SILU	node_3857	 (view)	f32	1.00	0.0347	0.000
+SILU	node_3912	 (view)	f32	1.00	0.0332	0.000
+SILU	node_3988	 (view)	f32	1.00	0.0380	0.000
+SILU	node_4043	 (view)	f32	1.00	0.0334	0.000
+SILU	node_408	 (view)	f32	1.00	0.0344	0.000
+SILU	node_4119	 (view)	f32	1.00	0.0348	0.000
+SILU	node_4174	 (view)	f32	1.00	0.0339	0.000
+SILU	node_4256	 (view)	f32	1.00	0.0342	0.000
+SILU	node_4311	 (view)	f32	1.00	0.0338	0.000
+SILU	node_4387	 (view)	f32	1.00	0.0343	0.000
+SILU	node_4442	 (view)	f32	1.00	0.0342	0.000
+SILU	node_4518	 (view)	f32	1.00	0.0336	0.000
+SILU	node_4573	 (view)	f32	1.00	0.0333	0.000
+SILU	node_463	 (view)	f32	1.00	0.0346	0.000
+SILU	node_4649	 (view)	f32	1.00	0.0343	0.000
+SILU	node_4704	 (view)	f32	1.00	0.0333	0.000
+SILU	node_4786	 (view)	f32	1.00	0.0354	0.000
+SILU	node_4841	 (view)	f32	1.00	0.0328	0.000
+SILU	node_4917	 (view)	f32	1.00	0.0369	0.000
+SILU	node_4972	 (view)	f32	1.00	0.0345	0.000
+SILU	node_5048	 (view)	f32	1.00	0.0336	0.000
+SILU	node_5103	 (view)	f32	1.00	0.0337	0.000
+SILU	node_5179	 (view)	f32	1.00	0.0343	0.000
+SILU	node_5234	 (view)	f32	1.00	0.0333	0.000
+SILU	node_5321	 (view)	f32	1.00	0.0324	0.000
+SILU	node_5375	node_5374	f32	1.00	0.0337	0.000
+SILU	node_546	 (view)	f32	1.00	0.0353	0.000
+SILU	node_601	 (view)	f32	1.00	0.0332	0.000
+SILU	node_677	 (view)	f32	1.00	0.0342	0.000
+SILU	node_732	 (view)	f32	1.00	0.0340	0.000
+SILU	node_808	 (view)	f32	1.00	0.0346	0.000
+SILU	node_863	 (view)	f32	1.00	0.0358	0.000
+SILU	node_92	 (view)	f32	1.00	0.0346	0.000
+SILU	node_939	 (view)	f32	1.00	0.0351	0.000
+SILU	node_994	 (view)	f32	1.00	0.0340	0.000
+SOFTPLUS	a_softplus	node_1176	f32	1.00	0.0093	0.000
+SOFTPLUS	a_softplus	node_1307	f32	1.00	0.0090	0.000
+SOFTPLUS	a_softplus	node_1438	f32	1.00	0.0087	0.000
+SOFTPLUS	a_softplus	node_1706	f32	1.00	0.0091	0.000
+SOFTPLUS	a_softplus	node_1837	f32	1.00	0.0090	0.000
+SOFTPLUS	a_softplus	node_1968	f32	1.00	0.0089	0.000
+SOFTPLUS	a_softplus	node_2236	f32	1.00	0.0090	0.000
+SOFTPLUS	a_softplus	node_2367	f32	1.00	0.0089	0.000
+SOFTPLUS	a_softplus	node_246	f32	1.00	0.0091	0.000
+SOFTPLUS	a_softplus	node_2498	f32	1.00	0.0088	0.000
+SOFTPLUS	a_softplus	node_2766	f32	1.00	0.0089	0.000
+SOFTPLUS	a_softplus	node_2897	f32	1.00	0.0088	0.000
+SOFTPLUS	a_softplus	node_3028	f32	1.00	0.0089	0.000
+SOFTPLUS	a_softplus	node_3296	f32	1.00	0.0090	0.000
+SOFTPLUS	a_softplus	node_3427	f32	1.00	0.0090	0.000
+SOFTPLUS	a_softplus	node_3558	f32	1.00	0.0091	0.000
+SOFTPLUS	a_softplus	node_377	f32	1.00	0.0090	0.000
+SOFTPLUS	a_softplus	node_3826	f32	1.00	0.0092	0.000
+SOFTPLUS	a_softplus	node_3957	f32	1.00	0.0091	0.000
+SOFTPLUS	a_softplus	node_4088	f32	1.00	0.0088	0.000
+SOFTPLUS	a_softplus	node_4356	f32	1.00	0.0094	0.000
+SOFTPLUS	a_softplus	node_4487	f32	1.00	0.0092	0.000
+SOFTPLUS	a_softplus	node_4618	f32	1.00	0.0091	0.000
+SOFTPLUS	a_softplus	node_4886	f32	1.00	0.0094	0.000
+SOFTPLUS	a_softplus	node_5017	f32	1.00	0.0094	0.000
+SOFTPLUS	a_softplus	node_5148	f32	1.00	0.0091	0.000
+SOFTPLUS	a_softplus	node_61	f32	1.00	0.0096	0.000
+SOFTPLUS	a_softplus	node_646	f32	1.00	0.0090	0.000
+SOFTPLUS	a_softplus	node_777	f32	1.00	0.0091	0.000
+SOFTPLUS	a_softplus	node_908	f32	1.00	0.0088	0.000
+SOFT_MAX	ffn_moe_probs	ffn_moe_logits	f32	40.00	0.3505	0.000
+SQRT	node_168	node_167	f32	1.00	0.0080	0.000
+SSM_CONV	conv_output_raw	node_1150	f32	1.00	0.0377	0.000
+SSM_CONV	conv_output_raw	node_1281	f32	1.00	0.0368	0.000
+SSM_CONV	conv_output_raw	node_1412	f32	1.00	0.0370	0.000
+SSM_CONV	conv_output_raw	node_1680	f32	1.00	0.0364	0.000
+SSM_CONV	conv_output_raw	node_1811	f32	1.00	0.0362	0.000
+SSM_CONV	conv_output_raw	node_1942	f32	1.00	0.0362	0.000
+SSM_CONV	conv_output_raw	node_220	f32	1.00	0.0357	0.000
+SSM_CONV	conv_output_raw	node_2210	f32	1.00	0.0371	0.000
+SSM_CONV	conv_output_raw	node_2341	f32	1.00	0.0370	0.000
+SSM_CONV	conv_output_raw	node_2472	f32	1.00	0.0361	0.000
+SSM_CONV	conv_output_raw	node_2740	f32	1.00	0.0376	0.000
+SSM_CONV	conv_output_raw	node_2871	f32	1.00	0.0374	0.000
+SSM_CONV	conv_output_raw	node_3002	f32	1.00	0.0384	0.000
+SSM_CONV	conv_output_raw	node_3270	f32	1.00	0.0373	0.000
+SSM_CONV	conv_output_raw	node_3401	f32	1.00	0.0370	0.000
+SSM_CONV	conv_output_raw	node_35	f32	1.00	0.0386	0.000
+SSM_CONV	conv_output_raw	node_351	f32	1.00	0.0365	0.000
+SSM_CONV	conv_output_raw	node_3532	f32	1.00	0.0383	0.000
+SSM_CONV	conv_output_raw	node_3800	f32	1.00	0.0363	0.000
+SSM_CONV	conv_output_raw	node_3931	f32	1.00	0.0376	0.000
+SSM_CONV	conv_output_raw	node_4062	f32	1.00	0.0365	0.000
+SSM_CONV	conv_output_raw	node_4330	f32	1.00	0.0360	0.000
+SSM_CONV	conv_output_raw	node_4461	f32	1.00	0.0370	0.000
+SSM_CONV	conv_output_raw	node_4592	f32	1.00	0.0378	0.000
+SSM_CONV	conv_output_raw	node_4860	f32	1.00	0.0357	0.000
+SSM_CONV	conv_output_raw	node_4991	f32	1.00	0.0369	0.000
+SSM_CONV	conv_output_raw	node_5122	f32	1.00	0.0363	0.000
+SSM_CONV	conv_output_raw	node_620	f32	1.00	0.0358	0.000
+SSM_CONV	conv_output_raw	node_751	f32	1.00	0.0365	0.000
+SSM_CONV	conv_output_raw	node_882	f32	1.00	0.0366	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-0 (reshaped)	f32	1.00	0.0087	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-1 (reshaped)	f32	1.00	0.0089	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-10 (reshaped)	f32	1.00	0.0083	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-11 (reshaped)	f32	1.00	0.0086	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-12 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-13 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-14 (reshaped)	f32	1.00	0.0082	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-15 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-16 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-17 (reshaped)	f32	1.00	0.0086	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-18 (reshaped)	f32	1.00	0.0089	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-19 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-2 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-20 (reshaped)	f32	1.00	0.0083	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-21 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-22 (reshaped)	f32	1.00	0.0086	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-23 (reshaped)	f32	1.00	0.0086	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-24 (reshaped)	f32	1.00	0.0082	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-25 (reshaped)	f32	1.00	0.0082	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-26 (reshaped)	f32	1.00	0.0086	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-27 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-28 (reshaped)	f32	1.00	0.0082	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-29 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-3 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-30 (reshaped)	f32	1.00	0.0083	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-31 (reshaped)	f32	1.00	0.0080	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-32 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-33 (reshaped)	f32	1.00	0.0086	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-34 (reshaped)	f32	1.00	0.0082	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-35 (reshaped)	f32	1.00	0.0083	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-36 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-37 (reshaped)	f32	1.00	0.0086	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-38 (reshaped)	f32	1.00	0.0083	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-39 (reshaped)	f32	1.00	0.0087	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-4 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-5 (reshaped)	f32	1.00	0.0084	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-6 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-7 (reshaped)	f32	1.00	0.0085	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-8 (reshaped)	f32	1.00	0.0087	0.000
+SUM_ROWS	ffn_moe_weights_sum	ffn_moe_weights-9 (reshaped)	f32	1.00	0.0087	0.000
+SUM_ROWS	node_163	node_162	f32	1.00	0.0093	0.000
+SWIGLU	ffn_moe_swiglu	ffn_moe_gate	f32	40.00	1.4033	0.000
+SWIGLU	ffn_swiglu	ffn_gate	f32	40.00	1.3715	0.000
+TOP_K	indexer_top_k	indexer_score	f32	10.00	0.3458	0.000
+TOP_K_MASK	indexer_sel	node_1045	f16	1.00	0.0339	0.000
+TOP_K_MASK	indexer_sel	node_1575	f16	1.00	0.0334	0.000
+TOP_K_MASK	indexer_sel	node_2105	f16	1.00	0.0339	0.000
+TOP_K_MASK	indexer_sel	node_2635	f16	1.00	0.0341	0.000
+TOP_K_MASK	indexer_sel	node_3165	f16	1.00	0.0337	0.000
+TOP_K_MASK	indexer_sel	node_3695	f16	1.00	0.0336	0.000
+TOP_K_MASK	indexer_sel	node_4225	f16	1.00	0.0342	0.000
+TOP_K_MASK	indexer_sel	node_4755	f16	1.00	0.0335	0.000
+TOP_K_MASK	indexer_sel	node_515	f16	1.00	0.0344	0.000
+TOP_K_MASK	indexer_sel	node_5285	f16	1.00	0.0338	0.000
+TRANSPOSE	 (reshaped) (reshaped) (transposed)	 (reshaped) (reshaped)	f32	1.00	0.0082	0.000
+TRANSPOSE	linear_attn_qkv_mixed-0 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0091	0.000
+TRANSPOSE	linear_attn_qkv_mixed-1 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0087	0.000
+TRANSPOSE	linear_attn_qkv_mixed-10 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0088	0.000
+TRANSPOSE	linear_attn_qkv_mixed-12 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0087	0.000
+TRANSPOSE	linear_attn_qkv_mixed-13 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0091	0.000
+TRANSPOSE	linear_attn_qkv_mixed-14 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0088	0.000
+TRANSPOSE	linear_attn_qkv_mixed-16 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0089	0.000
+TRANSPOSE	linear_attn_qkv_mixed-17 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0085	0.000
+TRANSPOSE	linear_attn_qkv_mixed-18 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0087	0.000
+TRANSPOSE	linear_attn_qkv_mixed-2 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0085	0.000
+TRANSPOSE	linear_attn_qkv_mixed-20 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0088	0.000
+TRANSPOSE	linear_attn_qkv_mixed-21 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0085	0.000
+TRANSPOSE	linear_attn_qkv_mixed-22 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0086	0.000
+TRANSPOSE	linear_attn_qkv_mixed-24 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0086	0.000
+TRANSPOSE	linear_attn_qkv_mixed-25 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0089	0.000
+TRANSPOSE	linear_attn_qkv_mixed-26 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0085	0.000
+TRANSPOSE	linear_attn_qkv_mixed-28 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0087	0.000
+TRANSPOSE	linear_attn_qkv_mixed-29 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0087	0.000
+TRANSPOSE	linear_attn_qkv_mixed-30 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0088	0.000
+TRANSPOSE	linear_attn_qkv_mixed-32 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0084	0.000
+TRANSPOSE	linear_attn_qkv_mixed-33 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0088	0.000
+TRANSPOSE	linear_attn_qkv_mixed-34 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0086	0.000
+TRANSPOSE	linear_attn_qkv_mixed-36 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0087	0.000
+TRANSPOSE	linear_attn_qkv_mixed-37 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0086	0.000
+TRANSPOSE	linear_attn_qkv_mixed-38 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0082	0.000
+TRANSPOSE	linear_attn_qkv_mixed-4 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0086	0.000
+TRANSPOSE	linear_attn_qkv_mixed-5 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0084	0.000
+TRANSPOSE	linear_attn_qkv_mixed-6 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0083	0.000
+TRANSPOSE	linear_attn_qkv_mixed-8 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0085	0.000
+TRANSPOSE	linear_attn_qkv_mixed-9 (transposed)	linear_attn_qkv_mixed	f32	1.00	0.0088	0.000
+VIEW	 (reshaped) (view)	 (reshaped)	f32	54.00	0.4496	0.000
+VIEW	 (view)	node_1074	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_1129	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_1138	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1150	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_1157	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_1205	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1260	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_1269	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_1281	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_1288	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_13	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_131	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_1336	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_1391	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_1400	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_1412	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_1419	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_1467	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_1522	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_1604	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_1659	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1668	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_1680	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1687	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1735	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_179	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_1790	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1799	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_1811	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_1818	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1866	f32	1.00	0.0076	0.000
+VIEW	 (view)	node_1921	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_1930	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_1942	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_1949	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_199	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_1997	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_2052	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_208	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_2134	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_2189	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_2198	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_220	f32	1.00	0.0086	0.000
+VIEW	 (view)	node_2210	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_2217	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_2265	f32	1.00	0.0077	0.000
+VIEW	 (view)	node_227	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_23	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_2320	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_2329	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_2341	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_2348	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_2396	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_2451	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_2460	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_2472	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_2479	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_2527	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_2582	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_2664	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_2719	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_2728	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_2740	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_2747	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_275	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_2795	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_2850	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_2859	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_2871	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_2878	f32	1.00	0.0077	0.000
+VIEW	 (view)	node_2926	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_2981	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_2990	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_3002	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_3009	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_3057	f32	1.00	0.0076	0.000
+VIEW	 (view)	node_3112	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_3194	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_3249	f32	1.00	0.0077	0.000
+VIEW	 (view)	node_3258	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_3270	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_3277	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_330	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_3325	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_3380	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_3389	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_339	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_3401	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_3408	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_3456	f32	1.00	0.0077	0.000
+VIEW	 (view)	node_35	f32	1.00	0.0089	0.000
+VIEW	 (view)	node_351	f32	1.00	0.0088	0.000
+VIEW	 (view)	node_3511	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_3520	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_3532	f32	1.00	0.0086	0.000
+VIEW	 (view)	node_3539	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_358	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_3587	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_3642	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_3724	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_3779	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_3788	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_3800	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_3807	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_3855	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_3910	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_3919	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_3931	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_3938	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_3986	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_4041	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_4050	f32	1.00	0.0087	0.000
+VIEW	 (view)	node_406	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_4062	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_4069	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_4117	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_4172	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_42	f32	1.00	0.0086	0.000
+VIEW	 (view)	node_4254	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_4309	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_4318	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_4330	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_4337	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_4385	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_4440	f32	1.00	0.0077	0.000
+VIEW	 (view)	node_4449	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_4461	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_4468	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_4516	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_4571	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_4580	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_4592	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_4599	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_461	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_4647	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_4702	f32	1.00	0.0082	0.000
+VIEW	 (view)	node_4784	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_4839	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_4848	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_4860	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_4867	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_4915	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_4970	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_4979	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_4991	f32	1.00	0.0085	0.000
+VIEW	 (view)	node_4998	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_5046	f32	1.00	0.0076	0.000
+VIEW	 (view)	node_5101	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_5110	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_5122	f32	1.00	0.0084	0.000
+VIEW	 (view)	node_5129	f32	1.00	0.0075	0.000
+VIEW	 (view)	node_5177	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_5232	f32	1.00	0.0077	0.000
+VIEW	 (view)	node_5319	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_544	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_599	f32	1.00	0.0078	0.000
+VIEW	 (view)	node_608	f32	1.00	0.0079	0.000
+VIEW	 (view)	node_620	f32	1.00	0.0086	0.000
+VIEW	 (view)	node_627	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_675	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_730	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_739	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_751	f32	1.00	0.0086	0.000
+VIEW	 (view)	node_758	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_806	f32	1.00	0.0077	0.000
+VIEW	 (view)	node_861	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_870	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_882	f32	1.00	0.0083	0.000
+VIEW	 (view)	node_889	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_90	f32	1.00	0.0081	0.000
+VIEW	 (view)	node_937	f32	1.00	0.0080	0.000
+VIEW	 (view)	node_992	f32	1.00	0.0081	0.000
+VIEW	Kcur-11 (view)	Kcur	f32	1.00	0.0082	0.000
+VIEW	Kcur-15 (view)	Kcur	f32	1.00	0.0085	0.000
+VIEW	Kcur-19 (view)	Kcur	f32	1.00	0.0080	0.000
+VIEW	Kcur-23 (view)	Kcur	f32	1.00	0.0082	0.000
+VIEW	Kcur-27 (view)	Kcur	f32	1.00	0.0080	0.000
+VIEW	Kcur-3 (view)	Kcur	f32	1.00	0.0084	0.000
+VIEW	Kcur-31 (view)	Kcur	f32	1.00	0.0079	0.000
+VIEW	Kcur-35 (view)	Kcur	f32	1.00	0.0084	0.000
+VIEW	Kcur-39 (view)	Kcur	f32	1.00	0.0084	0.000
+VIEW	Kcur-7 (view)	Kcur	f32	1.00	0.0081	0.000
+VIEW	Qcur-11 (view)	Qcur	f32	1.00	0.0083	0.000
+VIEW	Qcur-15 (view)	Qcur	f32	1.00	0.0085	0.000
+VIEW	Qcur-19 (view)	Qcur	f32	1.00	0.0085	0.000
+VIEW	Qcur-23 (view)	Qcur	f32	1.00	0.0082	0.000
+VIEW	Qcur-27 (view)	Qcur	f32	1.00	0.0087	0.000
+VIEW	Qcur-3 (view)	Qcur	f32	1.00	0.0085	0.000
+VIEW	Qcur-31 (view)	Qcur	f32	1.00	0.0083	0.000
+VIEW	Qcur-35 (view)	Qcur	f32	1.00	0.0085	0.000
+VIEW	Qcur-39 (view)	Qcur	f32	1.00	0.0083	0.000
+VIEW	Qcur-7 (view)	Qcur	f32	1.00	0.0085	0.000
+VIEW	Qcur_full-11 (view)	Qcur_full	f32	1.00	0.0081	0.000
+VIEW	Qcur_full-15 (view)	Qcur_full	f32	1.00	0.0081	0.000
+VIEW	Qcur_full-19 (view)	Qcur_full	f32	1.00	0.0082	0.000
+VIEW	Qcur_full-23 (view)	Qcur_full	f32	1.00	0.0083	0.000
+VIEW	Qcur_full-27 (view)	Qcur_full	f32	1.00	0.0080	0.000
+VIEW	Qcur_full-3 (view)	Qcur_full	f32	1.00	0.0083	0.000
+VIEW	Qcur_full-31 (view)	Qcur_full	f32	1.00	0.0076	0.000
+VIEW	Qcur_full-35 (view)	Qcur_full	f32	1.00	0.0078	0.000
+VIEW	Qcur_full-39 (view)	Qcur_full	f32	1.00	0.0079	0.000
+VIEW	Qcur_full-7 (view)	Qcur_full	f32	1.00	0.0082	0.000
+VIEW	Qcur_reshaped	Qcur_full	f32	10.00	0.0899	0.000
+VIEW	Vcur-11 (view)	Vcur	f32	1.00	0.0084	0.000
+VIEW	Vcur-15 (view)	Vcur	f32	1.00	0.0086	0.000
+VIEW	Vcur-19 (view)	Vcur	f32	1.00	0.0084	0.000
+VIEW	Vcur-23 (view)	Vcur	f32	1.00	0.0081	0.000
+VIEW	Vcur-27 (view)	Vcur	f32	1.00	0.0084	0.000
+VIEW	Vcur-3 (view)	Vcur	f32	1.00	0.0085	0.000
+VIEW	Vcur-31 (view)	Vcur	f32	1.00	0.0083	0.000
+VIEW	Vcur-35 (view)	Vcur	f32	1.00	0.0085	0.000
+VIEW	Vcur-39 (view)	Vcur	f32	1.00	0.0083	0.000
+VIEW	Vcur-7 (view)	Vcur	f32	1.00	0.0087	0.000
+VIEW	alpha	beta_alpha	f32	30.00	0.2525	0.000
+VIEW	attn_output	node_1183	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_1314	f32	1.00	0.0083	0.000
+VIEW	attn_output	node_1445	f32	1.00	0.0085	0.000
+VIEW	attn_output	node_1713	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_1844	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_1975	f32	1.00	0.0083	0.000
+VIEW	attn_output	node_2243	f32	1.00	0.0083	0.000
+VIEW	attn_output	node_2374	f32	1.00	0.0081	0.000
+VIEW	attn_output	node_2505	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_253	f32	1.00	0.0085	0.000
+VIEW	attn_output	node_2773	f32	1.00	0.0080	0.000
+VIEW	attn_output	node_2904	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_3035	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_3303	f32	1.00	0.0085	0.000
+VIEW	attn_output	node_3434	f32	1.00	0.0083	0.000
+VIEW	attn_output	node_3565	f32	1.00	0.0084	0.000
+VIEW	attn_output	node_3833	f32	1.00	0.0081	0.000
+VIEW	attn_output	node_384	f32	1.00	0.0084	0.000
+VIEW	attn_output	node_3964	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_4095	f32	1.00	0.0079	0.000
+VIEW	attn_output	node_4363	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_4494	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_4625	f32	1.00	0.0079	0.000
+VIEW	attn_output	node_4893	f32	1.00	0.0083	0.000
+VIEW	attn_output	node_5024	f32	1.00	0.0083	0.000
+VIEW	attn_output	node_5155	f32	1.00	0.0082	0.000
+VIEW	attn_output	node_653	f32	1.00	0.0085	0.000
+VIEW	attn_output	node_68	f32	1.00	0.0089	0.000
+VIEW	attn_output	node_784	f32	1.00	0.0084	0.000
+VIEW	attn_output	node_915	f32	1.00	0.0084	0.000
+VIEW	beta	beta_alpha	f32	30.00	0.2473	0.000
+VIEW	cache_idx_k_l11 (view)	cache_idx_k_l11	f16	2.00	0.0169	0.000
+VIEW	cache_idx_k_l15 (view)	cache_idx_k_l15	f16	2.00	0.0167	0.000
+VIEW	cache_idx_k_l19 (view)	cache_idx_k_l19	f16	2.00	0.0164	0.000
+VIEW	cache_idx_k_l23 (view)	cache_idx_k_l23	f16	2.00	0.0172	0.000
+VIEW	cache_idx_k_l27 (view)	cache_idx_k_l27	f16	2.00	0.0167	0.000
+VIEW	cache_idx_k_l3 (view)	cache_idx_k_l3	f16	2.00	0.0171	0.000
+VIEW	cache_idx_k_l31 (view)	cache_idx_k_l31	f16	2.00	0.0173	0.000
+VIEW	cache_idx_k_l35 (view)	cache_idx_k_l35	f16	2.00	0.0168	0.000
+VIEW	cache_idx_k_l39 (view)	cache_idx_k_l39	f16	2.00	0.0169	0.000
+VIEW	cache_idx_k_l7 (view)	cache_idx_k_l7	f16	2.00	0.0173	0.000
+VIEW	cache_k_l11 (view)	cache_k_l11	f16	1.00	0.0083	0.000
+VIEW	cache_k_l15 (view)	cache_k_l15	f16	1.00	0.0083	0.000
+VIEW	cache_k_l19 (view)	cache_k_l19	f16	1.00	0.0082	0.000
+VIEW	cache_k_l23 (view)	cache_k_l23	f16	1.00	0.0081	0.000
+VIEW	cache_k_l27 (view)	cache_k_l27	f16	1.00	0.0082	0.000
+VIEW	cache_k_l3 (view)	cache_k_l3	f16	1.00	0.0083	0.000
+VIEW	cache_k_l31 (view)	cache_k_l31	f16	1.00	0.0081	0.000
+VIEW	cache_k_l35 (view)	cache_k_l35	f16	1.00	0.0081	0.000
+VIEW	cache_k_l39 (view)	cache_k_l39	f16	1.00	0.0085	0.000
+VIEW	cache_k_l7 (view)	cache_k_l7	f16	1.00	0.0083	0.000
+VIEW	cache_ple_r_l1 (reshaped) (view)	cache_ple_r_l1 (reshaped)	f32	3.00	0.0262	0.000
+VIEW	cache_ple_r_l1 (view)	cache_ple_r_l1	f32	2.00	0.0165	0.000
+VIEW	cache_r_l0 (reshaped) (view)	cache_r_l0 (reshaped)	f32	3.00	0.0271	0.000
+VIEW	cache_r_l0 (view)	cache_r_l0	f32	2.00	0.0169	0.000
+VIEW	cache_r_l1 (reshaped) (view)	cache_r_l1 (reshaped)	f32	3.00	0.0248	0.000
+VIEW	cache_r_l1 (view)	cache_r_l1	f32	2.00	0.0167	0.000
+VIEW	cache_r_l10 (reshaped) (view)	cache_r_l10 (reshaped)	f32	3.00	0.0252	0.000
+VIEW	cache_r_l10 (view)	cache_r_l10	f32	2.00	0.0169	0.000
+VIEW	cache_r_l12 (reshaped) (view)	cache_r_l12 (reshaped)	f32	3.00	0.0254	0.000
+VIEW	cache_r_l12 (view)	cache_r_l12	f32	2.00	0.0163	0.000
+VIEW	cache_r_l13 (reshaped) (view)	cache_r_l13 (reshaped)	f32	3.00	0.0248	0.000
+VIEW	cache_r_l13 (view)	cache_r_l13	f32	2.00	0.0164	0.000
+VIEW	cache_r_l14 (reshaped) (view)	cache_r_l14 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_r_l14 (view)	cache_r_l14	f32	2.00	0.0165	0.000
+VIEW	cache_r_l16 (reshaped) (view)	cache_r_l16 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_r_l16 (view)	cache_r_l16	f32	2.00	0.0161	0.000
+VIEW	cache_r_l17 (reshaped) (view)	cache_r_l17 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_r_l17 (view)	cache_r_l17	f32	2.00	0.0158	0.000
+VIEW	cache_r_l18 (reshaped) (view)	cache_r_l18 (reshaped)	f32	3.00	0.0246	0.000
+VIEW	cache_r_l18 (view)	cache_r_l18	f32	2.00	0.0166	0.000
+VIEW	cache_r_l2 (reshaped) (view)	cache_r_l2 (reshaped)	f32	3.00	0.0248	0.000
+VIEW	cache_r_l2 (view)	cache_r_l2	f32	2.00	0.0162	0.000
+VIEW	cache_r_l20 (reshaped) (view)	cache_r_l20 (reshaped)	f32	3.00	0.0253	0.000
+VIEW	cache_r_l20 (view)	cache_r_l20	f32	2.00	0.0163	0.000
+VIEW	cache_r_l21 (reshaped) (view)	cache_r_l21 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_r_l21 (view)	cache_r_l21	f32	2.00	0.0162	0.000
+VIEW	cache_r_l22 (reshaped) (view)	cache_r_l22 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_r_l22 (view)	cache_r_l22	f32	2.00	0.0167	0.000
+VIEW	cache_r_l24 (reshaped) (view)	cache_r_l24 (reshaped)	f32	3.00	0.0252	0.000
+VIEW	cache_r_l24 (view)	cache_r_l24	f32	2.00	0.0167	0.000
+VIEW	cache_r_l25 (reshaped) (view)	cache_r_l25 (reshaped)	f32	3.00	0.0250	0.000
+VIEW	cache_r_l25 (view)	cache_r_l25	f32	2.00	0.0162	0.000
+VIEW	cache_r_l26 (reshaped) (view)	cache_r_l26 (reshaped)	f32	3.00	0.0251	0.000
+VIEW	cache_r_l26 (view)	cache_r_l26	f32	2.00	0.0163	0.000
+VIEW	cache_r_l28 (reshaped) (view)	cache_r_l28 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_r_l28 (view)	cache_r_l28	f32	2.00	0.0161	0.000
+VIEW	cache_r_l29 (reshaped) (view)	cache_r_l29 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_r_l29 (view)	cache_r_l29	f32	2.00	0.0168	0.000
+VIEW	cache_r_l30 (reshaped) (view)	cache_r_l30 (reshaped)	f32	3.00	0.0246	0.000
+VIEW	cache_r_l30 (view)	cache_r_l30	f32	2.00	0.0162	0.000
+VIEW	cache_r_l32 (reshaped) (view)	cache_r_l32 (reshaped)	f32	3.00	0.0257	0.000
+VIEW	cache_r_l32 (view)	cache_r_l32	f32	2.00	0.0163	0.000
+VIEW	cache_r_l33 (reshaped) (view)	cache_r_l33 (reshaped)	f32	3.00	0.0248	0.000
+VIEW	cache_r_l33 (view)	cache_r_l33	f32	2.00	0.0164	0.000
+VIEW	cache_r_l34 (reshaped) (view)	cache_r_l34 (reshaped)	f32	3.00	0.0251	0.000
+VIEW	cache_r_l34 (view)	cache_r_l34	f32	2.00	0.0162	0.000
+VIEW	cache_r_l36 (reshaped) (view)	cache_r_l36 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_r_l36 (view)	cache_r_l36	f32	2.00	0.0164	0.000
+VIEW	cache_r_l37 (reshaped) (view)	cache_r_l37 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_r_l37 (view)	cache_r_l37	f32	2.00	0.0162	0.000
+VIEW	cache_r_l38 (reshaped) (view)	cache_r_l38 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_r_l38 (view)	cache_r_l38	f32	2.00	0.0161	0.000
+VIEW	cache_r_l4 (reshaped) (view)	cache_r_l4 (reshaped)	f32	3.00	0.0257	0.000
+VIEW	cache_r_l4 (view)	cache_r_l4	f32	2.00	0.0165	0.000
+VIEW	cache_r_l5 (reshaped) (view)	cache_r_l5 (reshaped)	f32	3.00	0.0252	0.000
+VIEW	cache_r_l5 (view)	cache_r_l5	f32	2.00	0.0162	0.000
+VIEW	cache_r_l6 (reshaped) (view)	cache_r_l6 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_r_l6 (view)	cache_r_l6	f32	2.00	0.0161	0.000
+VIEW	cache_r_l8 (reshaped) (view)	cache_r_l8 (reshaped)	f32	3.00	0.0254	0.000
+VIEW	cache_r_l8 (view)	cache_r_l8	f32	2.00	0.0167	0.000
+VIEW	cache_r_l9 (reshaped) (view)	cache_r_l9 (reshaped)	f32	3.00	0.0250	0.000
+VIEW	cache_r_l9 (view)	cache_r_l9	f32	2.00	0.0165	0.000
+VIEW	cache_s_l0 (reshaped) (view)	cache_s_l0 (reshaped)	f32	3.00	0.0260	0.000
+VIEW	cache_s_l0 (view)	cache_s_l0	f32	2.00	0.0166	0.000
+VIEW	cache_s_l1 (reshaped) (view)	cache_s_l1 (reshaped)	f32	3.00	0.0250	0.000
+VIEW	cache_s_l1 (view)	cache_s_l1	f32	2.00	0.0159	0.000
+VIEW	cache_s_l10 (reshaped) (view)	cache_s_l10 (reshaped)	f32	3.00	0.0251	0.000
+VIEW	cache_s_l10 (view)	cache_s_l10	f32	2.00	0.0165	0.000
+VIEW	cache_s_l12 (reshaped) (view)	cache_s_l12 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_s_l12 (view)	cache_s_l12	f32	2.00	0.0162	0.000
+VIEW	cache_s_l13 (reshaped) (view)	cache_s_l13 (reshaped)	f32	3.00	0.0248	0.000
+VIEW	cache_s_l13 (view)	cache_s_l13	f32	2.00	0.0166	0.000
+VIEW	cache_s_l14 (reshaped) (view)	cache_s_l14 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_s_l14 (view)	cache_s_l14	f32	2.00	0.0164	0.000
+VIEW	cache_s_l16 (reshaped) (view)	cache_s_l16 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l16 (view)	cache_s_l16	f32	2.00	0.0162	0.000
+VIEW	cache_s_l17 (reshaped) (view)	cache_s_l17 (reshaped)	f32	3.00	0.0248	0.000
+VIEW	cache_s_l17 (view)	cache_s_l17	f32	2.00	0.0158	0.000
+VIEW	cache_s_l18 (reshaped) (view)	cache_s_l18 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l18 (view)	cache_s_l18	f32	2.00	0.0161	0.000
+VIEW	cache_s_l2 (reshaped) (view)	cache_s_l2 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_s_l2 (view)	cache_s_l2	f32	2.00	0.0163	0.000
+VIEW	cache_s_l20 (reshaped) (view)	cache_s_l20 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_s_l20 (view)	cache_s_l20	f32	2.00	0.0160	0.000
+VIEW	cache_s_l21 (reshaped) (view)	cache_s_l21 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l21 (view)	cache_s_l21	f32	2.00	0.0159	0.000
+VIEW	cache_s_l22 (reshaped) (view)	cache_s_l22 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_s_l22 (view)	cache_s_l22	f32	2.00	0.0165	0.000
+VIEW	cache_s_l24 (reshaped) (view)	cache_s_l24 (reshaped)	f32	3.00	0.0247	0.000
+VIEW	cache_s_l24 (view)	cache_s_l24	f32	2.00	0.0164	0.000
+VIEW	cache_s_l25 (reshaped) (view)	cache_s_l25 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l25 (view)	cache_s_l25	f32	2.00	0.0162	0.000
+VIEW	cache_s_l26 (reshaped) (view)	cache_s_l26 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l26 (view)	cache_s_l26	f32	2.00	0.0163	0.000
+VIEW	cache_s_l28 (reshaped) (view)	cache_s_l28 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l28 (view)	cache_s_l28	f32	2.00	0.0158	0.000
+VIEW	cache_s_l29 (reshaped) (view)	cache_s_l29 (reshaped)	f32	3.00	0.0246	0.000
+VIEW	cache_s_l29 (view)	cache_s_l29	f32	2.00	0.0163	0.000
+VIEW	cache_s_l30 (reshaped) (view)	cache_s_l30 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l30 (view)	cache_s_l30	f32	2.00	0.0160	0.000
+VIEW	cache_s_l32 (reshaped) (view)	cache_s_l32 (reshaped)	f32	3.00	0.0244	0.000
+VIEW	cache_s_l32 (view)	cache_s_l32	f32	2.00	0.0163	0.000
+VIEW	cache_s_l33 (reshaped) (view)	cache_s_l33 (reshaped)	f32	3.00	0.0241	0.000
+VIEW	cache_s_l33 (view)	cache_s_l33	f32	2.00	0.0158	0.000
+VIEW	cache_s_l34 (reshaped) (view)	cache_s_l34 (reshaped)	f32	3.00	0.0242	0.000
+VIEW	cache_s_l34 (view)	cache_s_l34	f32	2.00	0.0158	0.000
+VIEW	cache_s_l36 (reshaped) (view)	cache_s_l36 (reshaped)	f32	3.00	0.0246	0.000
+VIEW	cache_s_l36 (view)	cache_s_l36	f32	2.00	0.0160	0.000
+VIEW	cache_s_l37 (reshaped) (view)	cache_s_l37 (reshaped)	f32	3.00	0.0245	0.000
+VIEW	cache_s_l37 (view)	cache_s_l37	f32	2.00	0.0162	0.000
+VIEW	cache_s_l38 (reshaped) (view)	cache_s_l38 (reshaped)	f32	3.00	0.0238	0.000
+VIEW	cache_s_l38 (view)	cache_s_l38	f32	2.00	0.0156	0.000
+VIEW	cache_s_l4 (reshaped) (view)	cache_s_l4 (reshaped)	f32	3.00	0.0249	0.000
+VIEW	cache_s_l4 (view)	cache_s_l4	f32	2.00	0.0160	0.000
+VIEW	cache_s_l5 (reshaped) (view)	cache_s_l5 (reshaped)	f32	3.00	0.0245	0.000
+VIEW	cache_s_l5 (view)	cache_s_l5	f32	2.00	0.0162	0.000
+VIEW	cache_s_l6 (reshaped) (view)	cache_s_l6 (reshaped)	f32	3.00	0.0246	0.000
+VIEW	cache_s_l6 (view)	cache_s_l6	f32	2.00	0.0161	0.000
+VIEW	cache_s_l8 (reshaped) (view)	cache_s_l8 (reshaped)	f32	3.00	0.0248	0.000
+VIEW	cache_s_l8 (view)	cache_s_l8	f32	2.00	0.0162	0.000
+VIEW	cache_s_l9 (reshaped) (view)	cache_s_l9 (reshaped)	f32	3.00	0.0243	0.000
+VIEW	cache_s_l9 (view)	cache_s_l9	f32	2.00	0.0159	0.000
+VIEW	cache_v_l11 (view)	cache_v_l11	f16	1.00	0.0078	0.000
+VIEW	cache_v_l15 (view)	cache_v_l15	f16	1.00	0.0081	0.000
+VIEW	cache_v_l19 (view)	cache_v_l19	f16	1.00	0.0082	0.000
+VIEW	cache_v_l23 (view)	cache_v_l23	f16	1.00	0.0080	0.000
+VIEW	cache_v_l27 (view)	cache_v_l27	f16	1.00	0.0083	0.000
+VIEW	cache_v_l3 (view)	cache_v_l3	f16	1.00	0.0083	0.000
+VIEW	cache_v_l31 (view)	cache_v_l31	f16	1.00	0.0085	0.000
+VIEW	cache_v_l35 (view)	cache_v_l35	f16	1.00	0.0080	0.000
+VIEW	cache_v_l39 (view)	cache_v_l39	f16	1.00	0.0082	0.000
+VIEW	cache_v_l7 (view)	cache_v_l7	f16	1.00	0.0081	0.000
+VIEW	ffn_moe_topk	ffn_moe_argsort	i32	40.00	0.3352	0.000
+VIEW	ffn_moe_weighted-0 (view)	ffn_moe_weighted	f32	8.00	0.0670	0.000
+VIEW	ffn_moe_weighted-1 (view)	ffn_moe_weighted	f32	8.00	0.0667	0.000
+VIEW	ffn_moe_weighted-10 (view)	ffn_moe_weighted	f32	8.00	0.0651	0.000
+VIEW	ffn_moe_weighted-11 (view)	ffn_moe_weighted	f32	8.00	0.0653	0.000
+VIEW	ffn_moe_weighted-12 (view)	ffn_moe_weighted	f32	8.00	0.0648	0.000
+VIEW	ffn_moe_weighted-13 (view)	ffn_moe_weighted	f32	8.00	0.0646	0.000
+VIEW	ffn_moe_weighted-14 (view)	ffn_moe_weighted	f32	8.00	0.0654	0.000
+VIEW	ffn_moe_weighted-15 (view)	ffn_moe_weighted	f32	8.00	0.0645	0.000
+VIEW	ffn_moe_weighted-16 (view)	ffn_moe_weighted	f32	8.00	0.0651	0.000
+VIEW	ffn_moe_weighted-17 (view)	ffn_moe_weighted	f32	8.00	0.0645	0.000
+VIEW	ffn_moe_weighted-18 (view)	ffn_moe_weighted	f32	8.00	0.0652	0.000
+VIEW	ffn_moe_weighted-19 (view)	ffn_moe_weighted	f32	8.00	0.0644	0.000
+VIEW	ffn_moe_weighted-2 (view)	ffn_moe_weighted	f32	8.00	0.0652	0.000
+VIEW	ffn_moe_weighted-20 (view)	ffn_moe_weighted	f32	8.00	0.0649	0.000
+VIEW	ffn_moe_weighted-21 (view)	ffn_moe_weighted	f32	8.00	0.0656	0.000
+VIEW	ffn_moe_weighted-22 (view)	ffn_moe_weighted	f32	8.00	0.0649	0.000
+VIEW	ffn_moe_weighted-23 (view)	ffn_moe_weighted	f32	8.00	0.0650	0.000
+VIEW	ffn_moe_weighted-24 (view)	ffn_moe_weighted	f32	8.00	0.0646	0.000
+VIEW	ffn_moe_weighted-25 (view)	ffn_moe_weighted	f32	8.00	0.0644	0.000
+VIEW	ffn_moe_weighted-26 (view)	ffn_moe_weighted	f32	8.00	0.0655	0.000
+VIEW	ffn_moe_weighted-27 (view)	ffn_moe_weighted	f32	8.00	0.0641	0.000
+VIEW	ffn_moe_weighted-28 (view)	ffn_moe_weighted	f32	8.00	0.0649	0.000
+VIEW	ffn_moe_weighted-29 (view)	ffn_moe_weighted	f32	8.00	0.0648	0.000
+VIEW	ffn_moe_weighted-3 (view)	ffn_moe_weighted	f32	8.00	0.0652	0.000
+VIEW	ffn_moe_weighted-30 (view)	ffn_moe_weighted	f32	8.00	0.0642	0.000
+VIEW	ffn_moe_weighted-31 (view)	ffn_moe_weighted	f32	8.00	0.0642	0.000
+VIEW	ffn_moe_weighted-32 (view)	ffn_moe_weighted	f32	8.00	0.0656	0.000
+VIEW	ffn_moe_weighted-33 (view)	ffn_moe_weighted	f32	8.00	0.0640	0.000
+VIEW	ffn_moe_weighted-34 (view)	ffn_moe_weighted	f32	8.00	0.0640	0.000
+VIEW	ffn_moe_weighted-35 (view)	ffn_moe_weighted	f32	8.00	0.0642	0.000
+VIEW	ffn_moe_weighted-36 (view)	ffn_moe_weighted	f32	8.00	0.0642	0.000
+VIEW	ffn_moe_weighted-37 (view)	ffn_moe_weighted	f32	8.00	0.0636	0.000
+VIEW	ffn_moe_weighted-38 (view)	ffn_moe_weighted	f32	8.00	0.0655	0.000
+VIEW	ffn_moe_weighted-39 (view)	ffn_moe_weighted	f32	8.00	0.0645	0.000
+VIEW	ffn_moe_weighted-4 (view)	ffn_moe_weighted	f32	8.00	0.0661	0.000
+VIEW	ffn_moe_weighted-5 (view)	ffn_moe_weighted	f32	8.00	0.0654	0.000
+VIEW	ffn_moe_weighted-6 (view)	ffn_moe_weighted	f32	8.00	0.0649	0.000
+VIEW	ffn_moe_weighted-7 (view)	ffn_moe_weighted	f32	8.00	0.0653	0.000
+VIEW	ffn_moe_weighted-8 (view)	ffn_moe_weighted	f32	8.00	0.0657	0.000
+VIEW	ffn_moe_weighted-9 (view)	ffn_moe_weighted	f32	8.00	0.0648	0.000
+VIEW	hc_inject	node_1074	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_1129	f32	1.00	0.0079	0.000
+VIEW	hc_inject	node_1205	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_1260	f32	1.00	0.0084	0.000
+VIEW	hc_inject	node_13	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_1336	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_1391	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_1467	f32	1.00	0.0084	0.000
+VIEW	hc_inject	node_1522	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_1604	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_1659	f32	1.00	0.0078	0.000
+VIEW	hc_inject	node_1735	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_1790	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_1866	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_1921	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_199	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_1997	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_2052	f32	1.00	0.0079	0.000
+VIEW	hc_inject	node_2134	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_2189	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_2265	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_2320	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_2396	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_2451	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_2527	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_2582	f32	1.00	0.0078	0.000
+VIEW	hc_inject	node_2664	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_2719	f32	1.00	0.0078	0.000
+VIEW	hc_inject	node_275	f32	1.00	0.0084	0.000
+VIEW	hc_inject	node_2795	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_2850	f32	1.00	0.0084	0.000
+VIEW	hc_inject	node_2926	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_2981	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_3057	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_3112	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_3194	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_3249	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_330	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_3325	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_3380	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_3456	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_3511	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_3587	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_3642	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_3724	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_3779	f32	1.00	0.0079	0.000
+VIEW	hc_inject	node_3855	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_3910	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_3986	f32	1.00	0.0085	0.000
+VIEW	hc_inject	node_4041	f32	1.00	0.0079	0.000
+VIEW	hc_inject	node_406	f32	1.00	0.0086	0.000
+VIEW	hc_inject	node_4117	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_4172	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_4254	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_4309	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_4385	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_4440	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_4516	f32	1.00	0.0084	0.000
+VIEW	hc_inject	node_4571	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_461	f32	1.00	0.0087	0.000
+VIEW	hc_inject	node_4647	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_4702	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_4784	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_4839	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_4915	f32	1.00	0.0085	0.000
+VIEW	hc_inject	node_4970	f32	1.00	0.0084	0.000
+VIEW	hc_inject	node_5046	f32	1.00	0.0083	0.000
+VIEW	hc_inject	node_5101	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_5177	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_5232	f32	1.00	0.0080	0.000
+VIEW	hc_inject	node_5319	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_544	f32	1.00	0.0084	0.000
+VIEW	hc_inject	node_599	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_675	f32	1.00	0.0085	0.000
+VIEW	hc_inject	node_730	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_806	f32	1.00	0.0087	0.000
+VIEW	hc_inject	node_861	f32	1.00	0.0082	0.000
+VIEW	hc_inject	node_90	f32	1.00	0.0086	0.000
+VIEW	hc_inject	node_937	f32	1.00	0.0081	0.000
+VIEW	hc_inject	node_992	f32	1.00	0.0085	0.000
+VIEW	k_conv	conv_output_silu	f32	30.00	0.2426	0.000
+VIEW	linear_attn_qkv_mixed	linear_attn_qkvz	f32	30.00	0.2825	0.000
+VIEW	new_state	node_1183	f32	1.00	0.0083	0.000
+VIEW	new_state	node_1314	f32	1.00	0.0086	0.000
+VIEW	new_state	node_1445	f32	1.00	0.0085	0.000
+VIEW	new_state	node_1713	f32	1.00	0.0087	0.000
+VIEW	new_state	node_1844	f32	1.00	0.0084	0.000
+VIEW	new_state	node_1975	f32	1.00	0.0084	0.000
+VIEW	new_state	node_2243	f32	1.00	0.0085	0.000
+VIEW	new_state	node_2374	f32	1.00	0.0084	0.000
+VIEW	new_state	node_2505	f32	1.00	0.0086	0.000
+VIEW	new_state	node_253	f32	1.00	0.0085	0.000
+VIEW	new_state	node_2773	f32	1.00	0.0085	0.000
+VIEW	new_state	node_2904	f32	1.00	0.0084	0.000
+VIEW	new_state	node_3035	f32	1.00	0.0086	0.000
+VIEW	new_state	node_3303	f32	1.00	0.0082	0.000
+VIEW	new_state	node_3434	f32	1.00	0.0086	0.000
+VIEW	new_state	node_3565	f32	1.00	0.0084	0.000
+VIEW	new_state	node_3833	f32	1.00	0.0087	0.000
+VIEW	new_state	node_384	f32	1.00	0.0087	0.000
+VIEW	new_state	node_3964	f32	1.00	0.0086	0.000
+VIEW	new_state	node_4095	f32	1.00	0.0084	0.000
+VIEW	new_state	node_4363	f32	1.00	0.0085	0.000
+VIEW	new_state	node_4494	f32	1.00	0.0082	0.000
+VIEW	new_state	node_4625	f32	1.00	0.0086	0.000
+VIEW	new_state	node_4893	f32	1.00	0.0083	0.000
+VIEW	new_state	node_5024	f32	1.00	0.0085	0.000
+VIEW	new_state	node_5155	f32	1.00	0.0083	0.000
+VIEW	new_state	node_653	f32	1.00	0.0089	0.000
+VIEW	new_state	node_68	f32	1.00	0.0092	0.000
+VIEW	new_state	node_784	f32	1.00	0.0087	0.000
+VIEW	new_state	node_915	f32	1.00	0.0085	0.000
+VIEW	node_1138 (view)	node_1138	f32	1.00	0.0080	0.000
+VIEW	node_1157 (view)	node_1157	f32	1.00	0.0080	0.000
+VIEW	node_1269 (view)	node_1269	f32	1.00	0.0080	0.000
+VIEW	node_1288 (view)	node_1288	f32	1.00	0.0083	0.000
+VIEW	node_131 (view)	node_131	f32	1.00	0.0083	0.000
+VIEW	node_1400 (view)	node_1400	f32	1.00	0.0081	0.000
+VIEW	node_1419 (view)	node_1419	f32	1.00	0.0083	0.000
+VIEW	node_1668 (view)	node_1668	f32	1.00	0.0080	0.000
+VIEW	node_1687 (view)	node_1687	f32	1.00	0.0079	0.000
+VIEW	node_1799 (view)	node_1799	f32	1.00	0.0081	0.000
+VIEW	node_1818 (view)	node_1818	f32	1.00	0.0080	0.000
+VIEW	node_1930 (view)	node_1930	f32	1.00	0.0079	0.000
+VIEW	node_1949 (view)	node_1949	f32	1.00	0.0081	0.000
+VIEW	node_208 (view)	node_208	f32	1.00	0.0079	0.000
+VIEW	node_2198 (view)	node_2198	f32	1.00	0.0082	0.000
+VIEW	node_2217 (view)	node_2217	f32	1.00	0.0079	0.000
+VIEW	node_227 (view)	node_227	f32	1.00	0.0079	0.000
+VIEW	node_23 (view)	node_23	f32	1.00	0.0084	0.000
+VIEW	node_2329 (view)	node_2329	f32	1.00	0.0080	0.000
+VIEW	node_2348 (view)	node_2348	f32	1.00	0.0079	0.000
+VIEW	node_2460 (view)	node_2460	f32	1.00	0.0081	0.000
+VIEW	node_2479 (view)	node_2479	f32	1.00	0.0079	0.000
+VIEW	node_2728 (view)	node_2728	f32	1.00	0.0079	0.000
+VIEW	node_2747 (view)	node_2747	f32	1.00	0.0080	0.000
+VIEW	node_2859 (view)	node_2859	f32	1.00	0.0081	0.000
+VIEW	node_2878 (view)	node_2878	f32	1.00	0.0080	0.000
+VIEW	node_2990 (view)	node_2990	f32	1.00	0.0080	0.000
+VIEW	node_3009 (view)	node_3009	f32	1.00	0.0079	0.000
+VIEW	node_3258 (view)	node_3258	f32	1.00	0.0082	0.000
+VIEW	node_3277 (view)	node_3277	f32	1.00	0.0081	0.000
+VIEW	node_3389 (view)	node_3389	f32	1.00	0.0080	0.000
+VIEW	node_339 (view)	node_339	f32	1.00	0.0079	0.000
+VIEW	node_3408 (view)	node_3408	f32	1.00	0.0080	0.000
+VIEW	node_3520 (view)	node_3520	f32	1.00	0.0083	0.000
+VIEW	node_3539 (view)	node_3539	f32	1.00	0.0081	0.000
+VIEW	node_358 (view)	node_358	f32	1.00	0.0081	0.000
+VIEW	node_3788 (view)	node_3788	f32	1.00	0.0078	0.000
+VIEW	node_3807 (view)	node_3807	f32	1.00	0.0078	0.000
+VIEW	node_3919 (view)	node_3919	f32	1.00	0.0078	0.000
+VIEW	node_3938 (view)	node_3938	f32	1.00	0.0082	0.000
+VIEW	node_4050 (view)	node_4050	f32	1.00	0.0080	0.000
+VIEW	node_4069 (view)	node_4069	f32	1.00	0.0077	0.000
+VIEW	node_42 (view)	node_42	f32	1.00	0.0084	0.000
+VIEW	node_4318 (view)	node_4318	f32	1.00	0.0081	0.000
+VIEW	node_4337 (view)	node_4337	f32	1.00	0.0081	0.000
+VIEW	node_4449 (view)	node_4449	f32	1.00	0.0082	0.000
+VIEW	node_4468 (view)	node_4468	f32	1.00	0.0082	0.000
+VIEW	node_4580 (view)	node_4580	f32	1.00	0.0080	0.000
+VIEW	node_4599 (view)	node_4599	f32	1.00	0.0079	0.000
+VIEW	node_4848 (view)	node_4848	f32	1.00	0.0078	0.000
+VIEW	node_4867 (view)	node_4867	f32	1.00	0.0080	0.000
+VIEW	node_4979 (view)	node_4979	f32	1.00	0.0076	0.000
+VIEW	node_4998 (view)	node_4998	f32	1.00	0.0079	0.000
+VIEW	node_5110 (view)	node_5110	f32	1.00	0.0082	0.000
+VIEW	node_5129 (view)	node_5129	f32	1.00	0.0080	0.000
+VIEW	node_608 (view)	node_608	f32	1.00	0.0081	0.000
+VIEW	node_627 (view)	node_627	f32	1.00	0.0078	0.000
+VIEW	node_739 (view)	node_739	f32	1.00	0.0079	0.000
+VIEW	node_758 (view)	node_758	f32	1.00	0.0081	0.000
+VIEW	node_870 (view)	node_870	f32	1.00	0.0080	0.000
+VIEW	node_889 (view)	node_889	f32	1.00	0.0080	0.000
+VIEW	q_conv	conv_output_silu	f32	30.00	0.2468	0.000
+VIEW	rs_s_copy (view)	rs_s_copy	i32	1.00	0.0086	0.000
+VIEW	v_conv_predelta	conv_output_silu	f32	30.00	0.2424	0.000
+VIEW	z	linear_attn_qkvz	f32	30.00	0.2510	0.000
+VIEW	z-0 (view)	z	f32	1.00	0.0082	0.000
+VIEW	z-1 (view)	z	f32	1.00	0.0077	0.000
+VIEW	z-10 (view)	z	f32	1.00	0.0078	0.000
+VIEW	z-12 (view)	z	f32	1.00	0.0082	0.000
+VIEW	z-13 (view)	z	f32	1.00	0.0082	0.000
+VIEW	z-14 (view)	z	f32	1.00	0.0083	0.000
+VIEW	z-16 (view)	z	f32	1.00	0.0081	0.000
+VIEW	z-17 (view)	z	f32	1.00	0.0079	0.000
+VIEW	z-18 (view)	z	f32	1.00	0.0079	0.000
+VIEW	z-2 (view)	z	f32	1.00	0.0079	0.000
+VIEW	z-20 (view)	z	f32	1.00	0.0078	0.000
+VIEW	z-21 (view)	z	f32	1.00	0.0083	0.000
+VIEW	z-22 (view)	z	f32	1.00	0.0079	0.000
+VIEW	z-24 (view)	z	f32	1.00	0.0076	0.000
+VIEW	z-25 (view)	z	f32	1.00	0.0076	0.000
+VIEW	z-26 (view)	z	f32	1.00	0.0083	0.000
+VIEW	z-28 (view)	z	f32	1.00	0.0078	0.000
+VIEW	z-29 (view)	z	f32	1.00	0.0078	0.000
+VIEW	z-30 (view)	z	f32	1.00	0.0083	0.000
+VIEW	z-32 (view)	z	f32	1.00	0.0082	0.000
+VIEW	z-33 (view)	z	f32	1.00	0.0081	0.000
+VIEW	z-34 (view)	z	f32	1.00	0.0077	0.000
+VIEW	z-36 (view)	z	f32	1.00	0.0079	0.000
+VIEW	z-37 (view)	z	f32	1.00	0.0081	0.000
+VIEW	z-38 (view)	z	f32	1.00	0.0081	0.000
+VIEW	z-4 (view)	z	f32	1.00	0.0077	0.000
+VIEW	z-5 (view)	z	f32	1.00	0.0079	0.000
+VIEW	z-6 (view)	z	f32	1.00	0.0078	0.000
+VIEW	z-8 (view)	z	f32	1.00	0.0079	0.000
+VIEW	z-9 (view)	z	f32	1.00	0.0079	0.000

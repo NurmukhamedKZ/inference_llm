@@ -1,0 +1,14 @@
+date: 2026-12-07 05:50:31 +0500
+mode: compare
+lock: waited 63 s, held by: pid 1529, since 2026-12-07 05:49:28, env GGML_BF16_NEON=3 build/stream_bench -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -p data/trace_prompts.txt --prompts 1-3 --warmup 1 -n 96 --mode observe --pin --fixed --ecores 4 --op-times results/g20-ops-20261207-045435/ops3.tsv
+binary: llama.cpp/build/bin/llama-perplexity
+llama.cpp: version: 1.1.1-dev (build 13026, commit 917435371)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1647.44M  free = 1424.56M  (encrypted)
+text: data/quality.txt, 8 chunks x 512 tokens
+Wikipedia (CC BY-SA 4.0), fetched 2026-11-06 via the MediaWiki API, plain-text extracts, in this order:
+ru-Джомолунгма: revid 155262492, first 8028 chars
+en-Mount_Everest: revid 1383585725, first 9000 chars
+ru-Твердотельный_накопитель: revid 155883871, first 7181 chars
+en-Solid-state_drive: revid 1383614185, first 9000 chars
+swap after: total = 3072.00M  used = 1647.44M  free = 1424.56M  (encrypted)

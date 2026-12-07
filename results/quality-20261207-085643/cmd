@@ -1,0 +1,1 @@
+llama.cpp/build/bin/llama-perplexity -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -f data/quality.txt -c 512 --chunks 8 -t 4 -lm mmap --no-repack -ngl 99 --cpu-moe --kl-divergence --kl-divergence-base results/quality-base-qwen4-cpu-noofl/logits.kld -ngl 0 --no-op-offload

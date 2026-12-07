@@ -1,0 +1,13 @@
+0.00.082.992 W DEPRECATED: argument '-ngl' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.314.922 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.12.929.501 I cmn          init: llama threadpool init, n_threads = 4
+0.16.870.861 I 
+0.16.870.912 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.16.871.029 I perplexity: saving all logits to results/quality-base-qwen4-cpu-noofl/logits.kld
+0.16.871.042 I perplexity: tokenizing the input ..
+0.16.877.168 I perplexity: tokenization took 6.125 ms
+0.16.877.177 I perplexity: calculating perplexity over 8 chunks, n_ctx=512, batch_size=2048, n_seq=4
+2.17.092.307 I perplexity: 120.19 seconds per pass - ETA 4.00 minutes
+[1]14.6824,[2]18.0556,[3]12.3143,[4]11.0810,[5]9.9281,[6]8.8053,[7]8.0793,[8]7.8551,
+4.31.839.669 I Final estimate: PPL = 7.8551 +/- 0.52110
+

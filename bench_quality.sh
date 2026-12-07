@@ -27,6 +27,7 @@ caffeinate -i -w $$ &
   echo "llama.cpp: $($BIN/llama-perplexity --version 2>&1 | grep -m1 version)"
   echo "power: $(pmset -g batt | head -1 | sed "s/Now drawing from //")"
   echo "swap: $(sysctl -n vm.swapusage)"
+  echo "env: $(env | grep -E '^(GGML|LLAMA)_' | tr '\n' ' ')"
   echo "text: data/quality.txt, $CHUNKS chunks x 512 tokens"
   cat data/quality.sources
 } > $DIR/meta.txt

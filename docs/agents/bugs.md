@@ -61,3 +61,11 @@
 - **Исправление:** короткие слои занимают последние позиции, остальное заполняется -1 / nan и пропускается.
 - **Класс:** допущение «у всех слоёв одинаковое число токенов».
 - **Как ловили:** падение анализа, проверка `index.tsv`.
+
+## Падение Metal при `expert_used_count=7` на батче (G20-Q10)
+
+- **Симптом:** `llama-perplexity` / prefill с `--override-kv qwen4exp.expert_used_count=int:7` падает `EXC_BAD_ACCESS` (exit 139) в `ggml_metal_op_mul_mat_id` → `ggml_metal_pipeline_max_theads_per_threadgroup`; с 6 и 5 работает; decode (CPU, батч 1) не затронут.
+- **Корень:** ядро `kernel_mul_mm_id_map0` инстанцировано для `ne20` = 1, 2, 4, 5, 6, 8, 9, 10, 16, 22 (`kernels/mul_mm.metal`), для 7 нет — `ggml_metal_library_get_pipeline_mul_mm_id_map0` отдаёт `NULL`, `ggml-metal-ops.cpp` его не проверяет. Доказательство: отчёт о падении (`~/Library/Logs/DiagnosticReports`), список инстансов, исправление одной строкой убирает падение.
+- **Исправление:** инстанс `kernel_mul_mm_id_map0<7>` в форке (коммит `65b2946cb`) и `GGML_ASSERT` на `NULL` pipeline в `ggml_metal_op_mul_mat_id`. Остальные `n_expert_used` вне списка (3, 11–15, 17–21, ≥ 23) по-прежнему не имеют ядра — с assert падают с сообщением.
+- **Класс:** «ядро шаблонизировано по константе, нужная константа не инстанцирована» → `NULL` pipeline без проверки.
+- **Как ловили:** `results/quality-20261207-061035` (exit 139), стек из `.ips`-отчёта; lldb в batch-режиме завис и держал блокировку 20 минут (не использовать для этого).

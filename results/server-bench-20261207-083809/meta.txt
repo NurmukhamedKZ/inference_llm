@@ -1,0 +1,41 @@
+date: 2026-12-07 08:38:09 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 4096 GGML_BF16_NEON=1 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 4096
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 0a74d081b 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2050.69M  free = 1021.31M  (encrypted)
+memory: System-wide memory free percentage: 73%
+prompts: gen data/trace_prompts.txt 1-3 x 256 tokens; prefill none (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 08:38:10
+  gpu util: 79%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 3072.00M  used = 2050.69M  free = 1021.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  670    10.8 1122M- cmux            
+  97991  6.1  3888K+ top             
+  36841  3.2  380M-  2.1.337         
+  0      2.4  230M   kernel_task     
+  13663  1.7  362M   2.1.337         
+  536    1.3  30M    coreaudiod      
+  45250  0.9  89M    OpenWhispr Helpe
+  4681   0.5  123M   com.docker.backe
+  system (not in the sum): kernel_task 2
+  foreign CPU: 18% of a core (cmux 11, 2.1.337 3, 2.1.337 2, coreaudiod 1, OpenWhispr Helpe 1, com.docker.backe 0)
+background after: 08:41:29
+  gpu util: 0%
+  memory: System-wide memory free percentage: 67%
+  swap: total = 3072.00M  used = 2018.69M  free = 1053.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  36841  7.9  405M+  2.1.337         
+  4015   6.8  3872K+ top             
+  0      2.4  230M   kernel_task     
+  536    1.3  30M    coreaudiod      
+  45250  0.9  89M    OpenWhispr Helpe
+  670    0.9  1122M- cmux            
+  13663  0.5  362M   2.1.337         
+  4681   0.5  123M   com.docker.backe
+  system (not in the sum): kernel_task 2
+  foreign CPU: 12% of a core (2.1.337 8, coreaudiod 1, OpenWhispr Helpe 1, cmux 1, 2.1.337 0, com.docker.backe 0)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
