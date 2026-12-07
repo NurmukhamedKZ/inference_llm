@@ -1,12 +1,13 @@
 #!/bin/zsh
 # OpenAI-compatible server for agents (pi) on Qwen4-35B-A3B uncensored Q4_K_M (B10): llama-server from the fork with our engine, under heavy.sh
 # (holds the lock while it runs - stop it before any benchmark). Usage: ./serve.sh [-o] [port=8080]
-# G18: LLAMA_EXPERT_STREAM=8 - chosen experts pread in 8 threads for a prompt batch (A1), F_RDADVISE for one
-# token (A2); LLAMA_PIN_CORE=1 - the core mlocked (C1); -ub 2048 - a prompt reads the experts once per 2048
-# tokens (A6). A11 no WILLNEED at load, G16 E-core helpers, G8 core on Metal for prompt batches.
+# G18: LLAMA_EXPERT_STREAM=4 - chosen experts pread in 4 threads for a prompt batch (A1), F_RDADVISE for one
+# token (A2); LLAMA_PIN_CORE=1 - the core mlocked (C1); -ub 4096 - a prompt reads the experts once per 4096
+# tokens (A6, A16). A16: LLAMA_EXPERT_AHEAD=1 - the next layer's experts are read while Metal computes the
+# current one. A11 no WILLNEED at load, G16 E-core helpers, G8 core on Metal for prompt batches.
 # -o: the old mode (before G18: no expert stream, no pinned core, -ub 512), for A/B.
 cd ${0:A:h}
-engine=(LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1) ub=2048
+engine=(LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1) ub=4096
 [[ ${1:-} == -o ]] && { engine=() ub=512; shift; }
 D=results/server-$(date +%Y%m%d-%H%M%S); mkdir -p $D
 print "log: $D/server.log"

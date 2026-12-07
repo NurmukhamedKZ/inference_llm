@@ -1,0 +1,41 @@
+date: 2026-12-07 08:00:37 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 4096
+lock: waited 0 s, held by: pid 34834, since 2026-12-07 07:58:53, build/stream_bench -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -p data/trace_prompts.txt --mode hybrid --pin --no-expert-prefetch --ecores 4 --bf16-neon --q1 0.9 --ppl data/quality.txt --chunks 8
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 8e34b53fd 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1980.19M  free = 1091.81M  (encrypted)
+memory: System-wide memory free percentage: 67%
+prompts: gen data/trace_prompts.txt 1-3 x 256 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 3 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 08:00:38
+  gpu util: 65%
+  memory: System-wide memory free percentage: 67%
+  swap: total = 3072.00M  used = 1980.19M  free = 1091.81M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  13663  8.8  362M-  2.1.337         
+  38167  4.3  3856K+ top             
+  36928  3.8  374M-  2.1.337         
+  0      3.6  230M-  kernel_task     
+  86181  2.9  14M+   cloudd          
+  670    2.3  1117M+ cmux            
+  35187  1.5  142M+  node            
+  536    1.4  30M    coreaudiod      
+  system (not in the sum): kernel_task 4
+  foreign CPU: 21% of a core (2.1.337 9, 2.1.337 4, cloudd 3, cmux 2, node 2, coreaudiod 1)
+background after: 08:30:44
+  gpu util: 0%
+  memory: System-wide memory free percentage: 66%
+  swap: total = 3072.00M  used = 1948.19M  free = 1123.81M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  91052  7.1  4016K+ top             
+  0      2.2  230M   kernel_task     
+  36841  2.1  349M   2.1.337         
+  36928  1.9  351M+  2.1.337         
+  670    1.4  1117M  cmux            
+  536    1.3  30M    coreaudiod      
+  45250  1.0  89M    OpenWhispr Helpe
+  73658  0.6  328M   2.1.337         
+  system (not in the sum): kernel_task 2
+  foreign CPU: 8% of a core (2.1.337 2, 2.1.337 2, cmux 1, coreaudiod 1, OpenWhispr Helpe 1, 2.1.337 1)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

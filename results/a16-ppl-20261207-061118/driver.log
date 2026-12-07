@@ -1,0 +1,8 @@
+heavy.sh: lock busy, waiting: pid 4452, since 2026-12-07 06:10:50, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --override-kv qwen4exp.expert_used_count=int:6
+heavy.sh: still waiting 30 s: pid 4452, since 2026-12-07 06:10:50, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --override-kv qwen4exp.expert_used_count=int:6
+heavy.sh: still waiting 60 s: pid 4452, since 2026-12-07 06:10:50, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --override-kv qwen4exp.expert_used_count=int:6
+heavy.sh: still waiting 90 s: pid 4452, since 2026-12-07 06:10:50, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --override-kv qwen4exp.expert_used_count=int:6
+heavy.sh: still waiting 120 s: pid 4452, since 2026-12-07 06:10:50, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --override-kv qwen4exp.expert_used_count=int:6
+heavy.sh: still waiting 150 s: pid 4452, since 2026-12-07 06:10:50, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --override-kv qwen4exp.expert_used_count=int:6
+heavy.sh: still waiting 180 s: pid 4452, since 2026-12-07 06:10:50, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --override-kv qwen4exp.expert_used_count=int:6
+heavy.sh: got the lock after 202 s

@@ -1,0 +1,42 @@
+date: 2026-12-07 07:52:01 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-1 -- LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 -v -ub 2048 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 -v -ub 4096 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 -v -b 8192 -ub 8192
+lock: waited 3554 s, held by: pid 27980, since 2026-12-07 06:52:13, zsh ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- GGML_BF16_NEON=1 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 GGML_BF16_NEON=1 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --override-kv qwen4exp.expert_used_count=int:7 GGML_BF16_NEON=1 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048 --override-kv qwen4exp.expert_used_count=int:6
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 917435371 1 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 2004.19M  free = 1067.81M  (encrypted)
+memory: System-wide memory free percentage: 66%
+prompts: gen data/trace_prompts.txt 1-1 x 16 tokens; prefill none (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 07:52:02
+  gpu util: 0%
+  memory: System-wide memory free percentage: 67%
+  swap: total = 3072.00M  used = 2004.19M  free = 1067.81M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  670    23.7 1115M+ cmux            
+  36841  9.1  358M+  2.1.337         
+  676    7.3  181M+  Finder          
+  408    5.8  173M-  loginwindow     
+  0      4.2  230M+  kernel_task     
+  32730  3.8  3872K+ top             
+  51849  2.7  255M+  opencode        
+  3658   2.1  16M+   PerfPowerService
+  system (not in the sum): kernel_task 4
+  foreign CPU: 51% of a core (cmux 24, 2.1.337 9, Finder 7, loginwindow 6, opencode 3, PerfPowerService 2)
+dirty: before: foreign CPU 51% of a core > 30% (cmux 24, 2.1.337 9, Finder 7, loginwindow 6, opencode 3, PerfPowerService 2)
+background after: 07:52:50
+  gpu util: 0%
+  memory: System-wide memory free percentage: 66%
+  swap: total = 3072.00M  used = 2004.19M  free = 1067.81M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  670    11.0 1115M+ cmux            
+  34349  6.8  3872K+ top             
+  36928  4.8  340M   2.1.337         
+  0      2.5  230M   kernel_task     
+  3658   2.4  16M+   PerfPowerService
+  36841  2.2  360M   2.1.337         
+  536    1.4  31M    coreaudiod      
+  45250  0.9  89M    OpenWhispr Helpe
+  system (not in the sum): kernel_task 2
+  foreign CPU: 23% of a core (cmux 11, 2.1.337 5, PerfPowerService 2, 2.1.337 2, coreaudiod 1, OpenWhispr Helpe 1)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

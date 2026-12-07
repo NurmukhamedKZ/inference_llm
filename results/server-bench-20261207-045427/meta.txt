@@ -1,0 +1,42 @@
+date: 2026-12-07 04:54:27 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 32 1-1 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=8 LLAMA_EXPERT_AHEAD=1 LLAMA_EXPERT_AHEAD_HINT=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048
+lock: waited 487 s, held by: pid 93900, since 2026-12-07 04:46:14, zsh g20_floor.sh results/g20-floor-20261207-044614 3 0 1 3 96
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 917435371 1 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1671.44M  free = 1400.56M  (encrypted)
+memory: System-wide memory free percentage: 67%
+prompts: gen data/trace_prompts.txt 1-1 x 32 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 04:54:28
+  gpu util: 0%
+  memory: System-wide memory free percentage: 67%
+  swap: total = 3072.00M  used = 1671.44M  free = 1400.56M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  1      24.8 27M+   launchd         
+  36841  7.1  314M+  2.1.337         
+  95993  6.9  4176K+ top             
+  0      3.2  12M    kernel_task     
+  36928  3.2  320M   2.1.337         
+  670    1.7  1114M+ cmux            
+  536    1.4  31M    coreaudiod      
+  45250  1.0  88M    OpenWhispr Helpe
+  system (not in the sum): kernel_task 3
+  foreign CPU: 39% of a core (launchd 25, 2.1.337 7, 2.1.337 3, cmux 2, coreaudiod 1, OpenWhispr Helpe 1)
+dirty: before: foreign CPU 39% of a core > 30% (launchd 25, 2.1.337 7, 2.1.337 3, cmux 2, coreaudiod 1, OpenWhispr Helpe 1)
+background after: 04:57:12
+  gpu util: 0%
+  memory: System-wide memory free percentage: 63%
+  swap: total = 3072.00M  used = 1671.44M  free = 1400.56M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  73658  7.8  329M+  2.1.337         
+  1159   6.6  4176K+ top             
+  36841  3.2  313M   2.1.337         
+  0      2.7  12M    kernel_task     
+  536    1.4  31M    coreaudiod      
+  45250  1.0  88M    OpenWhispr Helpe
+  670    0.8  1114M+ cmux            
+  552    0.6  36M    com.apple.Driver
+  system (not in the sum): kernel_task 3
+  foreign CPU: 15% of a core (2.1.337 8, 2.1.337 3, coreaudiod 1, OpenWhispr Helpe 1, cmux 1, com.apple.Driver 1)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

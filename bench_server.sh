@@ -5,7 +5,7 @@
 #        ./bench_server.sh <model .gguf> [n_gen=256] [prompts=1-3] -- "<mode>" "<mode>" ...
 #   mode: words; KEY=VALUE words are the server's environment, the rest its extra flags (after the defaults, so they win), e.g.
 #   ./bench_server.sh $M 256 1-3 -- "LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512" \
-#                                   "LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 2048"
+#                                   "LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 4096"
 #   PP= (empty): generation only. ROUNDS=N: the whole mode list N times (A B C A B C ...), a mode's rounds are one row.
 # Each run is its own server: start, one warmup prompt (the gen file's last, 16 tokens, not measured), the gen prompts,
 # then the long prompts (PP_N tokens each) through /completion (stream_bench's chat template, temperature 0, no prompt

@@ -1,0 +1,10 @@
+# results/server-bench-20261207-045427
+
+| # | mode | runs | tg tok/s | pp2048 tok/s | TTFT2048 s | wired GB | swap Δ MB | swapouts MB | tokens = run 1 | exit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048` | 1 | 8.71 | 94.8 | 22 | 5.0 | 0 | 0 | yes | 0 |
+| 2 | `LLAMA_EXPERT_STREAM=8 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048` | 1 | 9.19 | 115.7 | 18 | 5.0 | 0 | 0 | yes | 0 |
+| 3 | `LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048` | 1 | 9.00 | 117.8 | 17 | 5.0 | 0 | 0 | yes | 0 |
+| 4 | `LLAMA_EXPERT_STREAM=8 LLAMA_EXPERT_AHEAD=1 LLAMA_EXPERT_AHEAD_HINT=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048` | 1 | 9.15 | 61.7 | 33 | 5.1 | 0 | 0 | yes | 0 |
+
+**Warning: dirty background** — dirty: before: foreign CPU 39% of a core > 30% (launchd 25, 2.1.337 7, 2.1.337 3, cmux 2, coreaudiod 1, OpenWhispr Helpe 1)

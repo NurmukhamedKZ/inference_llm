@@ -1,0 +1,42 @@
+date: 2026-12-07 06:00:44 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 32 1-1 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=2 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=2 LLAMA_EXPERT_AHEAD=1 LLAMA_EXPERT_QOS=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_EXPERT_QOS=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048
+lock: waited 297 s, held by: pid 57175, since 2026-12-07 05:55:38, zsh ./bench_quality.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -ngl 0
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 917435371 1 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1647.44M  free = 1424.56M  (encrypted)
+memory: System-wide memory free percentage: 65%
+prompts: gen data/trace_prompts.txt 1-1 x 32 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 3 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 06:00:45
+  gpu util: 57%
+  memory: System-wide memory free percentage: 66%
+  swap: total = 3072.00M  used = 1647.44M  free = 1424.56M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  36841  18.9 340M-  2.1.337         
+  676    7.8  180M+  Finder          
+  86506  6.2  3888K+ top             
+  73658  5.4  329M+  2.1.337         
+  0      2.7  231M   kernel_task     
+  670    1.7  1114M  cmux            
+  36928  1.4  327M+  2.1.337         
+  536    1.4  31M    coreaudiod      
+  system (not in the sum): kernel_task 3
+  foreign CPU: 37% of a core (2.1.337 19, Finder 8, 2.1.337 5, cmux 2, 2.1.337 1, coreaudiod 1)
+dirty: before: foreign CPU 37% of a core > 30% (2.1.337 19, Finder 8, 2.1.337 5, cmux 2, 2.1.337 1, coreaudiod 1)
+background after: 06:10:35
+  gpu util: 0%
+  memory: System-wide memory free percentage: 63%
+  swap: total = 3072.00M  used = 1647.44M  free = 1424.56M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  670    13.1 1114M+ cmux            
+  4188   7.1  4048K+ top             
+  0      2.4  230M   kernel_task     
+  536    1.3  31M    coreaudiod      
+  45250  0.9  88M    OpenWhispr Helpe
+  36841  0.5  331M   2.1.337         
+  13663  0.5  359M   2.1.337         
+  4681   0.5  124M   com.docker.backe
+  system (not in the sum): kernel_task 2
+  foreign CPU: 17% of a core (cmux 13, coreaudiod 1, OpenWhispr Helpe 1, 2.1.337 0, 2.1.337 0, com.docker.backe 0)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

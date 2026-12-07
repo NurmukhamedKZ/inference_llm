@@ -1,0 +1,13 @@
+0.01.432.581 I expert stream: 40 layers x 256 experts, 8 read threads
+0.01.619.614 I cmn          init: llama threadpool init, n_threads = 4
+0.02.457.788 I expert stream: batch 2 tok: 13.1/256 experts per layer, read 0.88 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.31 s
+0.03.005.780 I 
+0.03.005.902 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.03.005.912 I perplexity: tokenizing the input ..
+0.03.017.777 I perplexity: tokenization took 11.856 ms
+0.03.017.795 I perplexity: calculating perplexity over 1 chunks, n_ctx=4096, batch_size=4096, n_seq=1
+0.45.172.206 I expert stream: batch 4096 tok: 213.9/256 experts per layer, read 15.68 GB + ahead 0.00 GB (wasted 0.00 GB), waited 6.56 s
+0.48.508.555 I perplexity: 45.49 seconds per pass - ETA 0.75 minutes
+[1]3.7965,
+0.48.776.871 I Final estimate: PPL = 3.7965 +/- 0.18856
+

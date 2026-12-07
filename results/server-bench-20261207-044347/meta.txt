@@ -1,0 +1,42 @@
+date: 2026-12-07 04:43:47 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 32 1-1 -- LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048 LLAMA_EXPERT_AHEAD=1 LLAMA_EXPERT_STREAM=8 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 2048
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 917435371 1 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1710.31M  free = 1361.69M  (encrypted)
+memory: System-wide memory free percentage: 67%
+prompts: gen data/trace_prompts.txt 1-1 x 32 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 04:43:49
+  gpu util: 0%
+  memory: System-wide memory free percentage: 67%
+  swap: total = 3072.00M  used = 1710.31M  free = 1361.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  36928  60.5 336M+  2.1.337         
+  670    15.7 1114M- cmux            
+  0      13.9 12M-   kernel_task     
+  89198  4.4  4192K+ top             
+  53010  3.7  38M+   ServiceExtension
+  456    3.5  5952K  lsd             
+  676    2.5  180M   Finder          
+  536    1.4  31M    coreaudiod      
+  system (not in the sum): kernel_task 14
+  foreign CPU: 87% of a core (2.1.337 60, cmux 16, ServiceExtension 4, lsd 4, Finder 2, coreaudiod 1)
+dirty: before: foreign CPU 87% of a core > 30% (2.1.337 60, cmux 16, ServiceExtension 4, lsd 4, Finder 2, coreaudiod 1)
+background after: 04:45:49
+  gpu util: 0%
+  memory: System-wide memory free percentage: 63%
+  swap: total = 3072.00M  used = 1710.31M  free = 1361.69M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  36841  10.1 319M+  2.1.337         
+  92756  6.1  4176K+ top             
+  13663  3.6  359M   2.1.337         
+  0      2.6  12M    kernel_task     
+  670    1.9  1114M+ cmux            
+  536    1.8  31M    coreaudiod      
+  36928  1.4  314M   2.1.337         
+  41769  1.1  23M-   signpost_reporte
+  system (not in the sum): kernel_task 3
+  foreign CPU: 20% of a core (2.1.337 10, 2.1.337 4, cmux 2, coreaudiod 2, 2.1.337 1, signpost_reporte 1)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
