@@ -7,7 +7,7 @@ run:     wait for /health, warmup with the generation file's last prompt (16 tok
          stream_bench's chat template, temperature 0, cache_prompt false, streamed (the client times the first
          token); one JSON line per prompt (the server's `timings`, ttft_s, generated token ids) to stdout.
 summary: per mode (same spec = one mode, its runs are rounds): median (min-max) of generation tok/s, prefill tok/s and
-         TTFT per long prompt; wired / swap / swapouts; whether the generated tokens equal the first run's
+         TTFT per long prompt; wired / swap / swapouts; whether the generated text equals the first run's
          (bit-exact check of a system change).
 --selftest: assert checks of the prompt file reader and the summary arithmetic.
 """
@@ -31,21 +31,22 @@ def post(port, body, timeout=7200):
     """Streamed /completion: {'ttft_s': client-side time to the first token, 'tokens', 'timings', 'stop_type'}."""
     req = urllib.request.Request(f'http://127.0.0.1:{port}/completion', json.dumps({**body, 'stream': True}).encode(),
                                  {'Content-Type': 'application/json'})
-    t0 = time.time(); ttft = None; tokens = []; last = {}
+    t0 = time.time(); ttft = None; tokens = []; text = ''; last = {}
     with urllib.request.urlopen(req, timeout=timeout) as r:
         for line in r:
             line = line.decode().strip()
             if not line.startswith('data:'): continue
             d = json.loads(line[5:])
-            if d.get('tokens') and ttft is None: ttft = time.time() - t0
+            if (d.get('tokens') or d.get('content')) and ttft is None: ttft = time.time() - t0  # bmoe-server sends no ids (B11)
             tokens += d.get('tokens', [])
+            text += d.get('content', '')
             last = d
-    return {'ttft_s': round(ttft, 3) if ttft else None, 'tokens': tokens, 'timings': last['timings'],
+    return {'ttft_s': round(ttft, 3) if ttft else None, 'tokens': tokens, 'text': text, 'timings': last['timings'],
             'stop_type': last.get('stop_type'), 't0': round(t0, 1), 't1': round(time.time(), 1)}  # unix s: line up with monitor.tsv
 
 
 def wait_health(port, pid, limit=900):
-    t0 = time.time()
+    t0 = time.time(); no_model = 0
     while time.time() - t0 < limit:
         if pid:
             try: os.kill(pid, 0)
@@ -53,6 +54,9 @@ def wait_health(port, pid, limit=900):
         try:
             with urllib.request.urlopen(f'http://127.0.0.1:{port}/health', timeout=5) as r:
                 if r.status == 200: return time.time() - t0
+        except urllib.error.HTTPError as e:  # bmoe-server stays up after a failed load and says no_model (B11)
+            no_model = no_model + 1 if b'no_model' in e.read() else 0
+            if no_model >= 10: sys.exit('server has no model: the load failed (see stderr)')
         except Exception:
             pass
         time.sleep(1)
@@ -82,7 +86,13 @@ def metrics(rows):
     pp = {r['prompt']: (r['timings']['prompt_n'], r['timings']['prompt_n'] / r['timings']['prompt_ms'] * 1e3, r['ttft_s'])
           for r in m if r['job'] == 'pp'}
     return {'tg_n': gn, 'tg_tps': gn / (gms / 1e3) if gms else 0, 'pp': pp,
-            'tokens': [r['tokens'] for r in m if r['job'] == 'gen']}
+            'tokens': [r['tokens'] for r in m if r['job'] == 'gen'], 'text': [r.get('text') for r in m if r['job'] == 'gen']}
+
+
+def same_output(a, b):
+    """Token ids when both runs have them (the strict check), else the text: bmoe-server sends no ids (B11)."""
+    key = 'tokens' if all(a['tokens']) and all(b['tokens']) else 'text'
+    return a[key] == b[key]
 
 
 def monitor(path):
@@ -122,7 +132,7 @@ def summary(d):
     cols = ['#', 'mode', 'runs', 'tg tok/s'] + [c for _, n in lens for c in (f'pp{n} tok/s', f'TTFT{n} s')] \
            + ['wired GB', 'swap Δ MB', 'swapouts MB', 'tokens = run 1', 'exit']
     print('| ' + ' | '.join(cols) + ' |\n|' + '---|' * len(cols))
-    ref = next((data[r][0]['tokens'] for r in runs if data[r][0]['tokens']), [])  # the first run that generated
+    ref = next((data[r][0] for r in runs if data[r][0]['tokens']), None)  # the first run that generated
     for gi, (spec, ids) in enumerate(groups.items(), 1):
         ms = [data[r][0] for r in ids]
         row = [str(gi), f'`{spec}`', str(len(ids)), med([m['tg_tps'] for m in ms if m['tg_n']], '{:.2f}')]
@@ -131,7 +141,7 @@ def summary(d):
         so = [swapouts(d, r) for r in ids]
         ex = [open(f'{d}/{r}.exit').read().strip() if os.path.exists(f'{d}/{r}.exit') else '?' for r in ids]
         row += [f"{max(data[r][1]['wired_max'] for r in ids):.1f}", med([data[r][1]['swap_delta_mb'] for r in ids], '{:.0f}'),
-                med(so, '{:.0f}'), 'yes' if all(data[r][0]['tokens'] == ref for r in ids) else 'NO',
+                med(so, '{:.0f}'), 'yes' if ref and all(same_output(data[r][0], ref) for r in ids) else 'NO',
                 ','.join(sorted(set(ex)))]
         print('| ' + ' | '.join(row) + ' |')
     meta = open(f'{d}/meta.txt').read()
@@ -152,6 +162,10 @@ def selftest():
     m = metrics(rows)
     assert m['tg_n'] == 40 and m['tg_tps'] == 4 and m['tokens'] == [[1], [2]]  # warmup, prefill rows not in tg
     assert m['pp'] == {0: (2000, 50.0, 41.0), 1: (8000, 80.0, 101.0)}
+    ids_run = metrics([{**rows[2], 'text': 'hi'}])
+    assert same_output(ids_run, metrics([{**rows[2], 'text': 'other'}]))  # both have ids: ids decide
+    assert same_output(ids_run, metrics([{**rows[2], 'text': 'hi', 'tokens': []}]))  # no ids: the text decides
+    assert not same_output(ids_run, metrics([{**rows[2], 'text': 'other', 'tokens': []}]))
     assert med([4, 5, 6], '{:.1f}') == '5.0 (4.0-6.0)' and med([7], '{:.0f}') == '7' and med([None], '{}') == '-'
     # summary end to end on a fake directory: two rounds of one mode
     with tempfile.TemporaryDirectory() as d:

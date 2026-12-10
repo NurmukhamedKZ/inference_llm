@@ -6,6 +6,8 @@
 #   mode: words; KEY=VALUE words are the server's environment, the rest its extra flags (after the defaults, so they win), e.g.
 #   ./bench_server.sh $M 256 1-3 -- "LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 512" \
 #                                   "LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 4096"
+#   BMOE=<bmoe-server> (B11): that mode runs BigMoeOnEdge's server instead - only -m, -c, --host, --port from here,
+#   the mode's other words are its flags; e.g. "BMOE=research/repos/bigmoeonedge/src/build/bin/bmoe-server --auto --data-dir <dir>"
 #   PP= (empty): generation only. ROUNDS=N: the whole mode list N times (A B C A B C ...), a mode's rounds are one row.
 # Each run is its own server: start, one warmup prompt (the gen file's last, 16 tokens, not measured), the gen prompts,
 # then the long prompts (PP_N tokens each) through /completion (stream_bench's chat template, temperature 0, no prompt
@@ -51,7 +53,7 @@ monitor() {  # as bench_stream.sh, rss of llama-server; $1 = run id, $2 = server
     local free=$(memory_pressure | awk '/free percentage/ {sub("%", "", $NF); print $NF}')
     local wired=$(vm_stat | awk '/wired down/ {sub("\\.", "", $NF); printf "%.2f", $NF * 16384 / 1e9}')
     local gpu=$(ioreg -r -d 1 -w 0 -c IOAccelerator | grep -o '"Device Utilization %"=[0-9]*' | head -1 | cut -d= -f2)
-    local rss=$(ps -o rss= -p $(pgrep -nx llama-server || echo 0) 2>/dev/null | awk '{printf "%.2f", $1 / 1e6}')
+    local rss=$(ps -o rss= -p $2 2>/dev/null | awk '{printf "%.2f", $1 / 1e6}')
     print "$(date +%s)\t$mbs\t$swap\t$free\t$wired\t${gpu:-nan}\t${rss:-nan}"
   done
 }
@@ -63,10 +65,13 @@ i=0
 for round in {1..$ROUNDS}; do
 for spec in "$@"; do
   i=$((i + 1))
-  envs=() flags=()
-  for w in ${=spec}; do [[ $w == [A-Z_]*=* ]] && envs+=($w) || flags+=($w); done
+  envs=() flags=() bmoe=
+  for w in ${=spec}; do
+    if [[ $w == BMOE=* ]]; then bmoe=${w#BMOE=}; elif [[ $w == [A-Z_]*=* ]]; then envs+=($w); else flags+=($w); fi
+  done
   cmd=($BIN -m $MODEL -lm mmap --no-repack -ngl 0 -t 4 -c 32768 -np 1 -b 4096 --jinja --reasoning-budget 0
        --host 127.0.0.1 --port $PORT $flags)  # -c always (M1: the default is 304k and swaps)
+  [[ -n $bmoe ]] && cmd=($bmoe -m $MODEL -c 32768 --host 127.0.0.1 --port $PORT $flags)
   print -r -- "$spec" > $DIR/$i.spec
   print -r -- "${envs[*]} ${cmd[*]}" > $DIR/$i.cmd
   print "unix\tdisk_MBps\tswap_used_MB\tmem_free_pct\twired_GB\tgpu_util_pct\trss_GB" > $DIR/$i.monitor.tsv

@@ -1,0 +1,1 @@
+BMOE=research/repos/bigmoeonedge/src/build/bin/bmoe-server --no-auto --data-dir research/repos/bigmoeonedge -t 8 --dense-weights pinned --dense-mapped token_embd.weight;per_layer_token_embd.weight --ubatch 512 --moe-stream --cache-mb 4400 -ctk f16 -ctv f16

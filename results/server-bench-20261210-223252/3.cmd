@@ -1,0 +1,1 @@
+ research/repos/bigmoeonedge/src/build/bin/bmoe-server -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -c 32768 --host 127.0.0.1 --port 8091 --no-auto --data-dir research/repos/bigmoeonedge -t 8 --dense-weights pinned --dense-mapped token_embd.weight;per_layer_token_embd.weight --ubatch 512 -ctk f16 -ctv f16

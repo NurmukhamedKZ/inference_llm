@@ -1,0 +1,1 @@
+research/repos/bigmoeonedge/src/build/bin/bmoe-cli -m models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --routing-dir  -t 8 --moe-stream --cache-mb 4400 --dense-weights pinned --dense-mapped token_embd.weight;per_layer_token_embd.weight -c 528 --ubatch 512 --ppl-list research/repos/bigmoeonedge/ppl/list.txt --ppl-skip 256 --prefill-device MTL0

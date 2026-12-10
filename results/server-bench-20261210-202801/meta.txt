@@ -1,0 +1,25 @@
+date: 2026-12-10 20:28:01 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 48 1-1 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 4096 BMOE=research/repos/bigmoeonedge/src/build/bin/bmoe-server --auto --data-dir research/repos/bigmoeonedge BMOE=research/repos/bigmoeonedge/src/build/bin/bmoe-server --auto --data-dir research/repos/bigmoeonedge --device-cache-mb 3276
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 37d6a83d7 0 local changes)
+power: 'AC Power'
+swap: total = 3072.00M  used = 1811.81M  free = 1260.19M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: gen data/trace_prompts.txt 1-1 x 48 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 20:28:02
+  gpu util: 46%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 3072.00M  used = 1811.81M  free = 1260.19M  (encrypted)
+  
+  system (not in the sum): below the top 8
+  foreign CPU: 0% of a core
+background after: 20:30:39
+  gpu util: 56%
+  memory: System-wide memory free percentage: 67%
+  swap: total = 3072.00M  used = 1811.81M  free = 1260.19M  (encrypted)
+  
+  system (not in the sum): below the top 8
+  foreign CPU: 0% of a core
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

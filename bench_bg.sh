@@ -8,7 +8,9 @@
 # turn it into a warning. The `after` sample is only recorded.
 # ponytail: sums only the top 8; the tail below them is ~1% each.
 background() {
-  local top=$(top -l 2 -o cpu -n 8 -stats pid,cpu,mem,command | awk '/^PID/ {n++} n == 2')
+  local -x LC_ALL=C  # BSD awk dies on non-ASCII process names and the sample comes out empty (B11)
+  # iconv -c: top cuts long names mid-character, and the summary scripts read meta.txt as UTF-8
+  local top=$(top -l 2 -o cpu -n 8 -stats pid,cpu,mem,command | iconv -c -f UTF-8 -t UTF-8 | awk '/^PID/ {n++} n == 2')
   echo "background $1: $(date '+%T')"
   echo "  gpu util: $(ioreg -r -d 1 -w 0 -c IOAccelerator | grep -o '"Device Utilization %"=[0-9]*' | head -1 | cut -d= -f2)%"
   echo "  memory: $(memory_pressure | tail -1)"
