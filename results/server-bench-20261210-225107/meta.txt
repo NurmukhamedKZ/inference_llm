@@ -1,0 +1,42 @@
+date: 2026-12-10 22:51:07 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-1 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 1024
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 37d6a83d7 3 local changes)
+power: 'AC Power'
+swap: total = 6144.00M  used = 5225.81M  free = 918.19M  (encrypted)
+memory: System-wide memory free percentage: 78%
+prompts: gen data/trace_prompts.txt 1-1 x 16 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 2 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 22:51:09
+  gpu util: 34%
+  memory: System-wide memory free percentage: 78%
+  swap: total = 6144.00M  used = 5225.81M  free = 918.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  728    58.3 567M-  cmux            
+  56237  25.4 16M+   spotlightknowled
+  414    12.4 748M   WindowServer    
+  558    11.4 30M    coreaudiod      
+  80857  10.3 121M-  2.1.341         
+  86860  8.3  5808K+ top             
+  0      7.4  249M-  kernel_task     
+  6852   6.6  16M    NeptuneOneWallpa
+  system (not in the sum): WindowServer 12, kernel_task 7
+  foreign CPU: 112% of a core (cmux 58, spotlightknowled 25, coreaudiod 11, 2.1.341 10, NeptuneOneWallpa 7)
+dirty: before: foreign CPU 112% of a core > 30% (cmux 58, spotlightknowled 25, coreaudiod 11, 2.1.341 10, NeptuneOneWallpa 7)
+background after: 23:01:00
+  gpu util: 13%
+  memory: System-wide memory free percentage: 66%
+  swap: total = 6144.00M  used = 4977.81M  free = 1166.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  56237  27.9 16M-   spotlightknowled
+  728    22.1 567M   cmux            
+  746    21.7 42M-   corespotlightd  
+  414    12.4 748M   WindowServer    
+  558    9.3  30M    coreaudiod      
+  3515   8.1  5824K+ top             
+  0      7.2  249M   kernel_task     
+  419    6.5  128M+  loginwindow     
+  system (not in the sum): WindowServer 12, kernel_task 7
+  foreign CPU: 88% of a core (spotlightknowled 28, cmux 22, corespotlightd 22, coreaudiod 9, loginwindow 6)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

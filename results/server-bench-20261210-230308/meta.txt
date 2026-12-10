@@ -1,0 +1,42 @@
+date: 2026-12-10 23:03:08 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 4096 BMOE=research/repos/bigmoeonedge/src/build/bin/bmoe-server --no-auto --data-dir research/repos/bigmoeonedge -t 8 --dense-weights pinned --dense-mapped token_embd.weight;per_layer_token_embd.weight --ubatch 1024 --moe-stream --cache-mb 4400 -ctk f16 -ctv f16 GGML_BF16_NEON=1 BMOE=research/repos/bigmoeonedge/src/build-g9/bin/bmoe-server --no-auto --data-dir research/repos/bigmoeonedge -t 8 --dense-weights pinned --dense-mapped token_embd.weight;per_layer_token_embd.weight --ubatch 1024 --moe-stream --cache-mb 4400 -ctk f16 -ctv f16
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 37d6a83d7 3 local changes)
+power: 'AC Power'
+swap: total = 6144.00M  used = 4945.81M  free = 1198.19M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: gen data/trace_prompts.txt 1-3 x 256 tokens; prefill none (8 tokens each); 1 warmup prompt per run; 3 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 23:03:09
+  gpu util: 13%
+  memory: System-wide memory free percentage: 74%
+  swap: total = 6144.00M  used = 4945.81M  free = 1198.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  414    11.8 748M+  WindowServer    
+  558    11.2 30M    coreaudiod      
+  8061   8.5  5840K+ top             
+  728    8.5  567M-  cmux            
+  0      7.3  249M-  kernel_task     
+  1591   6.8  672M+  plugin-container
+  6852   6.6  16M    NeptuneOneWallpa
+  7173   4.4  368M   Яндекс М
+  system (not in the sum): WindowServer 12, kernel_task 7
+  foreign CPU: 38% of a core (coreaudiod 11, cmux 8, plugin-container 7, NeptuneOneWallpa 7, Яндекс М 4)
+dirty: before: foreign CPU 38% of a core > 30% (coreaudiod 11, cmux 8, plugin-container 7, NeptuneOneWallpa 7, Яндекс М 4)
+background after: 23:19:26
+  gpu util: 13%
+  memory: System-wide memory free percentage: 69%
+  swap: total = 6144.00M  used = 4897.81M  free = 1246.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  414    10.9 748M   WindowServer    
+  558    10.5 30M    coreaudiod      
+  34485  8.2  5824K+ top             
+  0      6.2  249M   kernel_task     
+  6852   5.7  16M-   NeptuneOneWallpa
+  7173   4.2  368M   Яндекс М
+  39334  3.1  229M+  VTDecoderXPCServ
+  85026  2.0  20M    Wispr Flow      
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 26% of a core (coreaudiod 10, NeptuneOneWallpa 6, Яндекс М 4, VTDecoderXPCServ 3, Wispr Flow 2)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

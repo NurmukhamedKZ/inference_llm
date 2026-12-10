@@ -1,0 +1,1 @@
+GGML_BF16_NEON=1 BMOE=research/repos/bigmoeonedge/src/build-g9/bin/bmoe-server --no-auto --data-dir research/repos/bigmoeonedge -t 8 --dense-weights pinned --dense-mapped token_embd.weight;per_layer_token_embd.weight --ubatch 1024 --moe-stream --cache-mb 4400 -ctk f16 -ctv f16

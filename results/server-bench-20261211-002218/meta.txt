@@ -1,0 +1,41 @@
+date: 2026-12-11 00:22:19 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-3 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=1 -ub 4096
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 296faaafe 1 local changes)
+power: 'AC Power'
+swap: total = 4096.00M  used = 3743.12M  free = 352.88M  (encrypted)
+memory: System-wide memory free percentage: 76%
+prompts: gen data/trace_prompts.txt 1-3 x 16 tokens; prefill data/b12_short_after_long.txt (8 tokens each); 1 warmup prompt per run; 3 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 00:22:20
+  gpu util: 74%
+  memory: System-wide memory free percentage: 79%
+  swap: total = 4096.00M  used = 3743.12M  free = 352.88M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  414    12.5 662M-  WindowServer    
+  0      8.8  247M-  kernel_task     
+  728    7.9  627M-  cmux            
+  15346  7.3  5760K+ top             
+  7173   7.1  393M   Яндекс М
+  50793  6.2  377M+  plugin-container
+  80857  3.4  192M   2.1.341         
+  558    3.2  31M    coreaudiod      
+  system (not in the sum): WindowServer 12, kernel_task 9
+  foreign CPU: 28% of a core (cmux 8, Яндекс М 7, plugin-container 6, 2.1.341 3, coreaudiod 3)
+background after: 00:39:05
+  gpu util: 0%
+  memory: System-wide memory free percentage: 68%
+  swap: total = 5120.00M  used = 3740.06M  free = 1379.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  414    12.0 575M   WindowServer    
+  938    9.7  541M+  firefox         
+  1591   9.3  671M+  plugin-container
+  0      8.9  248M   kernel_task     
+  949    8.2  593M-  Firefox GPU Help
+  42444  7.6  4768K+ top             
+  7173   6.5  405M+  Яндекс М
+  50793  6.3  361M+  plugin-container
+  system (not in the sum): WindowServer 12, kernel_task 9
+  foreign CPU: 40% of a core (firefox 10, plugin-container 9, Firefox GPU Help 8, Яндекс М 6, plugin-container 6)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

@@ -1,0 +1,41 @@
+date: 2026-12-10 23:19:57 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-1 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=1 -ub 1024
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 6b6256a24 4 local changes)
+power: 'AC Power'
+swap: total = 6144.00M  used = 4897.81M  free = 1246.19M  (encrypted)
+memory: System-wide memory free percentage: 72%
+prompts: gen data/trace_prompts.txt 1-1 x 16 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 23:19:58
+  gpu util: 13%
+  memory: System-wide memory free percentage: 72%
+  swap: total = 6144.00M  used = 4897.81M  free = 1246.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  414    11.1 748M   WindowServer    
+  558    10.6 30M    coreaudiod      
+  35643  8.4  5824K+ top             
+  6852   6.6  16M    NeptuneOneWallpa
+  0      6.3  249M   kernel_task     
+  7173   4.2  368M   Яндекс М
+  39334  3.2  230M   VTDecoderXPCServ
+  728    2.7  569M   cmux            
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 27% of a core (coreaudiod 11, NeptuneOneWallpa 7, Яндекс М 4, VTDecoderXPCServ 3, cmux 3)
+background after: 23:21:50
+  gpu util: 13%
+  memory: System-wide memory free percentage: 68%
+  swap: total = 6144.00M  used = 4873.81M  free = 1270.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  746    42.9 41M-   corespotlightd  
+  983    12.9 815M+  Obsidian Helper 
+  414    10.5 748M   WindowServer    
+  558    9.3  30M    coreaudiod      
+  38546  8.1  5824K+ top             
+  0      7.0  249M-  kernel_task     
+  6852   5.7  17M    NeptuneOneWallpa
+  7173   3.9  368M   Яндекс М
+  system (not in the sum): WindowServer 10, kernel_task 7
+  foreign CPU: 75% of a core (corespotlightd 43, Obsidian Helper 13, coreaudiod 9, NeptuneOneWallpa 6, Яндекс М 4)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

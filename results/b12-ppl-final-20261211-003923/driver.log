@@ -1,0 +1,4 @@
+off-512: exit 0 0.57.762.478 I Final estimate: PPL = 10.9289 +/- 1.15136 swapouts 0 MB
+slots-512: exit 0 0.49.721.813 I Final estimate: PPL = 10.9289 +/- 1.15136 swapouts 0 MB
+off-4096: exit 0 0.55.562.808 I Final estimate: PPL = 3.7965 +/- 0.18856 swapouts 385 MB
+slots-4096: exit 0 0.53.637.959 I Final estimate: PPL = 3.7965 +/- 0.18856 swapouts 560 MB

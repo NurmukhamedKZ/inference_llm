@@ -1,0 +1,22 @@
+0.01.529.807 I expert slots: 2 x 498 MiB in Metal for prompt batches
+0.01.529.810 I expert stream: 40 layers x 256 experts, 4 read threads
+0.01.563.970 I cmn          init: llama threadpool init, n_threads = 4
+0.02.041.885 I expert stream: batch 2 tok: 13.1/256 experts per layer, read 0.97 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.31 s
+0.02.041.888 I b12: tok 2 wall 0.470 ssd_wait 0.307 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 0.000
+0.02.060.450 I 
+0.02.060.487 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.02.060.509 I perplexity: tokenizing the input ..
+0.02.066.287 I perplexity: tokenization took 5.776 ms
+0.02.066.292 I perplexity: calculating perplexity over 4 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.11.331.754 I expert stream: batch 512 tok: 156.3/256 experts per layer, read 0.39 GB + ahead 18.46 GB (wasted 0.00 GB), waited 1.10 s
+0.11.331.757 I b12: tok 512 wall 8.955 ssd_wait 1.099 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 3.019
+0.12.468.585 I perplexity: 10.40 seconds per pass - ETA 0.68 minutes
+[1]14.5085,0.23.361.807 I expert stream: batch 512 tok: 150.3/256 experts per layer, read 0.68 GB + ahead 16.44 GB (wasted 0.00 GB), waited 0.24 s
+0.23.361.810 I b12: tok 512 wall 10.500 ssd_wait 0.243 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 3.380
+[2]17.9983,0.35.598.403 I expert stream: batch 512 tok: 149.0/256 experts per layer, read 0.74 GB + ahead 16.53 GB (wasted 0.00 GB), waited 0.22 s
+0.35.598.406 I b12: tok 512 wall 10.850 ssd_wait 0.224 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 3.473
+[3]12.0990,0.47.808.149 I expert stream: batch 512 tok: 153.2/256 experts per layer, read 0.84 GB + ahead 16.34 GB (wasted 0.00 GB), waited 0.29 s
+0.47.808.152 I b12: tok 512 wall 10.652 ssd_wait 0.293 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 3.126
+[4]10.9289,
+0.48.934.266 I Final estimate: PPL = 10.9289 +/- 1.15136
+

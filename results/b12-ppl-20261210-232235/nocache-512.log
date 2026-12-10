@@ -1,0 +1,36 @@
+0.01.319.032 I expert slots: 2 x 498 MiB in Metal for prompt batches, F_NOCACHE
+0.01.319.035 I expert stream: 40 layers x 256 experts, 4 read threads
+0.01.373.346 I cmn          init: llama threadpool init, n_threads = 4
+0.01.995.928 I expert stream: batch 2 tok: 13.1/256 experts per layer, read 0.84 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.27 s
+0.01.995.931 I b12: tok 2 wall 0.608 ssd_wait 0.267 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 0.000
+0.02.015.630 I 
+0.02.015.659 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.02.015.665 I perplexity: tokenizing the input ..
+0.02.020.538 I perplexity: tokenization took 4.87 ms
+0.02.020.541 I perplexity: calculating perplexity over 4 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.09.705.066 I expert stream: batch 512 tok: 156.3/256 experts per layer, read 0.39 GB + ahead 18.46 GB (wasted 0.00 GB), waited 0.91 s
+0.09.705.070 I b12: tok 512 wall 7.412 ssd_wait 0.907 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 2.800
+0.10.087.821 I perplexity: 8.07 seconds per pass - ETA 0.53 minutes
+[1]14.5085,0.16.183.602 I expert stream: batch 512 tok: 150.3/256 experts per layer, read 0.68 GB + ahead 16.44 GB (wasted 0.00 GB), waited 0.98 s
+0.16.183.607 I b12: tok 512 wall 5.845 ssd_wait 0.984 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 2.716
+[2]17.9983,0.22.473.390 I expert stream: batch 512 tok: 149.0/256 experts per layer, read 0.74 GB + ahead 16.53 GB (wasted 0.00 GB), waited 1.11 s
+0.22.473.395 I b12: tok 512 wall 5.726 ssd_wait 1.108 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 2.559
+[3]12.0990,0.28.708.703 I expert stream: batch 512 tok: 153.2/256 experts per layer, read 0.84 GB + ahead 16.34 GB (wasted 0.00 GB), waited 0.97 s
+0.28.708.709 I b12: tok 512 wall 5.628 ssd_wait 0.970 up_cpu 0.000 up_gpu 0.000 up_gb 0.00 copy 0.000 copy_gb 0.00 gpu 2.579
+[4]10.9289,
+0.29.070.814 I Final estimate: PPL = 10.9289 +/- 1.15136
+
+/Users/nurma/vscode_projects/inference_llm/.claude/worktrees/task-B12-prefill-slots/llama.cpp/ggml/src/ggml-metal/ggml-metal-device.m:1045: GGML_ASSERT([rsets->data count] == 0) failed
+WARNING: Using native backtrace. Set GGML_BACKTRACE_LLDB for more info.
+WARNING: GGML_BACKTRACE_LLDB may cause native MacOS Terminal.app to crash.
+See: https://github.com/ggml-org/llama.cpp/pull/17869
+0   libggml-base.1.2.0.dylib            0x000000010461d3d0 ggml_print_backtrace + 276
+1   libggml-base.1.2.0.dylib            0x0000000104694a8c ggml_abort + 156
+2   libggml-metal.1.2.0.dylib           0x0000000105bcaf08 ggml_metal_device_id_token + 0
+3   libggml-metal.1.2.0.dylib           0x0000000105bcbad4 ggml_metal_device_free + 40
+4   libggml-metal.1.2.0.dylib           0x0000000105bced74 _ZNSt3__16vectorINS_10unique_ptrI17ggml_metal_device25ggml_metal_device_deleterEENS_9allocatorIS4_EEED1B9nqe220106Ev + 72
+5   libsystem_c.dylib                   0x0000000189ea9bb0 __cxa_finalize_ranges + 436
+6   libsystem_c.dylib                   0x0000000189ea999c exit + 44
+7   libdyld.dylib                       0x0000000189bd2d34 _ZNK5dyld416LibSystemHelpers6getenvEPKc + 0
+8   dyld                                0x0000000189c2445c dyld-internal + 320
+9   dyld                                0x0000000189c23eb0 start + 6736

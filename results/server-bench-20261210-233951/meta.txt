@@ -1,0 +1,42 @@
+date: 2026-12-10 23:39:51 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 256 1-3 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_SLOTS=1 -ub 4096 BMOE=research/repos/bigmoeonedge/src/build/bin/bmoe-server --no-auto --data-dir research/repos/bigmoeonedge -t 8 --dense-weights pinned --dense-mapped token_embd.weight;per_layer_token_embd.weight --moe-stream --cache-mb 4400 --prefill-device MTL0 --prefill-best-effort --prefill-slots-on-demand --ubatch 1024 -ctk f16 -ctv f16
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 296faaafe 0 local changes)
+power: 'AC Power'
+swap: total = 6144.00M  used = 4978.25M  free = 1165.75M  (encrypted)
+memory: System-wide memory free percentage: 74%
+prompts: gen data/trace_prompts.txt 1-3 x 256 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 3 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 23:39:53
+  gpu util: 74%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 6144.00M  used = 4978.25M  free = 1165.75M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  414    31.2 740M+  WindowServer    
+  558    13.3 37M    coreaudiod      
+  1591   12.6 684M+  plugin-container
+  949    12.2 686M-  Firefox GPU Help
+  0      10.1 249M   kernel_task     
+  938    8.4  537M   firefox         
+  1256   8.2  34M-   corespeechd     
+  59665  8.0  5840K+ top             
+  system (not in the sum): WindowServer 31, kernel_task 10
+  foreign CPU: 55% of a core (coreaudiod 13, plugin-container 13, Firefox GPU Help 12, firefox 8, corespeechd 8)
+dirty: before: foreign CPU 55% of a core > 30% (coreaudiod 13, plugin-container 13, Firefox GPU Help 12, firefox 8, corespeechd 8)
+background after: 00:11:26
+  gpu util: 0%
+  memory: System-wide memory free percentage: 73%
+  swap: total = 4096.00M  used = 3333.06M  free = 762.94M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  11143  7.3  4896K+ top             
+  7173   7.1  396M+  Яндекс М
+  0      4.0  247M   kernel_task     
+  558    3.1  31M    coreaudiod      
+  84336  2.8  186M+  2.1.341         
+  15544  2.2  180M   2.1.341         
+  85026  1.9  23M    Wispr Flow      
+  938    1.8  537M+  firefox         
+  system (not in the sum): kernel_task 4
+  foreign CPU: 19% of a core (Яндекс М 7, coreaudiod 3, 2.1.341 3, 2.1.341 2, Wispr Flow 2, firefox 2)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 

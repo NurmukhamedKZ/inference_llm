@@ -1,0 +1,148 @@
+0.00.096.095 I srv  llama_server: initializing ...
+0.00.096.101 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.097.360 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.098.920 I srv    load_model: loading model 'models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf'
+0.00.846.422 I expert stream: core pinned, 2.13 GB
+0.00.846.499 I expert stream: 40 layers x 256 experts, 4 read threads
+0.01.177.146 I cmn          init: llama threadpool init, n_threads = 4
+0.01.579.328 I expert stream: batch 2 tok: 13.0/256 experts per layer, read 0.79 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.27 s
+0.01.976.432 I expert stream: batch 2 tok: 12.5/256 experts per layer, read 0.42 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.17 s
+0.02.001.119 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.02.003.715 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.02.003.727 I srv  server_run_i: model loaded
+0.02.003.791 I srv  server_on_li: listening on http://127.0.0.1:8091
+0.02.235.750 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.235.783 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.377.610 I expert stream: batch 27 tok: 72.6/256 experts per layer, read 4.33 GB + ahead 0.00 GB (wasted 0.00 GB), waited 2.35 s
+0.05.396.149 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     27, progress = 0.87, t =   3.16 s / 8.54 tokens per second
+0.05.902.748 I expert stream: batch 4 tok: 20.0/256 experts per layer, read 0.66 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.33 s
+0.08.366.039 I slot print_timing: id  0 | task 0 | prompt eval time =    3683.63 ms /    31 tokens (  118.83 ms per token,     8.42 tokens per second)
+0.08.366.042 I slot print_timing: id  0 | task 0 |        eval time =    2446.54 ms /    16 tokens (  163.10 ms per token,     6.13 tokens per second)
+0.08.366.042 I slot print_timing: id  0 | task 0 |       total time =    6130.17 ms /    47 tokens
+0.08.366.042 I slot print_timing: id  0 | task 0 |    graphs reused =         15
+0.08.366.044 I slot print_timing: id  0 | task 0 |   graph reallocs =          2    /     0        (same size) / (changed size)
+0.08.366.118 I slot      release: id  0 | task 0 | stop processing: n_tokens = 46, truncated = 0
+0.08.367.820 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 46, t_last = 136004416441
+0.08.374.554 I slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+0.12.800.671 I expert stream: batch 33 tok: 73.8/256 experts per layer, read 4.61 GB + ahead 0.00 GB (wasted 0.00 GB), waited 1.94 s
+0.12.870.637 I slot print_timing: id  0 | task 18 | prompt processing, n_tokens =     33, progress = 0.89, t =   4.50 s / 7.34 tokens per second
+0.13.365.379 I expert stream: batch 4 tok: 18.9/256 experts per layer, read 0.66 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.31 s
+0.16.377.107 I slot print_timing: id  0 | task 18 | prompt eval time =    5004.32 ms /    37 tokens (  135.25 ms per token,     7.39 tokens per second)
+0.16.377.121 I slot print_timing: id  0 | task 18 |        eval time =    2998.19 ms /    16 tokens (  199.88 ms per token,     5.00 tokens per second)
+0.16.377.122 I slot print_timing: id  0 | task 18 |       total time =    8002.51 ms /    53 tokens
+0.16.377.123 I slot print_timing: id  0 | task 18 |    graphs reused =         29
+0.16.377.126 I slot print_timing: id  0 | task 18 |   graph reallocs =          2    /     0        (same size) / (changed size)
+0.16.377.222 I slot      release: id  0 | task 18 | stop processing: n_tokens = 52, truncated = 0
+0.16.379.624 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 52, t_last = 136012427545
+0.16.384.841 I slot launch_slot_: id  0 | task 36 | processing task, is_child = 0
+0.21.079.692 I expert stream: batch 36 tok: 75.8/256 experts per layer, read 5.02 GB + ahead 0.00 GB (wasted 0.00 GB), waited 2.08 s
+0.21.141.981 I slot print_timing: id  0 | task 36 | prompt processing, n_tokens =     36, progress = 0.90, t =   4.76 s / 7.57 tokens per second
+0.21.586.993 I expert stream: batch 4 tok: 14.9/256 experts per layer, read 0.54 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.26 s
+0.23.610.229 I slot print_timing: id  0 | task 36 | prompt eval time =    5216.21 ms /    40 tokens (  130.41 ms per token,     7.67 tokens per second)
+0.23.610.232 I slot print_timing: id  0 | task 36 |        eval time =    2009.11 ms /    16 tokens (  133.94 ms per token,     7.47 tokens per second)
+0.23.610.233 I slot print_timing: id  0 | task 36 |       total time =    7225.32 ms /    56 tokens
+0.23.610.234 I slot print_timing: id  0 | task 36 |    graphs reused =         43
+0.23.610.236 I slot print_timing: id  0 | task 36 |   graph reallocs =          2    /     0        (same size) / (changed size)
+0.23.610.395 I slot      release: id  0 | task 36 | stop processing: n_tokens = 55, truncated = 0
+0.23.612.638 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 55, t_last = 136019660718
+0.23.618.807 I slot launch_slot_: id  0 | task 54 | processing task, is_child = 0
+0.29.134.371 I expert stream: batch 62 tok: 89.8/256 experts per layer, read 5.87 GB + ahead 0.48 GB (wasted 0.36 GB), waited 2.52 s
+0.29.216.609 I slot print_timing: id  0 | task 54 | prompt processing, n_tokens =     62, progress = 0.94, t =   5.60 s / 11.08 tokens per second
+0.29.693.815 I expert stream: batch 4 tok: 15.9/256 experts per layer, read 0.68 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.29 s
+0.31.275.859 I slot print_timing: id  0 | task 54 | prompt eval time =    6089.18 ms /    66 tokens (   92.26 ms per token,    10.84 tokens per second)
+0.31.275.861 I slot print_timing: id  0 | task 54 |        eval time =    1567.82 ms /    16 tokens (  104.52 ms per token,     9.57 tokens per second)
+0.31.275.862 I slot print_timing: id  0 | task 54 |       total time =    7657.00 ms /    82 tokens
+0.31.275.862 I slot print_timing: id  0 | task 54 |    graphs reused =         57
+0.31.275.863 I slot print_timing: id  0 | task 54 |   graph reallocs =          2    /     0        (same size) / (changed size)
+0.31.275.938 I slot      release: id  0 | task 54 | stop processing: n_tokens = 81, truncated = 0
+0.31.284.758 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 81, t_last = 136027326261
+0.31.291.957 I slot launch_slot_: id  0 | task 72 | processing task, is_child = 0
+0.48.765.127 I expert stream: batch 2044 tok: 213.5/256 experts per layer, read 0.33 GB + ahead 17.94 GB (wasted 3.05 GB), waited 0.13 s
+0.49.042.574 I slot print_timing: id  0 | task 72 | prompt processing, n_tokens =   2044, progress = 1.00, t =  17.75 s / 115.15 tokens per second
+0.49.589.107 I expert stream: batch 4 tok: 15.2/256 experts per layer, read 0.99 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.36 s
+0.50.644.600 I slot print_timing: id  0 | task 72 | prompt eval time =   18313.16 ms /  2048 tokens (    8.94 ms per token,   111.83 tokens per second)
+0.50.644.602 I slot print_timing: id  0 | task 72 |        eval time =    1039.46 ms /     8 tokens (  148.49 ms per token,     6.73 tokens per second)
+0.50.644.603 I slot print_timing: id  0 | task 72 |       total time =   19352.61 ms /  2056 tokens
+0.50.644.603 I slot print_timing: id  0 | task 72 |    graphs reused =         63
+0.50.644.603 I slot print_timing: id  0 | task 72 |   graph reallocs =          3    /     0        (same size) / (changed size)
+0.50.645.113 I slot      release: id  0 | task 72 | stop processing: n_tokens = 2055, truncated = 0
+0.50.646.939 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 2055, t_last = 136046695437
+0.50.681.028 I slot launch_slot_: id  0 | task 82 | processing task, is_child = 0
+0.55.171.863 I expert stream: batch 33 tok: 73.8/256 experts per layer, read 4.45 GB + ahead 0.00 GB (wasted 0.00 GB), waited 1.92 s
+0.55.242.547 I slot print_timing: id  0 | task 82 | prompt processing, n_tokens =     33, progress = 0.89, t =   4.56 s / 7.23 tokens per second
+0.55.790.209 I expert stream: batch 4 tok: 18.9/256 experts per layer, read 0.86 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.33 s
+0.56.843.732 I slot print_timing: id  0 | task 82 | prompt eval time =    5124.48 ms /    37 tokens (  138.50 ms per token,     7.22 tokens per second)
+0.56.843.735 I slot print_timing: id  0 | task 82 |        eval time =    1038.18 ms /     8 tokens (  148.31 ms per token,     6.74 tokens per second)
+0.56.843.735 I slot print_timing: id  0 | task 82 |       total time =    6162.66 ms /    45 tokens
+0.56.843.736 I slot print_timing: id  0 | task 82 |    graphs reused =         69
+0.56.843.737 I slot print_timing: id  0 | task 82 |   graph reallocs =          3    /     0        (same size) / (changed size)
+0.56.843.806 I slot      release: id  0 | task 82 | stop processing: n_tokens = 44, truncated = 0
+0.56.846.996 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 44, t_last = 136052894129
+0.56.870.162 I slot launch_slot_: id  0 | task 92 | processing task, is_child = 0
+1.01.560.850 I expert stream: batch 36 tok: 75.8/256 experts per layer, read 5.00 GB + ahead 0.00 GB (wasted 0.00 GB), waited 2.03 s
+1.01.615.621 I slot print_timing: id  0 | task 92 | prompt processing, n_tokens =     36, progress = 0.90, t =   4.74 s / 7.59 tokens per second
+1.02.065.702 I expert stream: batch 4 tok: 14.9/256 experts per layer, read 0.71 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.29 s
+1.03.139.428 I slot print_timing: id  0 | task 92 | prompt eval time =    5208.77 ms /    40 tokens (  130.22 ms per token,     7.68 tokens per second)
+1.03.139.431 I slot print_timing: id  0 | task 92 |        eval time =    1060.43 ms /     8 tokens (  151.49 ms per token,     6.60 tokens per second)
+1.03.139.431 I slot print_timing: id  0 | task 92 |       total time =    6269.20 ms /    48 tokens
+1.03.139.432 I slot print_timing: id  0 | task 92 |    graphs reused =         75
+1.03.139.434 I slot print_timing: id  0 | task 92 |   graph reallocs =          3    /     0        (same size) / (changed size)
+1.03.139.616 I slot      release: id  0 | task 92 | stop processing: n_tokens = 47, truncated = 0
+1.03.144.111 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 47, t_last = 136059189940
+1.03.172.373 I slot launch_slot_: id  0 | task 102 | processing task, is_child = 0
+1.08.754.390 I expert stream: batch 62 tok: 89.8/256 experts per layer, read 6.04 GB + ahead 0.49 GB (wasted 0.38 GB), waited 2.47 s
+1.08.829.784 I slot print_timing: id  0 | task 102 | prompt processing, n_tokens =     62, progress = 0.94, t =   5.66 s / 10.96 tokens per second
+1.09.339.079 I expert stream: batch 4 tok: 15.9/256 experts per layer, read 0.73 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.36 s
+1.10.269.953 I slot print_timing: id  0 | task 102 | prompt eval time =    6180.14 ms /    66 tokens (   93.64 ms per token,    10.68 tokens per second)
+1.10.269.956 I slot print_timing: id  0 | task 102 |        eval time =     917.39 ms /     8 tokens (  131.06 ms per token,     7.63 tokens per second)
+1.10.269.956 I slot print_timing: id  0 | task 102 |       total time =    7097.52 ms /    74 tokens
+1.10.269.956 I slot print_timing: id  0 | task 102 |    graphs reused =         81
+1.10.269.958 I slot print_timing: id  0 | task 102 |   graph reallocs =          3    /     0        (same size) / (changed size)
+1.10.270.040 I slot      release: id  0 | task 102 | stop processing: n_tokens = 73, truncated = 0
+1.10.281.860 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 73, t_last = 136066320363
+1.10.294.660 I slot launch_slot_: id  0 | task 112 | processing task, is_child = 0
+1.38.993.721 I expert stream: batch 4090 tok: 235.0/256 experts per layer, read 0.40 GB + ahead 18.35 GB (wasted 1.54 GB), waited 0.15 s
+1.39.545.348 I slot print_timing: id  0 | task 112 | prompt processing, n_tokens =   4090, progress = 0.50, t =  29.25 s / 139.83 tokens per second
+2.13.204.583 I expert stream: batch 4092 tok: 240.9/256 experts per layer, read 0.50 GB + ahead 18.42 GB (wasted 1.10 GB), waited 0.24 s
+2.14.100.303 I slot print_timing: id  0 | task 112 | prompt processing, n_tokens =   8182, progress = 1.00, t =  63.81 s / 128.23 tokens per second
+2.14.830.988 I expert stream: batch 4 tok: 14.7/256 experts per layer, read 0.98 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.43 s
+2.16.344.704 I slot print_timing: id  0 | task 112 | prompt eval time =   64565.19 ms /  8186 tokens (    7.89 ms per token,   126.79 tokens per second)
+2.16.344.713 I slot print_timing: id  0 | task 112 |        eval time =    1484.79 ms /     8 tokens (  212.11 ms per token,     4.71 tokens per second)
+2.16.344.714 I slot print_timing: id  0 | task 112 |       total time =   66049.97 ms /  8194 tokens
+2.16.344.714 I slot print_timing: id  0 | task 112 |    graphs reused =         85
+2.16.344.717 I slot print_timing: id  0 | task 112 |   graph reallocs =          6    /     0        (same size) / (changed size)
+2.16.346.004 I slot      release: id  0 | task 112 | stop processing: n_tokens = 8193, truncated = 0
+2.16.349.010 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 8193, t_last = 136132396329
+2.16.442.227 I slot launch_slot_: id  0 | task 123 | processing task, is_child = 0
+2.21.408.621 I expert stream: batch 33 tok: 73.8/256 experts per layer, read 5.19 GB + ahead 0.00 GB (wasted 0.00 GB), waited 2.26 s
+2.21.486.652 I slot print_timing: id  0 | task 123 | prompt processing, n_tokens =     33, progress = 0.89, t =   5.04 s / 6.54 tokens per second
+2.22.116.647 I expert stream: batch 4 tok: 18.9/256 experts per layer, read 0.91 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.43 s
+2.23.193.340 I slot print_timing: id  0 | task 123 | prompt eval time =    5690.48 ms /    37 tokens (  153.80 ms per token,     6.50 tokens per second)
+2.23.193.344 I slot print_timing: id  0 | task 123 |        eval time =    1060.39 ms /     8 tokens (  151.48 ms per token,     6.60 tokens per second)
+2.23.193.344 I slot print_timing: id  0 | task 123 |       total time =    6750.87 ms /    45 tokens
+2.23.193.345 I slot print_timing: id  0 | task 123 |    graphs reused =         91
+2.23.193.347 I slot print_timing: id  0 | task 123 |   graph reallocs =          6    /     0        (same size) / (changed size)
+2.23.194.042 I slot      release: id  0 | task 123 | stop processing: n_tokens = 44, truncated = 0
+2.23.200.518 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 44, t_last = 136139244366
+2.23.229.291 I slot launch_slot_: id  0 | task 133 | processing task, is_child = 0
+2.28.078.987 I expert stream: batch 36 tok: 75.8/256 experts per layer, read 5.00 GB + ahead 0.00 GB (wasted 0.00 GB), waited 2.04 s
+2.28.151.251 I slot print_timing: id  0 | task 133 | prompt processing, n_tokens =     36, progress = 0.90, t =   4.92 s / 7.31 tokens per second
+2.28.696.980 I expert stream: batch 4 tok: 14.9/256 experts per layer, read 0.71 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.35 s
+2.29.991.629 I slot print_timing: id  0 | task 133 | prompt eval time =    5482.52 ms /    40 tokens (  137.06 ms per token,     7.30 tokens per second)
+2.29.991.632 I slot print_timing: id  0 | task 133 |        eval time =    1279.73 ms /     8 tokens (  182.82 ms per token,     5.47 tokens per second)
+2.29.991.633 I slot print_timing: id  0 | task 133 |       total time =    6762.25 ms /    48 tokens
+2.29.991.635 I slot print_timing: id  0 | task 133 |    graphs reused =         97
+2.29.991.638 I slot print_timing: id  0 | task 133 |   graph reallocs =          6    /     0        (same size) / (changed size)
+2.29.991.846 I slot      release: id  0 | task 133 | stop processing: n_tokens = 47, truncated = 0
+2.29.995.460 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 47, t_last = 136146042170
+2.30.077.865 I slot launch_slot_: id  0 | task 143 | processing task, is_child = 0
+2.36.078.392 I expert stream: batch 62 tok: 89.8/256 experts per layer, read 6.03 GB + ahead 0.51 GB (wasted 0.38 GB), waited 2.60 s
+2.36.165.052 I slot print_timing: id  0 | task 143 | prompt processing, n_tokens =     62, progress = 0.94, t =   6.09 s / 10.19 tokens per second
+2.36.717.144 I expert stream: batch 4 tok: 15.9/256 experts per layer, read 0.82 GB + ahead 0.00 GB (wasted 0.00 GB), waited 0.37 s
+2.37.899.587 I slot print_timing: id  0 | task 143 | prompt eval time =    6652.38 ms /    66 tokens (  100.79 ms per token,     9.92 tokens per second)
+2.37.899.591 I slot print_timing: id  0 | task 143 |        eval time =    1169.21 ms /     8 tokens (  167.03 ms per token,     5.99 tokens per second)
+2.37.899.592 I slot print_timing: id  0 | task 143 |       total time =    7821.59 ms /    74 tokens
+2.37.899.593 I slot print_timing: id  0 | task 143 |    graphs reused =        103
+2.37.899.595 I slot print_timing: id  0 | task 143 |   graph reallocs =          6    /     0        (same size) / (changed size)
+2.37.899.779 I slot      release: id  0 | task 143 | stop processing: n_tokens = 73, truncated = 0
+2.37.926.812 I srv    operator(): operator(): cleaning up before exit...

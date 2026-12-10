@@ -1,0 +1,42 @@
+date: 2026-12-10 23:22:19 +0500
+command: ./bench_server.sh models/Qwen4-35B-A3B-Uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf 16 1-1 -- LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=1 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=1 LLAMA_EXPERT_STREAM=8 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=2 LLAMA_EXPERT_STREAM=8 -ub 4096 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=1 LLAMA_EXPERT_STREAM=8 -ub 1024 LLAMA_EXPERT_STREAM=4 LLAMA_EXPERT_AHEAD=1 LLAMA_PIN_CORE=1 GGML_BF16_NEON=1 LLAMA_NO_EXPERT_PREFETCH=1 GGML_ECORES=4 GGML_SCHED_OFFLOAD_ACCEL=1 LLAMA_EXPERT_STATS=1 LLAMA_EXPERT_SLOTS=2 LLAMA_EXPERT_STREAM=8 -ub 1024
+lock: waited 0 s
+host: Mac16,13, Apple M4, 16 GB
+binary: llama.cpp/build/bin/llama-server (llama.cpp fork 6b6256a24 4 local changes)
+power: 'AC Power'
+swap: total = 6144.00M  used = 4873.81M  free = 1270.19M  (encrypted)
+memory: System-wide memory free percentage: 71%
+prompts: gen data/trace_prompts.txt 1-1 x 16 tokens; prefill data/long_prompts.txt (8 tokens each); 1 warmup prompt per run; 1 round(s); guard 4096 MB swapouts
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+background before: 23:22:21
+  gpu util: 13%
+  memory: System-wide memory free percentage: 71%
+  swap: total = 6144.00M  used = 4873.81M  free = 1270.19M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  558    11.3 30M    coreaudiod      
+  414    11.1 748M   WindowServer    
+  39005  8.9  5824K+ top             
+  50793  6.7  364M+  plugin-container
+  0      6.4  249M   kernel_task     
+  6852   5.8  15M-   NeptuneOneWallpa
+  7173   4.2  369M+  Яндекс М
+  80857  4.2  186M-  2.1.341         
+  system (not in the sum): WindowServer 11, kernel_task 6
+  foreign CPU: 32% of a core (coreaudiod 11, plugin-container 7, NeptuneOneWallpa 6, Яндекс М 4, 2.1.341 4)
+dirty: before: foreign CPU 32% of a core > 30% (coreaudiod 11, plugin-container 7, NeptuneOneWallpa 6, Яндекс М 4, 2.1.341 4)
+background after: 23:33:23
+  gpu util: 0%
+  memory: System-wide memory free percentage: 68%
+  swap: total = 6144.00M  used = 4521.69M  free = 1622.31M  (encrypted)
+  PID    %CPU MEM    COMMAND         
+  728    13.1 630M+  cmux            
+  558    12.1 35M    coreaudiod      
+  56761  7.5  5872K+ top             
+  52767  7.1  294M+  plugin-container
+  1256   6.3  34M    corespeechd     
+  50793  6.2  366M+  plugin-container
+  1591   5.5  665M+  plugin-container
+  7173   3.9  371M   Яндекс М
+  system (not in the sum): below the top 8
+  foreign CPU: 54% of a core (cmux 13, coreaudiod 12, plugin-container 7, corespeechd 6, plugin-container 6, plugin-container 6, Яндекс М 4)
+thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
