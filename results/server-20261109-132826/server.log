@@ -1,0 +1,12 @@
+0.00.104.140 I srv  llama_server: initializing ...
+0.00.104.148 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.106.235 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.108.193 I srv    load_model: loading model 'models/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf'
+0.00.808.860 I expert stream: core pinned, 4.41 GB
+0.00.808.991 I expert stream: 48 layers x 512 experts, 8 read threads
+0.01.068.299 I cmn          init: llama threadpool init, n_threads = 4
+0.02.706.115 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.02.714.925 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.02.715.099 I srv  server_run_i: model loaded
+0.02.715.105 I srv  server_on_li: listening on http://127.0.0.1:8080
+24.27.270.150 I srv    operator(): operator(): cleaning up before exit...

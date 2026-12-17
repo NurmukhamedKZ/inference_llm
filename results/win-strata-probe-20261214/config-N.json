@@ -1,0 +1,41 @@
+{
+    "exe": "C:\\Users\\sshuser\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.79-windows-x86_64-cuda-cuda13\\strata.exe",
+    "model_name": "qwen4-35b-a3b-uncensored-strata",
+    "args": [
+        "--pack",
+        "D:\\Strata-data\\uncensored\\pack",
+        "--native",
+        "C:\\Users\\sshuser\\Strata-uncensored\\trunk40.gguf",
+        "--native-dense-gguf",
+        "C:\\Users\\sshuser\\Strata-uncensored\\trunk40.gguf",
+        "--ple-gguf",
+        "C:\\llama-pc\\models\\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+        "--expert-profile",
+        "D:\\Strata-data\\uncensored\\expert-profile-learned.bin",
+        "--expert-profile-save",
+        "D:\\Strata-data\\uncensored\\expert-profile-learned.bin",
+        "--resident-experts",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--max-context",
+        "100000",
+        "--kv",
+        "fp16",
+        "--spec",
+        "2",
+        "--vram-reserve-mib",
+        "512",
+        "--gpu",
+        "0",
+        "--kv-grow"
+    ],
+    "gpu": [
+        0
+    ],
+    "env": {
+        "STRATA_PREFILL_CPU_SHARE": "0"
+    },
+    "tokenizer": "D:\\Strata-data\\uncensored\\pack\\tokenizer"
+}

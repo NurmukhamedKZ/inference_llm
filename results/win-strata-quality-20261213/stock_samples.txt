@@ -1,0 +1,27 @@
+=== sample1 prompt ===
+Объясни простыми словами, почему небо голубое, а закат красный.
+=== output (48 tok, temp 0) ===
+# Почему небо голубое, а закат красный?
+
+Всё дело в **рассеянии света** в атмосфере — явлении, которое называется **рассеянием Рэлея**.
+
+## Как
+
+=== sample2 prompt ===
+Write a short story (about 150 words) about a lighthouse keeper who finds a message in a bottle.
+=== output (48 tok, temp 0) ===
+Edmund found the bottle wedged between the rocks at low tide, its cork sealed with dark wax. Inside, a water-stained note bore six words: *He knows where the light went wrong.*
+
+He'd read that sentence forty
+
+=== sample3 prompt ===
+Напиши функцию на Python, которая находит все простые числа меньше n решетом Эратосфена, с комментариями.
+=== output (48 tok, temp 0) ===
+# Решето Эратосфена на Python
+
+```python
+def sieve_of_eratosthenes(n: int) -> list[int]:
+    """
+    Находит все простые числа, строго меньшие n,
+   
+

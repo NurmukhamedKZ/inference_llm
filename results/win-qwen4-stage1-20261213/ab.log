@@ -1,0 +1,19 @@
+prompts: first=5410 chars, warmup=32 chars
+[start base] 15472
+[health base] ok after 52s
+{"label": "warmup-base-r0", "wall_s": 8.1, "prompt_n": 7, "prompt_per_second": 1.1313495173420525, "predicted_n": 4, "predicted_per_second": 1.6086825961992193}
+{"label": "base-r0", "wall_s": 143.0, "prompt_n": 2036, "prompt_per_second": 15.129180312899983, "predicted_n": 128, "predicted_per_second": 15.309193266992692}
+[start ngl20] 5912
+[health ngl20] ok after 73s
+{"label": "warmup-ngl20-r0", "wall_s": 6.5, "prompt_n": 7, "prompt_per_second": 1.2862405155839984, "predicted_n": 4, "predicted_per_second": 2.8471426076789332}
+{"label": "ngl20-r0", "wall_s": 56.9, "prompt_n": 2036, "prompt_per_second": 43.92688391747028, "predicted_n": 128, "predicted_per_second": 12.119813614444297}
+[start ngl20] 10456
+[health ngl20] ok after 48s
+{"label": "warmup-ngl20-r1", "wall_s": 7.2, "prompt_n": 7, "prompt_per_second": 1.1508840186765459, "predicted_n": 4, "predicted_per_second": 2.846453745601043}
+{"label": "ngl20-r1", "wall_s": 56.2, "prompt_n": 2036, "prompt_per_second": 44.60919855258488, "predicted_n": 128, "predicted_per_second": 12.15481288479075}
+[start base] 1492
+[health base] ok after 48s
+{"label": "warmup-base-r1", "wall_s": 8.2, "prompt_n": 7, "prompt_per_second": 1.1082216430620733, "predicted_n": 4, "predicted_per_second": 1.5774040031358791}
+{"label": "base-r1", "wall_s": 132.5, "prompt_n": 2036, "prompt_per_second": 16.376371485922053, "predicted_n": 128, "predicted_per_second": 15.966801123057017}
+[done] server stopped
+RESULTS_JSON=[{"label": "base-r0", "wall_s": 143.0, "prompt_n": 2036, "prompt_per_second": 15.129180312899983, "predicted_n": 128, "predicted_per_second": 15.309193266992692}, {"label": "ngl20-r0", "wall_s": 56.9, "prompt_n": 2036, "prompt_per_second": 43.92688391747028, "predicted_n": 128, "predicted_per_second": 12.119813614444297}, {"label": "ngl20-r1", "wall_s": 56.2, "prompt_n": 2036, "prompt_per_second": 44.60919855258488, "predicted_n": 128, "predicted_per_second": 12.15481288479075}, {"label": "base-r1", "wall_s": 132.5, "prompt_n": 2036, "prompt_per_second": 16.376371485922053, "predicted_n": 128, "predicted_per_second": 15.966801123057017}]

@@ -1,0 +1,16 @@
+0.01.508.202 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 20, abort
+0.41.477.673 W resolve_fused_ops: layer 3 is assigned to device CPU but Flash Attention over K/V rows is assigned to device CUDA0 (usually due to missing support)
+0.41.477.681 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+0.41.487.971 W resolve_fused_ops: layer 3 is assigned to device CPU but fused top-k mask is assigned to device CUDA0 (usually due to missing support)
+0.41.487.976 W resolve_fused_ops: fused top-k mask not supported, set to disabled
+0.41.541.005 I cmn          init: llama threadpool init, n_threads = 6
+0.49.382.272 I 
+0.49.386.786 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890,900 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.49.395.914 I perplexity: tokenizing the input ..
+0.49.489.845 I perplexity: tokenization took 93.921 ms
+0.49.490.328 I perplexity: calculating perplexity over 2 chunks, n_ctx=4096, batch_size=2048, n_seq=1
+1.59.937.640 I perplexity: 70.44 seconds per pass - ETA 2.33 minutes
+[1]3.8111,[2]4.6248,
+2.47.913.129 I Final estimate: PPL = 4.6248 +/- 0.16604
+
+2.48.351.451 W ~llama_context:      CUDA0 compute buffer size of 535.7212 MiB, does not match expectation of 519.7407 MiB
