@@ -30,8 +30,8 @@ All numbers are from one machine per track, so treat them as ballpark. Prompts a
 Some of these series ran with a little swap in the background; a fully clean run of the whole stack is still on the todo list
 (details and caveats in [IMPROVEMENTS.md](IMPROVEMENTS.md), Russian).
 
-**Windows PC, i5-10400F + RTX 3060 12 GB + 16 GB RAM** (single runs on an interactive PC, not medians; Strata runs used
-`--max-context 100000`, the setup script defaults to 32768, which we have not benchmarked):
+**Windows PC, i5-10400F + RTX 3060 12 GB + 16 GB RAM** (single runs on an interactive PC, not medians; the Strata rows used exactly the config
+that `setup-strata.ps1` generates, with both the model and `trunk40.gguf` on a SATA SSD):
 
 | Engine | Stage / situation | Tokens | Time | Speed |
 |---|---|---|---|---|
@@ -68,14 +68,14 @@ Download the model first (resumable, SHA-256 checked, ~40 GB free needed):
 
 ```powershell
 git clone https://github.com/NurmukhamedKZ/inference_llm; cd inference_llm
-.\scripts\get_model.ps1 -Dest D:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf
+.\scripts\get_model.ps1 -Dest C:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf   # use an SSD, see the note below
 ```
 
 **Option 1 — simplest: stock llama.cpp with CUDA.** Qwen4 support is upstream since build b13171, so a
 [release](https://github.com/ggml-org/llama.cpp/releases) with CUDA is enough, no fork needed:
 
 ```powershell
-llama-server.exe -m D:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -ngl 20 -c 16384 -t 6 --jinja --port 8080
+llama-server.exe -m C:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -ngl 20 -c 16384 -t 6 --jinja --port 8080
 ```
 
 `-ngl 20` is what fits a 12 GB card at `-c 16384` (VRAM ~11.3 of 12 GB); fewer layers on a smaller card. Set `-t` to your physical core count.
@@ -87,12 +87,18 @@ files it needs from the GGUF (about 6 minutes, ~23 GB extra disk) and writes our
 
 1. Install Strata Terminal and its CUDA engine (`strata update`) following the Strata project's instructions. Tested with Terminal/engine **0.1.79**, CUDA 13 build (needs a recent NVIDIA driver).
 2. ```powershell
-   .\windows\setup-strata.ps1 -Model D:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -DataDir D:\Strata-qwen4
-   .\windows\run-strata.ps1 -DataDir D:\Strata-qwen4      # keep this window open; web UI at http://127.0.0.1:8080/
+   .\windows\setup-strata.ps1 -Model C:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -DataDir C:\Strata-qwen4
+   .\windows\run-strata.ps1 -DataDir C:\Strata-qwen4      # keep this window open; web UI at http://127.0.0.1:8080/
    ```
 
-Notes: Strata starts in *thinking* mode, so a tiny `max_tokens` can be spent entirely on thinking and return an empty answer.
-Leave the context at the default (32768) unless you have RAM to spare: we ran 100000 on 16 GB and it was tight (pagefile).
+Notes:
+- **Keep the model and `-DataDir` on an SSD.** Cache misses are read from `trunk40.gguf` and the original GGUF; on a hard disk
+  decode will be much slower than the numbers above (we did not measure that layout). (`C:` is just an example; you need ~60 GB free on the drive.)
+- The default context is 100000, the value all our numbers were measured with. RAM gets tight on 16 GB at very long contexts
+  (watch the pagefile); lower it with `-Context 32768` if the PC starts swapping.
+- Strata starts in *thinking* mode, so a tiny `max_tokens` can be spent entirely on thinking and return an empty answer.
+- The expert profile (`expert-profile-learned.bin`) keeps learning from your sessions and is saved back to `-DataDir`, so speed
+  after the first sessions can differ from ours, which came from a profile trained on our own prompts.
 
 ## Use the server
 

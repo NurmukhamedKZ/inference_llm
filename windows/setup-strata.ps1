@@ -8,13 +8,15 @@
     2. tools\iq_pack.py --compat-bf16  trunk40.gguf -> pack\ (index, dense weights, tokenizer)
   then write run-config.json with our tuned settings (resident experts, int8 KV, learned expert profile).
   Needs: Strata Terminal + engine installed (see README), the model GGUF, ~25 GB free in -DataDir.
+  PUT THE MODEL AND -DataDir ON AN SSD: cache misses are read from trunk40.gguf and from the original GGUF (n-gram table);
+  a hard disk will be much slower (not measured by us). Our measurements had both on a SATA SSD.
 .EXAMPLE
-  .\windows\setup-strata.ps1 -Model D:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -DataDir D:\Strata-qwen4
+  .\windows\setup-strata.ps1 -Model C:\models\Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf -DataDir C:\Strata-qwen4
 #>
 param(
   [Parameter(Mandatory)][string]$Model,
   [string]$DataDir = (Join-Path $env:USERPROFILE 'Strata-qwen4'),
-  [int]$Context = 32768,        # we ran 100000 on 16 GB RAM; it was tight (pagefile), 32768 is the safe default
+  [int]$Context = 100000,       # the value all our measurements used (16 GB RAM, int8 KV); RAM gets tight at very long contexts - lower it if the pagefile grows
   [string]$StrataHome = (Join-Path $env:LOCALAPPDATA 'Strata')
 )
 $ErrorActionPreference = 'Stop'
