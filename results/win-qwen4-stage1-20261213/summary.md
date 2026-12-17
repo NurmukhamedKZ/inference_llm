@@ -34,10 +34,10 @@ For tiny prompt + very long generation, base decode would win.
 
 ## Adopted UI server config
 
-D:\llama-pc\run_qwen4_server.bat: -ngl 20 -c 16384 -t 6 --host 100.115.103.55 --port 8080
+D:\llama-pc\run_qwen4_server.bat: -ngl 20 -c 16384 -t 6 --host <tailscale-ip> --port 8080
 (no -ncmoe, no -ub override; ub4096 and fa-on showed no dummy-bench gain).
 Loaded OK at ctx 16384; VRAM 11293/12288 MiB (nvidia-smi after health 200).
-URL from Mac: http://100.115.103.55:8080
+URL from Mac: http://<tailscale-ip>:8080
 
 ## Not done in Stage 1
 

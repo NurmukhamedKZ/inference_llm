@@ -26,3 +26,6 @@ results/**/index.tsv
 /.claude/worktrees/
 results/**/*.logits
 .clean-window
+
+# Personal promo media, not part of the project
+/linkedin/

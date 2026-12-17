@@ -3,7 +3,7 @@
 turn1 -> turn2 (no aux between) -> aux -> turn2 again. Prints cached_tokens per replay."""
 import json, time, urllib.request
 
-BASE = "http://100.115.103.55:8080"
+BASE = "http://<tailscale-ip>:8080"
 reqs = [json.loads(l)["body"] for l in open("/Users/nurma/.hermes/probe-requests.jsonl", encoding="utf-8")]
 
 def post(body, label):

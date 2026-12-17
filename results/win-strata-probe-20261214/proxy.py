@@ -6,7 +6,7 @@ and cached_tokens seen in the SSE stream. Full request bodies -> probe-requests.
 import hashlib, http.client, json, re, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-UPSTREAM = ("100.115.103.55", 8080)
+UPSTREAM = ("<tailscale-ip>", 8080)
 LOG = open("/Users/nurma/.hermes/probe-proxy.log", "a", encoding="utf-8", buffering=1)
 REQLOG = open("/Users/nurma/.hermes/probe-requests.jsonl", "a", encoding="utf-8", buffering=1)
 prev_messages = None
