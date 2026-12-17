@@ -30,17 +30,22 @@ All numbers are from one machine per track, so treat them as ballpark. Prompts a
 Some of these series ran with a little swap in the background; a fully clean run of the whole stack is still on the todo list
 (details and caveats in [IMPROVEMENTS.md](IMPROVEMENTS.md), Russian).
 
-**Windows PC, i5-10400F + RTX 3060 12 GB + 16 GB RAM** (single runs, interactive PC, not medians):
+**Windows PC, i5-10400F + RTX 3060 12 GB + 16 GB RAM** (single runs on an interactive PC, not medians; Strata runs used
+`--max-context 100000`, the setup script defaults to 32768, which we have not benchmarked):
 
-| Engine | Stage | Tokens | Time | Speed |
+| Engine | Stage / situation | Tokens | Time | Speed |
 |---|---|---|---|---|
 | llama.cpp CUDA, `-ngl 20` | prefill | 2036 | ~46 s | 44.3 tok/s |
 | llama.cpp CUDA, `-ngl 20` | decode | 128 | ~10.6 s | 12.1 tok/s |
 | Strata + our config | prefill | 2059 | 36.8 s | 56.0 tok/s |
-| Strata + our config | decode, steady state | – | – | 7–17 tok/s |
-| Strata + our config | decode, repeat request (prompt cache hit) | 128 | 4.1 s | 31.2 tok/s |
+| Strata + our config | decode, first request after start (cold expert cache) | 128 | ~11 s | ~11 tok/s |
+| Strata + our config | decode, short replies | – | – | 16–17 tok/s |
+| Strata + our config | **decode, repeat request (warm expert cache)** | 128 | 4.1 s | **31.2 tok/s** (37.8 with the same config minus `--kv-grow`) |
+| Strata + our config | **decode, best turn of a real session (96.6% cache hit)** | 402 | 10 s | **48.9 tok/s** |
+| Strata + our config | decode, tool call at ~67k context | 495 | 138 s | 5.5 tok/s |
 
-The first ~20–40 tokens after a cold start are slower (the expert cache is still adapting); the first request after a server
+So **30–40+ tok/s is what you get once the expert cache is warm** (same topic, repeated or follow-up requests); a cold start or a
+very long context is several times slower. The first ~20–40 tokens after a cold start are slower (the expert cache is still adapting); the first request after a server
 restart also re-reads the whole prompt. Full write-up: [docs/strata-windows-session-2026-12-14.md](docs/strata-windows-session-2026-12-14.md) (Russian).
 
 ## Apple Silicon
